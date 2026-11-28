@@ -42,8 +42,9 @@ candidates = {
     '--candidate-62': ('multi-store-identity-candidate-62-2026-11-27', '1d02909f335531ede09db8cd1665c12cf6f0f404', 62),
     '--candidate-66': ('multi-store-identity-candidate-66-2026-11-28', '99cfc494fb1f5e6bffd5b57476d1259358f7651c', 66),
     '--candidate-70': ('multi-store-identity-candidate-70-2026-11-28', 'bf459c7e6b9c417d4a9c91e91142f7b474a04ad0', 70),
+    '--candidate-74': ('multi-store-identity-candidate-74-2026-11-28', '71a4f89cc4338e3e4fac6403f7edea803bc3a51f', 74),
 }
-assert len(args) <= 2 and (len(args) < 2 or args[1] in candidates) and (not args or not args[0].startswith('-')), 'Expected [site [--candidate-30|--candidate-31|--candidate-35|--candidate-51|--candidate-54|--candidate-58|--candidate-62|--candidate-66|--candidate-70]]'
+assert len(args) <= 2 and (len(args) < 2 or args[1] in candidates) and (not args or not args[0].startswith('-')), 'Expected [site [--candidate-30|--candidate-31|--candidate-35|--candidate-51|--candidate-54|--candidate-58|--candidate-62|--candidate-66|--candidate-70|--candidate-74]]'
 site = Path(args[0] if args else '_site').resolve()
 expected_catalog, expected_evidence, expected_count = candidates[args[1]] if len(args) == 2 else candidates['--candidate-70']
 root = Path(__file__).resolve().parents[1]
