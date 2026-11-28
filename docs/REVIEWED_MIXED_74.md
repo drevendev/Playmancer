@@ -16,4 +16,11 @@ node scripts/import-reviewed-mixed.mjs examples/catalog.multistore-70.real.json 
 node scripts/build-demo.mjs /tmp/playmancer-74 --catalog /tmp/playmancer-74.json
 ```
 
-74 unique profiles, 73 storefront-linked; 66 Steam, 16 Google Play, 12 itch (overlap). All 70 existing games and sources remain unchanged. New gameplay fields remain unknown. Full release evidence binding and default promotion are separate gates. Historical 70 shares remain replayable on the matching build; never rewrite the fragment.
+74 unique profiles, 73 storefront-linked; 66 Steam, 16 Google Play, 12 itch (overlap). All 70 existing games and sources remain unchanged. New gameplay fields remain unknown. The opt-in five-file release pins catalog blob `02bba6d80852c2b457cee868ed82d669f390abb3` and observation blob `71a4f89cc4338e3e4fac6403f7edea803bc3a51f`. It retains 30 reviewed profiles, 30 receipts and 122 positive facts unchanged. All 44 unreviewed profiles remain unknown, not negative evidence. Default promotion and hosted verification are separate gates. Historical 70 shares remain replayable on the matching local HTTP build; never rewrite the fragment.
+
+```sh
+node scripts/build-release.mjs _site-74 --candidate-74
+python3 scripts/release-preflight.py _site-74 --candidate-74
+```
+
+The 70 release remains the default. The 74-profile explorer uses pages of 24/24/24/2, with exact identity coverage, comparison filters and unknown-versus-observed comparison. Browser acceptance covers all 43 destinations from the six mixed-store receipt batches, including both Sir Brante stores on one game.
