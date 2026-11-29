@@ -1,6 +1,6 @@
 # Reviewed mixed-store candidate: 78 games (2026-11-29)
 
-Refs #268. Four additional distinct base games extend the immutable 74-profile snapshot (blob `02bba6d80852c2b457cee868ed82d669f390abb3`). The default release configuration selects 78; public delivery requires exact hosted verification.
+Refs #268. Four additional distinct base games extend the immutable 74-profile snapshot (blob `02bba6d80852c2b457cee868ed82d669f390abb3`). The historical 78-game release remains reproducible using the explicit flag below.
 
 | Game | Identity | Official storefront |
 | --- | --- | --- |
@@ -16,11 +16,11 @@ node scripts/import-reviewed-mixed.mjs examples/catalog.multistore-74.real.json 
 node scripts/build-demo.mjs /tmp/playmancer-78 --catalog /tmp/playmancer-78.json
 ```
 
-78 unique profiles, 77 storefront-linked; 70 Steam, 16 Google Play, 12 itch (overlap). The original 74 games and sources remain unchanged. The default five-file release pins catalog blob `fb021c89e81289c830092665020a73bdc6252e8d` and observation blob `7054d491c729a955d6bc4687cd68e08d27563088`. It retains 30 reviewed profiles, 30 receipts and 122 positive facts unchanged; the other 48 profiles remain unknown, not negative evidence. Default promotion and hosted verification are separate gates. Historical 74 shares remain replayable on the matching local HTTP build; never rewrite the fragment.
+78 unique profiles, 77 storefront-linked; 70 Steam, 16 Google Play, 12 itch (overlap). The original 74 games and sources remain unchanged. The historical five-file release pins catalog blob `fb021c89e81289c830092665020a73bdc6252e8d` and observation blob `7054d491c729a955d6bc4687cd68e08d27563088`. It retains 30 reviewed profiles, 30 receipts and 122 positive facts unchanged; the other 48 profiles remain unknown, not negative evidence. Default promotion and hosted verification are separate gates. Historical 74 shares remain replayable on the matching local HTTP build; never rewrite the fragment.
 
 ```sh
 node scripts/build-release.mjs _site-78 --candidate-78
 python3 scripts/release-preflight.py _site-78 --candidate-78
 ```
 
-Historical releases remain available with `--candidate-74` and earlier explicit flags; `--candidate-78` matches the current default. The 78-profile explorer uses pages of 24/24/24/6, with exact identity coverage, comparison filters and unknown-versus-observed comparison. Browser acceptance covers all 47 destinations from seven mixed-store receipt batches.
+Historical releases remain available with `--candidate-74` and earlier explicit flags; `--candidate-78` rebuilds the historical 78 snapshot. The 78-profile explorer uses pages of 24/24/24/6, with exact identity coverage, comparison filters and unknown-versus-observed comparison. Browser acceptance covers all 47 destinations from seven mixed-store receipt batches.
