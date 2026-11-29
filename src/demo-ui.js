@@ -927,6 +927,70 @@ function drawEmptyRecovery(result) {
   if (actions.children.length) empty.append(actions);
 }
 
+// BEGIN BOUNDED PARTITION
+// Small historical catalogs retain their established presentation. Above 96
+// profiles, keep the data partition but mount only a page while it is open.
+const PARTITION_PAGE_SIZE = 24;
+let partitionItems = [], partitionPage = 0, partitionControls;
+function paintPartition() {
+  const list = $("partition-list"), details = $("uncertainty");
+  if (!details.open) {
+    list.replaceChildren();
+    partitionPage = 0;
+    partitionControls.wrap.hidden = true;
+    return;
+  }
+  const pages = Math.max(1, Math.ceil(partitionItems.length / PARTITION_PAGE_SIZE));
+  partitionPage = Math.min(partitionPage, pages - 1);
+  const start = partitionPage * PARTITION_PAGE_SIZE;
+  const shown = partitionItems.slice(start, start + PARTITION_PAGE_SIZE);
+  drawPartitionRows(shown);
+  shown.forEach((item, index) => { list.children[index].dataset.gameId = item.id; });
+  const { wrap, label, first, previous, next } = partitionControls;
+  wrap.hidden = false;
+  label.textContent = shown.length
+    ? `Showing ${start + 1}–${start + shown.length} of ${partitionItems.length} profiles · Page ${partitionPage + 1} of ${pages}`
+    : "No uncertain or excluded profiles.";
+  const focused = document.activeElement;
+  first.disabled = previous.disabled = partitionPage === 0;
+  next.disabled = partitionPage + 1 >= pages;
+  // A disabled navigation button cannot retain focus reliably at a boundary.
+  // The list remains a stable, programmatic focus target before its row links.
+  if ([first, previous, next].some(button => button.disabled && focused === button)) list.focus();
+}
+function updatePartition(items) {
+  if (!partitionControls) {
+    const list = $("partition-list"), wrap = element("div"), label = element("p");
+    wrap.id = "partition-pagination";
+    wrap.hidden = true;
+    label.id = "partition-page-status";
+    label.setAttribute("aria-live", "polite");
+    label.setAttribute("aria-atomic", "true");
+    const buttons = element("div", undefined, "actions");
+    const button = (id, title, change) => {
+      const node = element("button", title);
+      node.id = id;
+      node.type = "button";
+      node.setAttribute("aria-controls", "partition-list");
+      node.addEventListener("click", () => { partitionPage = change(); paintPartition(); });
+      buttons.append(node);
+      return node;
+    };
+    const first = button("partition-first", "First page", () => 0);
+    const previous = button("partition-prev", "Previous page", () => Math.max(0, partitionPage - 1));
+    const next = button("partition-next", "Next page", () => partitionPage + 1);
+    wrap.append(label, buttons);
+    list.before(wrap);
+    list.tabIndex = -1;
+    list.setAttribute("aria-describedby", label.id);
+    partitionControls = { wrap, label, first, previous, next };
+    $("uncertainty").addEventListener("toggle", paintPartition);
+  }
+  partitionItems = items;
+  partitionPage = 0;
+  paintPartition();
+}
+// END BOUNDED PARTITION
 function drawResults() {
   const result = recommend(state);
   $("results").replaceChildren();
@@ -1068,8 +1132,15 @@ function drawResults() {
     (zeroFit ? ` ${zeroFit} shown with zero demonstrated basket fit; these are exploratory, not positive matches.` : "") +
     (partialIntersection ? ` ${partialIntersection} lack recorded genre overlap with at least one favorite; not demonstrated whole-basket matches.` : "");
   $("uncertainty-title").textContent = `Uncertain (${result.uncertain.length}) and excluded (${result.excluded.length}) profiles`;
+  // BEGIN PARTITION DISPATCH
+  const partition = [...result.uncertain, ...result.excluded];
+  if (CATALOG.length > 96) updatePartition(partition);
+  else drawPartitionRows(partition);
+}
+function drawPartitionRows(items) {
+  // END PARTITION DISPATCH
   $("partition-list").replaceChildren();
-  for (const item of [...result.uncertain, ...result.excluded]) {
+  for (const item of items) {
     const reason = item.reason === "seed" ? reasons.seed
       : state.excluded.includes(item.id) ? "hidden by you"
       : item.reason === "hard-constraint-fail" ? hardFilterExplanation(BY_ID.get(item.id))
