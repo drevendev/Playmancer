@@ -30,6 +30,9 @@ export const OBSERVATIONS_70_SHA = 'bf459c7e6b9c417d4a9c91e91142f7b474a04ad0';
 export const CATALOG_74_ID = 'multi-store-identity-candidate-74-2026-11-28';
 export const CATALOG_74_SHA = '02bba6d80852c2b457cee868ed82d669f390abb3';
 export const OBSERVATIONS_74_SHA = '71a4f89cc4338e3e4fac6403f7edea803bc3a51f';
+export const CATALOG_78_ID = 'multi-store-identity-candidate-78-2026-11-29';
+export const CATALOG_78_SHA = 'fb021c89e81289c830092665020a73bdc6252e8d';
+export const OBSERVATIONS_78_SHA = '7054d491c729a955d6bc4687cd68e08d27563088';
 const observationOrder = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 function observationText(value, name, max = 160) {
   if (typeof value !== 'string' || !value.trim() || value.length > max || /[\u0000-\u001f]/u.test(value))
@@ -73,7 +76,9 @@ function freezeObservations(value) {
 export function prepareObservations(catalog, reviewed, evidenceId = REVIEWED_OBSERVATIONS_SHA) {
   if (!catalog || !reviewed || reviewed.schemaVersion !== 1 ||
       catalog.snapshotId !== reviewed.catalogSnapshotId ||
-      (catalog.snapshotId === CATALOG_74_ID
+      (catalog.snapshotId === CATALOG_78_ID
+        ? reviewed.catalogGitBlobSha1 !== CATALOG_78_SHA || evidenceId !== OBSERVATIONS_78_SHA
+        : catalog.snapshotId === CATALOG_74_ID
         ? reviewed.catalogGitBlobSha1 !== CATALOG_74_SHA || evidenceId !== OBSERVATIONS_74_SHA
         : catalog.snapshotId === CATALOG_70_ID
         ? reviewed.catalogGitBlobSha1 !== CATALOG_70_SHA || evidenceId !== OBSERVATIONS_70_SHA
@@ -91,7 +96,7 @@ export function prepareObservations(catalog, reviewed, evidenceId = REVIEWED_OBS
         ? reviewed.catalogGitBlobSha1 !== CATALOG_35_SHA || evidenceId !== OBSERVATIONS_35_SHA
         : catalog.snapshotId === CANDIDATE_CATALOG_ID
           ? reviewed.catalogGitBlobSha1 !== CANDIDATE_CATALOG_SHA || evidenceId !== CANDIDATE_OBSERVATIONS_SHA
-          : reviewed.catalogGitBlobSha1 !== REVIEWED_CATALOG_SHA || [CANDIDATE_OBSERVATIONS_SHA, OBSERVATIONS_35_SHA, OBSERVATIONS_51_SHA, OBSERVATIONS_54_SHA, OBSERVATIONS_58_SHA, OBSERVATIONS_62_SHA, OBSERVATIONS_66_SHA, OBSERVATIONS_70_SHA, OBSERVATIONS_74_SHA].includes(evidenceId)) ||
+          : reviewed.catalogGitBlobSha1 !== REVIEWED_CATALOG_SHA || [CANDIDATE_OBSERVATIONS_SHA, OBSERVATIONS_35_SHA, OBSERVATIONS_51_SHA, OBSERVATIONS_54_SHA, OBSERVATIONS_58_SHA, OBSERVATIONS_62_SHA, OBSERVATIONS_66_SHA, OBSERVATIONS_70_SHA, OBSERVATIONS_74_SHA, OBSERVATIONS_78_SHA].includes(evidenceId)) ||
       !/^[a-f0-9]{40}$/.test(evidenceId)) throw new Error('Observation/catalog revision mismatch');
   // Match the player build's identity capacity, not the separate reviewed evidence cap.
   const records = observationList(catalog.games, 'catalog games', 2000);
