@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-84-2026-11-29",
+  "reviewedAt": "2026-11-29",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q122752631",
+        "reference": "https://www.wikidata.org/wiki/Q122752631",
+        "redirectQids": []
+      },
+      "name": "Millennia",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1268590",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1268590",
+          "url": "https://store.steampowered.com/app/1268590"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q118136551",
+        "reference": "https://www.wikidata.org/wiki/Q118136551",
+        "redirectQids": []
+      },
+      "name": "Age of Wonders 4",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1669000",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1669000",
+          "url": "https://store.steampowered.com/app/1669000"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q108857889",
+        "reference": "https://www.wikidata.org/wiki/Q108857889",
+        "redirectQids": []
+      },
+      "name": "Lords and Villeins",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1287530",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1287530",
+          "url": "https://store.steampowered.com/app/1287530"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q86726045",
+        "reference": "https://www.wikidata.org/wiki/Q86726045",
+        "redirectQids": []
+      },
+      "name": "Minion Masters",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/489520",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "489520",
+          "url": "https://store.steampowered.com/app/489520"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q99710515",
+        "reference": "https://www.wikidata.org/wiki/Q99710515",
+        "redirectQids": []
+      },
+      "name": "Medieval Dynasty",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1129580",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1129580",
+          "url": "https://store.steampowered.com/app/1129580"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q106804284",
+        "reference": "https://www.wikidata.org/wiki/Q106804284",
+        "redirectQids": []
+      },
+      "name": "Spellcaster University",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/895620",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "895620",
+          "url": "https://store.steampowered.com/app/895620"
+        }
+      ]
+    }
+  ]
+}
