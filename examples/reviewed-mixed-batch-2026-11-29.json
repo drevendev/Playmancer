@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-78-2026-11-29",
+  "reviewedAt": "2026-11-29",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q107960542",
+        "reference": "https://www.wikidata.org/wiki/Q107960542",
+        "redirectQids": []
+      },
+      "name": "Coral Island",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1158160",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1158160",
+          "url": "https://store.steampowered.com/app/1158160"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q15093798",
+        "reference": "https://www.wikidata.org/wiki/Q15093798",
+        "redirectQids": []
+      },
+      "name": "Rocksmith 2014 Edition Remastered Learn & Play",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/221680",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "221680",
+          "url": "https://store.steampowered.com/app/221680"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q718448",
+        "reference": "https://www.wikidata.org/wiki/Q718448",
+        "redirectQids": []
+      },
+      "name": "The Elder Scrolls III: Morrowind",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/22320",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "22320",
+          "url": "https://store.steampowered.com/app/22320"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q13077230",
+        "reference": "https://www.wikidata.org/wiki/Q13077230",
+        "redirectQids": []
+      },
+      "name": "Game Dev Tycoon",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/239820",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "239820",
+          "url": "https://store.steampowered.com/app/239820"
+        }
+      ]
+    }
+  ]
+}
