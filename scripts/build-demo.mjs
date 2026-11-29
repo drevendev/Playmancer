@@ -63,6 +63,25 @@ for (const [index, path] of modules.entries()) {
       throw new Error("Unexpected large-catalog Bridge guard boundary");
     if (effectiveSnapshot.games.length <= 250) source = source.replace(largeCatalogGuard, "");
   }
+  // The bounded partition is required only above the same catalog-size
+  // threshold as the source UI. Preserve historical small bundles exactly.
+  if (path === "src/demo-ui.js" && effectiveSnapshot.games.length <= 96) {
+    const start = "// BEGIN BOUNDED PARTITION\n";
+    const end = "// END BOUNDED PARTITION\n";
+    const dispatchStart = "  // BEGIN PARTITION DISPATCH\n";
+    const dispatchEnd = "  // END PARTITION DISPATCH\n";
+    for (const marker of [start, end, dispatchStart, dispatchEnd])
+      if (source.split(marker).length !== 2) throw new Error("Unexpected partition specialization boundary");
+    if (source.indexOf(start) >= source.indexOf(end) ||
+        source.indexOf(dispatchStart) >= source.indexOf(dispatchEnd))
+      throw new Error("Invalid partition specialization order");
+    source = source.slice(0, source.indexOf(start)) + source.slice(source.indexOf(end) + end.length);
+    source = source.slice(0, source.indexOf(dispatchStart)) +
+      source.slice(source.indexOf(dispatchEnd) + dispatchEnd.length);
+    const loop = "  for (const item of items) {";
+    if (source.split(loop).length !== 2) throw new Error("Unexpected partition row loop");
+    source = source.replace(loop, "  for (const item of [...result.uncertain, ...result.excluded]) {");
+  }
   // Fictional/alternative synthetic previews have no publication-bound
   // observation explorer. Omit the real-only deep-link implementation from
   // their strict <95 kB self-contained bundle, keeping an inert call site.
