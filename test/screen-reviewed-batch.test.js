@@ -1,0 +1,64 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { screenReviewedBatch, MAX_SCREEN_ROWS } from "../scripts/screen-reviewed-batch.mjs";
+import { appendReviewedMixedStore } from "../scripts/import-reviewed-mixed.mjs";
+
+const read = file => JSON.parse(readFileSync(new URL("../examples/" + file, import.meta.url)));
+const base = read("catalog.multistore-74.real.json");
+const batch = read("reviewed-mixed-batch-2026-11-29.json");
+const published = read("catalog.multistore-78.real.json");
+const [coral, rocksmith, morrowind, tycoon] = batch.games;
+
+test("screen exact reviewed 74 to 78 tranche without changing its bytes", () => {
+  const inputs = JSON.stringify([base,batch]);
+  const report = screenReviewedBatch(base,batch);
+  assert.deepEqual(report.readyIndices,[0,1,2,3]);
+  assert.equal(report.proposedCount,78);
+  assert.equal(report.baseCount,74);
+  assert.deepEqual(appendReviewedMixedStore(base,batch),published);
+  assert.deepEqual(report,screenReviewedBatch(base,batch));
+  assert.equal(JSON.stringify([base,batch]),inputs);
+});
+
+test("quarantine both sides of title, redirect and storefront collisions", () => {
+  for (const duplicate of [
+    {...rocksmith,name:coral.name.toUpperCase()},
+    {...rocksmith,identity:{...rocksmith.identity,redirectQids:[coral.identity.id]}},
+    {...rocksmith,stores:coral.stores},
+    coral
+  ]) {
+    for (const games of [[coral,duplicate,tycoon],[duplicate,coral,tycoon]]) {
+      const report = screenReviewedBatch(base,{...batch,games});
+      assert.deepEqual(report.rows.map(row=>row.status),["conflict","conflict","structurally-ready"]);
+      assert.deepEqual(report.readyIndices,[2]);
+      assert.ok(report.rows[0].conflicts.every(conflict=>conflict.with.includes(1)));
+      assert.equal(report.proposedCount,75);
+    }
+  }
+});
+
+test("block malformed rows independently and never treat replay as growth", () => {
+  const report = screenReviewedBatch(base,{...batch,games:[
+    {...coral,reviewedBaseGame:false}, {...rocksmith,privateNote:"not a receipt field"},
+    {...morrowind,stores:[]}, tycoon
+  ]});
+  assert.deepEqual(report.rows.map(row=>row.status),["blocked","blocked","blocked","structurally-ready"]);
+  assert.deepEqual(report.readyIndices,[3]);
+  assert.equal(report.proposedCount,75);
+  const replay = screenReviewedBatch(published,{...batch,snapshotId:"screen-replay-only"});
+  assert.deepEqual(replay.readyIndices,[]);
+  assert.equal(replay.proposedCount,78);
+  assert.ok(replay.rows.every(row=>row.status==="blocked"));
+  assert.throws(()=>screenReviewedBatch(published,batch));
+});
+
+test("envelope and bounded screening fail closed", () => {
+  for (const bad of [
+    {...batch,games:[]},
+    {...batch,games:Array(MAX_SCREEN_ROWS+1).fill(coral)},
+    {...batch,rightsBasis:"api-access"},
+    {...batch,reviewedAt:"2026-02-30"},
+    {...batch,privateNote:"unexpected"}
+  ]) assert.throws(()=>screenReviewedBatch(base,bad));
+});
