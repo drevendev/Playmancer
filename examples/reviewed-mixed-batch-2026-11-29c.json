@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-87-2026-11-29",
+  "reviewedAt": "2026-11-29",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q131398341",
+        "reference": "https://www.wikidata.org/wiki/Q131398341",
+        "redirectQids": []
+      },
+      "name": "City Tales - Medieval Era",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/3265070",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "3265070",
+          "url": "https://store.steampowered.com/app/3265070"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q48835431",
+        "reference": "https://www.wikidata.org/wiki/Q48835431",
+        "redirectQids": []
+      },
+      "name": "Griftlands",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/601840",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "601840",
+          "url": "https://store.steampowered.com/app/601840"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q60990877",
+        "reference": "https://www.wikidata.org/wiki/Q60990877",
+        "redirectQids": []
+      },
+      "name": "Chinese Parents",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/736190",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.cig.chineseparents.gp",
+          "url": "https://play.google.com/store/apps/details?id=com.cig.chineseparents.gp"
+        },
+        {
+          "store": "steam",
+          "id": "736190",
+          "url": "https://store.steampowered.com/app/736190"
+        }
+      ]
+    }
+  ]
+}
