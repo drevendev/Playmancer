@@ -90,6 +90,10 @@ test('nonpublished 1,000-profile sparse release passes the complete five-file bu
       { cwd: root, encoding: 'utf8' });
     assert.equal(browser.status, 0, browser.stdout + browser.stderr);
     console.log(browser.stdout);
+    const player = spawnSync('python3', ['scripts/browser-partition-scale-baseline.py', output],
+      { cwd: root, encoding: 'utf8' });
+    assert.equal(player.status, 0, player.stdout + player.stderr);
+    console.log(player.stdout);
   }
   // A forged lower model count may not bypass the strict selected binding.
   await writeFile(join(output, 'observations.html'), explorer.replace(
