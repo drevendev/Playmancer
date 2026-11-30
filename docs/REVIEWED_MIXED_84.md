@@ -20,7 +20,7 @@ cmp /tmp/playmancer-84.json examples/catalog.multistore-84.real.json
 node --test test/reviewed-mixed-84.test.js
 ```
 
-Expected candidate: 84 distinct profiles, 83 linked base games, 76 Steam / 16 Google Play / 12 itch.io (overlap). The previous 78 snapshot and all its sources are immutable. The default five-file release pins catalog blob `41f5f8bfba700b7e1eb32ffb31024c1bd363fb62` and observation blob `436338691d77e532a632efeb182042cdb2eab0f4`. All 30 reviewed profiles, 30 receipts and 122 positive facts are preserved; the other 54 profiles remain unknown. The default release configuration selects 84; public delivery requires exact hosted verification. A structural screen is not a source approval or deployment.
+Expected candidate: 84 distinct profiles, 83 linked base games, 76 Steam / 16 Google Play / 12 itch.io (overlap). The previous 78 snapshot and all its sources are immutable. The historical five-file release pins catalog blob `41f5f8bfba700b7e1eb32ffb31024c1bd363fb62` and observation blob `436338691d77e532a632efeb182042cdb2eab0f4`. All 30 reviewed profiles, 30 receipts and 122 positive facts are preserved; the other 54 profiles remain unknown. The historical 84 release remains reproducible with the explicit flag below. A structural screen is not a source approval or deployment.
 
 ```sh
 node scripts/build-release.mjs _site-84 --candidate-84
