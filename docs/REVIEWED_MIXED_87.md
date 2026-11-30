@@ -19,7 +19,7 @@ cmp /tmp/playmancer-87.json examples/catalog.multistore-87.real.json
 node --test test/reviewed-mixed-87.test.js
 ```
 
-Expected: 87 distinct profiles, 86 linked base games, 79 Steam / 17 Google Play / 12 itch.io (overlap). The previous 84 snapshot remains immutable and selected by default. The opt-in five-file build pins catalog blob `0d86b7cccf5dec124bcea433e33c291261a6f0b7` and observation blob `7d42a752280d360aa3673391c495dff7a34b8149`. All 30 reviewed profiles, 30 receipts and 122 positive facts are preserved; the remaining 57 profiles are unknown. Candidate browser acceptance and a separate promotion with hosted verification are required.
+Expected: 87 distinct profiles, 86 linked base games, 79 Steam / 17 Google Play / 12 itch.io (overlap). The previous 84 snapshot remains immutable and reproducible with `--candidate-84`. The default five-file build pins catalog blob `0d86b7cccf5dec124bcea433e33c291261a6f0b7` and observation blob `7d42a752280d360aa3673391c495dff7a34b8149`. All 30 reviewed profiles, 30 receipts and 122 positive facts are preserved; the remaining 57 profiles are unknown. The default release configuration selects 87; public delivery requires exact hosted verification.
 
 ```sh
 node scripts/build-release.mjs _site-87 --candidate-87
@@ -27,4 +27,4 @@ python3 scripts/release-preflight.py _site-87 --candidate-87
 python3 scripts/browser-mixed-87-acceptance.py
 ```
 
-The explorer uses pages of 24/24/24/15. The candidate test exercises 57 official destinations across nine receipt batches at 390 and 1280 px, and replays the original 84 basket on its matching local build without rewriting the fragment.
+The explorer uses pages of 24/24/24/15. The browser acceptance test exercises 57 official destinations across nine receipt batches at 390 and 1280 px, and replays the original 84 basket on its matching local build without rewriting the fragment.
