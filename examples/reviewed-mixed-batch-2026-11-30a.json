@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-90-2026-11-30",
+  "reviewedAt": "2026-11-30",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q105629159",
+        "reference": "https://www.wikidata.org/wiki/Q105629159",
+        "redirectQids": []
+      },
+      "name": "Space Rangers HD: A War Apart",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/214730",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "214730",
+          "url": "https://store.steampowered.com/app/214730"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q22682109",
+        "reference": "https://www.wikidata.org/wiki/Q22682109",
+        "redirectQids": []
+      },
+      "name": "Renowned Explorers: International Society",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/296970",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "296970",
+          "url": "https://store.steampowered.com/app/296970"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q111745409",
+        "reference": "https://www.wikidata.org/wiki/Q111745409",
+        "redirectQids": []
+      },
+      "name": "Terraformers",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1244800",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1244800",
+          "url": "https://store.steampowered.com/app/1244800"
+        }
+      ]
+    }
+  ]
+}
