@@ -19,7 +19,7 @@ cmp /tmp/playmancer-87.json examples/catalog.multistore-87.real.json
 node --test test/reviewed-mixed-87.test.js
 ```
 
-Expected: 87 distinct profiles, 86 linked base games, 79 Steam / 17 Google Play / 12 itch.io (overlap). The previous 84 snapshot remains immutable and reproducible with `--candidate-84`. The default five-file build pins catalog blob `0d86b7cccf5dec124bcea433e33c291261a6f0b7` and observation blob `7d42a752280d360aa3673391c495dff7a34b8149`. All 30 reviewed profiles, 30 receipts and 122 positive facts are preserved; the remaining 57 profiles are unknown. The default release configuration selects 87; public delivery requires exact hosted verification.
+Expected: 87 distinct profiles, 86 linked base games, 79 Steam / 17 Google Play / 12 itch.io (overlap). The previous 84 snapshot remains immutable and reproducible with `--candidate-84`. The historical five-file build pins catalog blob `0d86b7cccf5dec124bcea433e33c291261a6f0b7` and observation blob `7d42a752280d360aa3673391c495dff7a34b8149`. All 30 reviewed profiles, 30 receipts and 122 positive facts are preserved; the remaining 57 profiles are unknown. The historical 87 release remains reproducible with the explicit flag below.
 
 ```sh
 node scripts/build-release.mjs _site-87 --candidate-87
