@@ -1,5 +1,30 @@
 # Playmancer
 
+**Find your next game by mixing the games you already love.**
+
+**[Try Playmancer in your browser →](https://drevendev.github.io/Playmancer/)** · No account or install required.
+
+1. Open the demo and choose **Try the sample basket**, or search for your own favorites.
+2. Adjust the weights if one favorite matters more than the others.
+3. See what each recommendation has in common with your picks, what it asks you to compromise on, and where to find it.
+
+If you want to follow new releases, star this repository. Want to help? [See how to contribute](#publication-and-contribution).
+
+## Play in your browser — GitHub Pages
+
+**[🎮 Open Playmancer](https://drevendev.github.io/Playmancer/)** ·
+[90-game source receipts](docs/REVIEWED_MIXED_90.md) ·
+[Pages deployment status](https://github.com/drevendev/Playmancer/actions/workflows/pages.yml)
+
+> **Default build:** 90 real games (89 with supported store links), with first-screen browsing. Live availability depends on the deployed revision. The
+> [Pages workflow](https://github.com/drevendev/Playmancer/actions/workflows/pages.yml)
+> tests the served `master` revision, same-origin Bridge worker, and hosted desktop/mobile
+> player journeys after each successful deployment. **This README is not a live
+> deployment-status pointer**: check the latest workflow run for the currently served SHA.
+>
+<details>
+<summary>How browsing, recommendations and saved picks work</summary>
+
 **Mix your favorites. See the trade-offs.**
 
 Choose one to five favorite profiles, set weights and hard filters, and see why
@@ -21,18 +46,8 @@ an unmatched game-name, genre or gameplay-fact search offers **Browse available
 games** to explore without changing the weighted basket, required filters, or
 saved link. Unrecognized storefront URLs retain an explicit no-fetch warning.
 
-## Play in your browser — GitHub Pages
+</details>
 
-**[🎮 Open Playmancer](https://drevendev.github.io/Playmancer/)** ·
-[90-game source receipts](docs/REVIEWED_MIXED_90.md) ·
-[Pages deployment status](https://github.com/drevendev/Playmancer/actions/workflows/pages.yml)
-
-> **Default build:** 90 real games (89 with supported store links), with first-screen browsing. Live availability depends on the deployed revision. The
-> [Pages workflow](https://github.com/drevendev/Playmancer/actions/workflows/pages.yml)
-> tests the served `master` revision, same-origin Bridge worker, and hosted desktop/mobile
-> player journeys after each successful deployment. **This README is not a live
-> deployment-status pointer**: check the latest workflow run for the currently served SHA.
->
 > **Independently inspected LIVE_VERIFIED checkpoint (2026-11-20 UTC):**
 > [`3a3e9aca7c6367e51d652718d8e92a92140decbf`](https://github.com/drevendev/Playmancer/commit/3a3e9aca7c6367e51d652718d8e92a92140decbf).
 > [Publish Pages #44791754335](https://github.com/drevendev/Playmancer/actions/runs/44791754335)
