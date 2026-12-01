@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-95-2026-12-01",
+  "reviewedAt": "2026-12-01",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q135072546",
+        "reference": "https://www.wikidata.org/wiki/Q135072546",
+        "redirectQids": []
+      },
+      "name": "Ropuka's Idle Island",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/3416070",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "3416070",
+          "url": "https://store.steampowered.com/app/3416070"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q2385",
+        "reference": "https://www.wikidata.org/wiki/Q2385",
+        "redirectQids": []
+      },
+      "name": "Sid Meier's Civilization V",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/8930",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "8930",
+          "url": "https://store.steampowered.com/app/8930"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q15408545",
+        "reference": "https://www.wikidata.org/wiki/Q15408545",
+        "redirectQids": []
+      },
+      "name": "Kingdom Come: Deliverance",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/379430",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "379430",
+          "url": "https://store.steampowered.com/app/379430"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q52432849",
+        "reference": "https://www.wikidata.org/wiki/Q52432849",
+        "redirectQids": []
+      },
+      "name": "Anno 1800",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/916440",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "916440",
+          "url": "https://store.steampowered.com/app/916440"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q111962863",
+        "reference": "https://www.wikidata.org/wiki/Q111962863",
+        "redirectQids": []
+      },
+      "name": "Against the Storm",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1336490",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1336490",
+          "url": "https://store.steampowered.com/app/1336490"
+        }
+      ]
+    }
+  ]
+}
