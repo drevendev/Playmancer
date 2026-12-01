@@ -23,7 +23,7 @@ node --test test/reviewed-mixed-90.test.js
 
 Expected: 90 distinct profiles, 89 linked base games, 82 Steam / 17 Google Play / 12 itch.io (overlap). Previous 87 profiles and sources are preserved. The previous 87 snapshot remains immutable and reproducible with `--candidate-87`. Ranking and reviewed gameplay evidence remain unchanged; share versions are not silently migrated.
 
-Default release binding: catalog blob `cab01c1fc86a0ef080d4606f34a93e002bbe531b`, observation blob `253597b07f238b5fffa8cc6d01c59192cdc84049`. Preserve 30 reviewed profiles, 30 receipts and 122 positive facts; 60 profiles remain unknown. The default release configuration selects 90; public delivery requires exact hosted verification. The browser acceptance exercises 24/24/24/18 explorer pages, 60 official destinations, evidence and historical 87 replay at 390 and 1280 px.
+Historical release binding: catalog blob `cab01c1fc86a0ef080d4606f34a93e002bbe531b`, observation blob `253597b07f238b5fffa8cc6d01c59192cdc84049`. Preserve 30 reviewed profiles, 30 receipts and 122 positive facts; 60 profiles remain unknown. The historical 90 release remains reproducible with the explicit flag below. The browser acceptance exercises 24/24/24/18 explorer pages, 60 official destinations, evidence and historical 87 replay at 390 and 1280 px.
 
 ```sh
 node scripts/build-release.mjs _site-90 --candidate-90

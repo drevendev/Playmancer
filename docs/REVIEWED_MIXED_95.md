@@ -23,9 +23,9 @@ cmp /tmp/playmancer-95.json examples/catalog.multistore-95.real.json
 node --test test/reviewed-mixed-95.test.js
 ```
 
-Expected: 95 distinct profiles, 94 storefront-linked base games, 87 Steam / 17 Google Play / 12 itch.io (overlap). All 90 previous profiles and sources remain unchanged. No release binding or default switch in this change. Historical snapshots, ranking and evidence remain unchanged. Require exact-head CI and independent acceptance before merging.
+Expected: 95 distinct profiles, 94 storefront-linked base games, 87 Steam / 17 Google Play / 12 itch.io (overlap). All 90 previous profiles and sources remain unchanged. The previous 90 snapshot remains immutable and reproducible with `--candidate-90`. Ranking and reviewed gameplay evidence remain unchanged; share versions are not silently migrated.
 
-Opt-in release binding: catalog blob `b5906e26843a02a787fe0b34825946f256c4064a`, observation blob `4d799921acd4aecb83e5d3daa3d46df231731687`. Preserve 30 reviewed profiles, 30 receipts and 122 positive facts; 65 profiles remain unknown. The default still selects 90. The 95 candidate acceptance exercises 24/24/24/23 explorer pages, 65 official destinations, evidence and historical 90 replay at 390 and 1280 px.
+Default release binding: catalog blob `b5906e26843a02a787fe0b34825946f256c4064a`, observation blob `4d799921acd4aecb83e5d3daa3d46df231731687`. Preserve 30 reviewed profiles, 30 receipts and 122 positive facts; 65 profiles remain unknown. The default release configuration selects 95; public delivery requires exact hosted verification. The browser acceptance exercises 24/24/24/23 explorer pages, 65 official destinations, evidence and historical 90 replay at 390 and 1280 px.
 
 ```sh
 node scripts/build-release.mjs _site-95 --candidate-95
