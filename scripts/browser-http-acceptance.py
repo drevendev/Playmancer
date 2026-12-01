@@ -138,7 +138,7 @@ def exercise(browser, base_url, engine, label, width, height):
                   verified_same_origin_worker(context.request, base_url))
         page.wait_for_function("document.querySelectorAll('#seeds > li').length >= 2")
         catalog_id = page.locator('meta[name="playmancer-catalog"]').get_attribute("content")
-        expected_count = int(os.environ.get("PLAYMANCER_EXPECTED_CATALOG_COUNT", "95"))
+        expected_count = int(os.environ.get("PLAYMANCER_EXPECTED_CATALOG_COUNT", "101"))
         expected_catalog = {35: "multi-store-genre-pilot-35-2026-11-24",
                             51: "multi-store-genre-pilot-51-2026-11-25",
                             54: "multi-store-identity-candidate-54-2026-11-26",
@@ -151,7 +151,8 @@ def exercise(browser, base_url, engine, label, width, height):
                             84: "multi-store-identity-candidate-84-2026-11-29",
                             87: "multi-store-identity-candidate-87-2026-11-29",
                             90: "multi-store-identity-candidate-90-2026-11-30",
-                            95: "multi-store-identity-candidate-95-2026-12-01"}[expected_count]
+                            95: "multi-store-identity-candidate-95-2026-12-01",
+                            101: "multi-store-identity-candidate-101-2026-12-01"}[expected_count]
         is_real_pilot = catalog_id == expected_catalog
         check(case, "real catalog sample and honest data provenance",
               is_real_pilot and page.locator("#seeds > li").count() >= 2
@@ -243,18 +244,19 @@ def exercise(browser, base_url, engine, label, width, height):
             "docs/REAL_EXPANSION_30.md",
             "docs/REAL_EXPANSION_31.md",
             "examples/reviewed-steam-batch-2026-11-24.json",
-            *(("docs/REAL_EXPANSION_51.md", "examples/reviewed-steam-batch-2026-11-25.json") if expected_count in (51, 54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95) else ()),
-            *(("docs/REVIEWED_MIXED_54.md", "examples/reviewed-mixed-batch-2026-11-26.json") if expected_count in (54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95) else ()),
-            *(("docs/REVIEWED_MIXED_58.md", "examples/reviewed-mixed-batch-2026-11-27.json") if expected_count in (58, 62, 66, 70, 74, 78, 84, 87, 90, 95) else ()),
-            *(("docs/REVIEWED_MIXED_62.md", "examples/reviewed-mixed-batch-2026-11-27b.json") if expected_count in (62, 66, 70, 74, 78, 84, 87, 90, 95) else ()),
-            *(("docs/REVIEWED_MIXED_66.md", "examples/reviewed-mixed-batch-2026-11-28.json") if expected_count in (66, 70, 74, 78, 84, 87, 90, 95) else ()),
-            *(("docs/REVIEWED_MIXED_70.md", "examples/reviewed-mixed-batch-2026-11-28b.json") if expected_count in (70, 74, 78, 84, 87, 90, 95) else ()),
-            *(("docs/REVIEWED_MIXED_74.md", "examples/reviewed-mixed-batch-2026-11-28c.json") if expected_count in (74, 78, 84, 87, 90, 95) else ()),
-            *(("docs/REVIEWED_MIXED_78.md", "examples/reviewed-mixed-batch-2026-11-29.json") if expected_count in (78, 84, 87, 90, 95) else ()),
-            *(("docs/REVIEWED_MIXED_84.md", "examples/reviewed-mixed-batch-2026-11-29b.json") if expected_count in (84, 87, 90, 95) else ()),
-            *(("docs/REVIEWED_MIXED_87.md", "examples/reviewed-mixed-batch-2026-11-29c.json") if expected_count in (87, 90, 95) else ()),
-            *(("docs/REVIEWED_MIXED_90.md", "examples/reviewed-mixed-batch-2026-11-30a.json") if expected_count in (90, 95) else ()),
-            *(("docs/REVIEWED_MIXED_95.md", "examples/reviewed-mixed-batch-2026-12-01a.json") if expected_count == 95 else ()),
+            *(("docs/REAL_EXPANSION_51.md", "examples/reviewed-steam-batch-2026-11-25.json") if expected_count in (51, 54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95, 101) else ()),
+            *(("docs/REVIEWED_MIXED_54.md", "examples/reviewed-mixed-batch-2026-11-26.json") if expected_count in (54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95, 101) else ()),
+            *(("docs/REVIEWED_MIXED_58.md", "examples/reviewed-mixed-batch-2026-11-27.json") if expected_count in (58, 62, 66, 70, 74, 78, 84, 87, 90, 95, 101) else ()),
+            *(("docs/REVIEWED_MIXED_62.md", "examples/reviewed-mixed-batch-2026-11-27b.json") if expected_count in (62, 66, 70, 74, 78, 84, 87, 90, 95, 101) else ()),
+            *(("docs/REVIEWED_MIXED_66.md", "examples/reviewed-mixed-batch-2026-11-28.json") if expected_count in (66, 70, 74, 78, 84, 87, 90, 95, 101) else ()),
+            *(("docs/REVIEWED_MIXED_70.md", "examples/reviewed-mixed-batch-2026-11-28b.json") if expected_count in (70, 74, 78, 84, 87, 90, 95, 101) else ()),
+            *(("docs/REVIEWED_MIXED_74.md", "examples/reviewed-mixed-batch-2026-11-28c.json") if expected_count in (74, 78, 84, 87, 90, 95, 101) else ()),
+            *(("docs/REVIEWED_MIXED_78.md", "examples/reviewed-mixed-batch-2026-11-29.json") if expected_count in (78, 84, 87, 90, 95, 101) else ()),
+            *(("docs/REVIEWED_MIXED_84.md", "examples/reviewed-mixed-batch-2026-11-29b.json") if expected_count in (84, 87, 90, 95, 101) else ()),
+            *(("docs/REVIEWED_MIXED_87.md", "examples/reviewed-mixed-batch-2026-11-29c.json") if expected_count in (87, 90, 95, 101) else ()),
+            *(("docs/REVIEWED_MIXED_90.md", "examples/reviewed-mixed-batch-2026-11-30a.json") if expected_count in (90, 95, 101) else ()),
+            *(("docs/REVIEWED_MIXED_95.md", "examples/reviewed-mixed-batch-2026-12-01a.json") if expected_count in (95, 101) else ()),
+            *(("docs/REVIEWED_MIXED_101.md", "examples/reviewed-mixed-batch-2026-12-01b.json") if expected_count == 101 else ()),
             "docs/STOREFRONTS.md",
         )
         # A published player's receipts must not drift when master advances.
@@ -588,14 +590,15 @@ def exercise(browser, base_url, engine, label, width, height):
         # Verify each appended identity on the same default release, by exact store URL.
         late_hash = page.evaluate("location.hash")
         for name, app in (("Half-Life 2", 220), ("Portal", 400), ("Left 4 Dead", 500), ("Left 4 Dead 2", 550),
-                          *([("Hades II", 1145350), ("Deep Rock Galactic", 548430)] if expected_count in (51, 54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95) else []),
-                          *([("Mount & Blade II: Bannerlord", 261550), ("Crusader Kings III", 1158310), ("Stellaris", 281990), ("Thea 2: The Shattering", 606230)] if expected_count in (70, 74, 78, 84, 87, 90, 95) else []),
-                          *([("Europa Universalis IV", 236850), ("Victoria II", 42960), ("Victoria 3", 529340), ("The Life and Suffering of Sir Brante", 1272160)] if expected_count in (74, 78, 84, 87, 90, 95) else []),
-                          *([("Coral Island", 1158160), ("Rocksmith 2014 Edition Remastered Learn & Play", 221680), ("The Elder Scrolls III: Morrowind", 22320), ("Game Dev Tycoon", 239820)] if expected_count in (78, 84, 87, 90, 95) else []),
-                          *([("Age of Wonders 4", 1669000), ("Millennia", 1268590), ("Lords and Villeins", 1287530), ("Minion Masters", 489520), ("Medieval Dynasty", 1129580), ("Spellcaster University", 895620)] if expected_count in (84, 87, 90, 95) else []),
-                          *([("City Tales - Medieval Era", 3265070), ("Griftlands", 601840), ("Chinese Parents", 736190)] if expected_count in (87, 90, 95) else []),
-                          *([("Space Rangers HD: A War Apart", 214730), ("Renowned Explorers: International Society", 296970), ("Terraformers", 1244800)] if expected_count in (90, 95) else []),
-                          *([("Ropuka's Idle Island", 3416070), ("Sid Meier's Civilization V", 8930), ("Kingdom Come: Deliverance", 379430), ("Anno 1800", 916440), ("Against the Storm", 1336490)] if expected_count == 95 else [])):
+                          *([("Hades II", 1145350), ("Deep Rock Galactic", 548430)] if expected_count in (51, 54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95, 101) else []),
+                          *([("Mount & Blade II: Bannerlord", 261550), ("Crusader Kings III", 1158310), ("Stellaris", 281990), ("Thea 2: The Shattering", 606230)] if expected_count in (70, 74, 78, 84, 87, 90, 95, 101) else []),
+                          *([("Europa Universalis IV", 236850), ("Victoria II", 42960), ("Victoria 3", 529340), ("The Life and Suffering of Sir Brante", 1272160)] if expected_count in (74, 78, 84, 87, 90, 95, 101) else []),
+                          *([("Coral Island", 1158160), ("Rocksmith 2014 Edition Remastered Learn & Play", 221680), ("The Elder Scrolls III: Morrowind", 22320), ("Game Dev Tycoon", 239820)] if expected_count in (78, 84, 87, 90, 95, 101) else []),
+                          *([("Age of Wonders 4", 1669000), ("Millennia", 1268590), ("Lords and Villeins", 1287530), ("Minion Masters", 489520), ("Medieval Dynasty", 1129580), ("Spellcaster University", 895620)] if expected_count in (84, 87, 90, 95, 101) else []),
+                          *([("City Tales - Medieval Era", 3265070), ("Griftlands", 601840), ("Chinese Parents", 736190)] if expected_count in (87, 90, 95, 101) else []),
+                          *([("Space Rangers HD: A War Apart", 214730), ("Renowned Explorers: International Society", 296970), ("Terraformers", 1244800)] if expected_count in (90, 95, 101) else []),
+                          *([("Ropuka's Idle Island", 3416070), ("Sid Meier's Civilization V", 8930), ("Kingdom Come: Deliverance", 379430), ("Anno 1800", 916440), ("Against the Storm", 1336490)] if expected_count in (95, 101) else []),
+                          *([("Battle Brothers", 365360), ("Two Point Campus", 1649080), ("My Time at Portia", 666140), ("Pentiment", 1205520), ("while True: learn()", 619150), ("Knights of Pen and Paper 2", 310060)] if expected_count == 101 else [])):
             url = f"https://store.steampowered.com/app/{app}"
             page.locator("#search").fill(url)
             row = page.locator("#search-results > li")
@@ -789,7 +792,7 @@ def exercise(browser, base_url, engine, label, width, height):
         check(case, "Tab reaches the first real-catalog search result before browse actions",
               page.locator("#search-results button").first.evaluate(
                   "node => document.activeElement === node"), {"before": before, "after": after})
-        if expected_count in (51, 54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95):
+        if expected_count in (51, 54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95, 101):
             # Tab through actual links/buttons, including the later row in the scrollport.
             target = page.get_by_role("button", name="Add Hades II", exact=True)
             steps = 0
@@ -837,9 +840,9 @@ def exercise(browser, base_url, engine, label, width, height):
               and page.evaluate("location.hash") == hash_before_search_paging)
         page.locator("#search").fill("Hades")
         check(case, "typing a new query resets pagination and preserves distinct title matches",
-              page.locator("#search-results li > button").count() == (2 if expected_count in (51, 54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95) else 1)
+              page.locator("#search-results li > button").count() == (2 if expected_count in (51, 54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95, 101) else 1)
               and page.get_by_role("button", name="Add Hades", exact=True).count() == 1
-              and (expected_count not in (51, 54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95) or page.get_by_role("button", name="Add Hades II", exact=True).count() == 1))
+              and (expected_count not in (51, 54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95, 101) or page.get_by_role("button", name="Add Hades II", exact=True).count() == 1))
         page.locator("#search").fill("e")
         choices = page.locator("#search-results button:not([disabled])")
         check(case, "search exposes multiple keyboard-navigable suggestions",
