@@ -21,9 +21,9 @@ cmp /tmp/playmancer-104.json examples/catalog.multistore-104.real.json
 node --test test/reviewed-mixed-104.test.js
 ```
 
-Expected: 104 distinct profiles, 103 storefront-linked base games, 96 Steam / 19 Google Play / 12 itch.io (overlap). All 101 previous profiles and sources remain unchanged. The default 101 release, ranking, historical snapshots and reviewed gameplay evidence are unchanged. This is staging only; exact release/evidence binding and hosted acceptance remain separate.
+Expected: 104 distinct profiles, 103 storefront-linked base games, 96 Steam / 19 Google Play / 12 itch.io (overlap). All 101 previous profiles and sources remain unchanged. The previous 101 snapshot remains immutable and reproducible with `--candidate-101`. Ranking and reviewed gameplay evidence remain unchanged; share versions are not silently migrated.
 
-Opt-in release binding: catalog blob `235238b50f27fb54185bdea7eda50c5fda13e2cd`, observation blob `73f07e192ea32125b05bfb38d29f7bad530a4966`. Preserve 30 reviewed profiles, 30 receipts and 122 positive facts; 74 profiles remain unknown. Default remains 101. Candidate acceptance exercises 24/24/24/24/8 explorer pages, 76 reviewed storefront destinations, evidence and historical 101 replay at 390 and 1280 px.
+Default release binding: catalog blob `235238b50f27fb54185bdea7eda50c5fda13e2cd`, observation blob `73f07e192ea32125b05bfb38d29f7bad530a4966`. Preserve 30 reviewed profiles, 30 receipts and 122 positive facts; 74 profiles remain unknown. The default release configuration selects 104; public delivery requires exact hosted verification. Browser acceptance exercises 24/24/24/24/8 explorer pages, 76 reviewed storefront destinations, evidence and historical 101 replay at 390 and 1280 px.
 
 ```sh
 node scripts/build-release.mjs _site-104 --candidate-104
