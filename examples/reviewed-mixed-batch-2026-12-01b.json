@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-101-2026-12-01",
+  "reviewedAt": "2026-12-01",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q29900399",
+        "reference": "https://www.wikidata.org/wiki/Q29900399",
+        "redirectQids": []
+      },
+      "name": "Battle Brothers",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/365360",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "365360",
+          "url": "https://store.steampowered.com/app/365360"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q108858817",
+        "reference": "https://www.wikidata.org/wiki/Q108858817",
+        "redirectQids": []
+      },
+      "name": "Two Point Campus",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1649080",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1649080",
+          "url": "https://store.steampowered.com/app/1649080"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q61046582",
+        "reference": "https://www.wikidata.org/wiki/Q61046582",
+        "redirectQids": []
+      },
+      "name": "My Time at Portia",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/666140",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "666140",
+          "url": "https://store.steampowered.com/app/666140"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q112432074",
+        "reference": "https://www.wikidata.org/wiki/Q112432074",
+        "redirectQids": []
+      },
+      "name": "Pentiment",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1205520",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1205520",
+          "url": "https://store.steampowered.com/app/1205520"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q110668476",
+        "reference": "https://www.wikidata.org/wiki/Q110668476",
+        "redirectQids": []
+      },
+      "name": "while True: learn()",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/619150",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.nival.wtlm",
+          "url": "https://play.google.com/store/apps/details?id=com.nival.wtlm"
+        },
+        {
+          "store": "steam",
+          "id": "619150",
+          "url": "https://store.steampowered.com/app/619150"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q39053451",
+        "reference": "https://www.wikidata.org/wiki/Q39053451",
+        "redirectQids": []
+      },
+      "name": "Knights of Pen and Paper 2",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/310060",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.paradoxplaza.kopp2",
+          "url": "https://play.google.com/store/apps/details?id=com.paradoxplaza.kopp2"
+        },
+        {
+          "store": "steam",
+          "id": "310060",
+          "url": "https://store.steampowered.com/app/310060"
+        }
+      ]
+    }
+  ]
+}
