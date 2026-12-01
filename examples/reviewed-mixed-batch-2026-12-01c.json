@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-104-2026-12-01",
+  "reviewedAt": "2026-12-01",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q68348539",
+        "reference": "https://www.wikidata.org/wiki/Q68348539",
+        "redirectQids": []
+      },
+      "name": "Swag and Sorcery",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/929010",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "929010",
+          "url": "https://store.steampowered.com/app/929010"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q106960062",
+        "reference": "https://www.wikidata.org/wiki/Q106960062",
+        "redirectQids": []
+      },
+      "name": "Gamedec - Definitive Edition",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/917720",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "917720",
+          "url": "https://store.steampowered.com/app/917720"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q106561137",
+        "reference": "https://www.wikidata.org/wiki/Q106561137",
+        "redirectQids": []
+      },
+      "name": "Godhood",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/917150",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "917150",
+          "url": "https://store.steampowered.com/app/917150"
+        }
+      ]
+    }
+  ]
+}
