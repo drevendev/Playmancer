@@ -1003,7 +1003,42 @@ def exercise(browser, base_url, engine, label, width, height):
               and page.locator("#platform").input_value() == "windows")
         # Source-backed outbound navigation never converts an unknown filter
         # into a passing candidate or changes the exact shared basket.
-        hades_row = page.locator("#partition-list li").filter(has_text="Uncertain · Hades:")
+        partition_rows = page.locator("#partition-list > li")
+        # Opening a bounded disclosure mounts rows on the native toggle event.
+        partition_rows.first.wait_for(state="visible")
+        hades_row = partition_rows.filter(has_text="Uncertain · Hades:")
+        if expected_count > 96:
+            next_page = page.locator("#partition-next")
+            page_status = page.locator("#partition-page-status")
+            next_page.wait_for(state="visible")
+            visited = [page_status.inner_text()]
+            max_pages = (expected_count + 23) // 24
+            check(case, "strict-filter partition starts on bounded first page",
+                  "Page 1 of " in visited[0]
+                  and 0 < partition_rows.count() <= 24
+                  and hades_row.count() == 0,
+                  details={"status": visited[0], "rows": partition_rows.count()})
+            while hades_row.count() == 0 and len(visited) < max_pages and next_page.is_enabled():
+                previous_status = visited[-1]
+                next_page.focus()
+                next_page.press("Enter")
+                page.wait_for_function(
+                    "previous => document.querySelector('#partition-page-status').textContent !== previous",
+                    arg=previous_status)
+                visited.append(page_status.inner_text())
+                check(case, "native uncertainty pagination keeps rows bounded and basket strict",
+                      visited[-1] not in visited[:-1]
+                      and 0 < partition_rows.count() <= 24
+                      and page.evaluate("location.hash") == strict_hash
+                      and page.locator("#results > li").count() == 0
+                      and page.locator("#coop").is_checked()
+                      and page.locator("#platform").input_value() == "windows",
+                      details={"pages": visited[:], "rows": partition_rows.count()})
+            check(case, "strict-filter unknown Hades is reachable on a later bounded page",
+                  len(visited) > 1 and hades_row.count() == 1
+                  and hades_row.get_attribute("data-game-id") == "wikidata:q59756366",
+                  details={"pages": visited, "matches": hades_row.count(),
+                           "next_disabled": next_page.is_disabled()})
         hades_store = hades_row.locator(".storefront-links a")
         check(case, "strict-filter unknown Hades has a safe recorded store inspection link",
               hades_row.count() == 1
