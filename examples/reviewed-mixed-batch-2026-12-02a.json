@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-107-2026-12-02",
+  "reviewedAt": "2026-12-02",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q23795638",
+        "reference": "https://www.wikidata.org/wiki/Q23795638",
+        "redirectQids": []
+      },
+      "name": "Rebuild 3: Gangs of Deadsville",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/257170",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "257170",
+          "url": "https://store.steampowered.com/app/257170"
+        },
+        {
+          "store": "itch",
+          "id": "northwaygames.itch.io/rebuild3",
+          "url": "https://northwaygames.itch.io/rebuild3"
+        },
+        {
+          "store": "googleplay",
+          "id": "air.com.sarahnorthway.rebuild3",
+          "url": "https://play.google.com/store/apps/details?id=air.com.sarahnorthway.rebuild3"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q86497383",
+        "reference": "https://www.wikidata.org/wiki/Q86497383",
+        "redirectQids": []
+      },
+      "name": "Terra Nil",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1593030",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1593030",
+          "url": "https://store.steampowered.com/app/1593030"
+        },
+        {
+          "store": "itch",
+          "id": "devolverdigital.itch.io/terra-nil",
+          "url": "https://devolverdigital.itch.io/terra-nil"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q109647700",
+        "reference": "https://www.wikidata.org/wiki/Q109647700",
+        "redirectQids": []
+      },
+      "name": "Factory Town",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/860890",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "860890",
+          "url": "https://store.steampowered.com/app/860890"
+        }
+      ]
+    }
+  ]
+}
