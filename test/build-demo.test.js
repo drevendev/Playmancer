@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
@@ -67,5 +67,59 @@ test("static build is self-contained and byte-identical on repeat", async () => 
     assert.ok(firstWorker.toString("utf8").startsWith(`// playmancer-revision:${expectedRevision}\n`));
     assert.match(html, /new Worker\(new URL\("\.\/bridge-worker\.js"/);
     assert.equal(await readFile(join(out, ".nojekyll"), "utf8"), "");
+  } finally { await rm(out, { recursive: true, force: true }); }
+});
+
+
+test("fixed fictional inline pilot policy preserves source, worker and explicit catalog behavior", async () => {
+  const out = await mkdtemp(join(tmpdir(), "playmancer-pilot-policy-"));
+  try {
+    const { DEMO_SNAPSHOT } = await import("../src/demo.js");
+    const { reviewedPilot } = await import("../src/bridge-preview.js");
+    const script = fileURLToPath(new URL("../scripts/build-demo.mjs", import.meta.url));
+    const build = (dir, ...args) => execFileSync(process.execPath, [script, dir, ...args]);
+    const readPolicy = source => {
+      const start = "function reviewedPilot(";
+      const end = "function buildBridgePreview(";
+      assert.equal(source.split(start).length, 2);
+      assert.equal(source.split(end).length, 2);
+      const from = source.indexOf(start), to = source.indexOf(end);
+      assert.ok(to > from);
+      return new Function(source.slice(from, to) + "\nreturn reviewedPilot;")();
+    };
+    const defaultDir = join(out, "default");
+    build(defaultDir);
+    const html = await readFile(join(defaultDir, "index.html"), "utf8");
+    const worker = await readFile(join(defaultDir, "bridge-worker.js"), "utf8");
+    assert.equal(DEMO_SNAPSHOT.snapshotId, "synthetic-demo-1");
+    assert.equal(reviewedPilot(DEMO_SNAPSHOT.snapshotId), false);
+    assert.match(html, /function reviewedPilot\(\) \{ return false; \}/);
+    assert.equal(readPolicy(html)(DEMO_SNAPSHOT.snapshotId), reviewedPilot(DEMO_SNAPSHOT.snapshotId));
+
+    // An explicitly supplied snapshot may use a different ID. Keep even the
+    // unusual legacy pilot-prefix semantics in the general builder/worker.
+    const customId = "wikidata-genre-pilot-custom-test";
+    const snapshot = join(out, "explicit.json");
+    await writeFile(snapshot, JSON.stringify({ ...DEMO_SNAPSHOT, snapshotId: customId }));
+    const customDir = join(out, "explicit");
+    build(customDir, "--catalog", snapshot);
+    const customHtml = await readFile(join(customDir, "index.html"), "utf8");
+    const customWorker = await readFile(join(customDir, "bridge-worker.js"), "utf8");
+    assert.ok(customHtml.includes(customId));
+    assert.doesNotMatch(customHtml, /function reviewedPilot\(\) \{ return false; \}/);
+    assert.equal(customWorker, worker, "fixed inline specialization must not change worker bytes");
+    const explicit = readPolicy(customHtml), workerPolicy = readPolicy(worker);
+    for (const id of [
+      DEMO_SNAPSHOT.snapshotId, customId, "multi-store-genre-pilot-custom-test",
+      "multi-store-identity-candidate-107-2026-12-02",
+      "multi-store-identity-candidate-110-2026-12-02",
+      "multi-store-identity-candidate-111-2026-12-02", "unreviewed-custom",
+    ]) {
+      assert.equal(explicit(id), reviewedPilot(id), id);
+      assert.equal(workerPolicy(id), reviewedPilot(id), id);
+    }
+    assert.equal(explicit(customId), true);
+    assert.equal(workerPolicy("multi-store-identity-candidate-110-2026-12-02"), true);
+    assert.equal(workerPolicy("multi-store-identity-candidate-111-2026-12-02"), false);
   } finally { await rm(out, { recursive: true, force: true }); }
 });
