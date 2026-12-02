@@ -22,3 +22,11 @@ node --test test/reviewed-mixed-107.test.js
 ```
 
 Expected: 107 distinct profiles, 106 storefront-linked base games, 99 Steam / 20 Google Play / 14 itch.io (overlap). All 104 previous profiles and sources remain unchanged. The default 104 release, ranking, historical snapshots and reviewed gameplay evidence are unchanged. Staging only; exact release binding and hosted acceptance remain separate.
+
+Opt-in release binding: catalog blob `43f70ce45f821465ab5e985b5fde59818f01e29c`, observation blob `de27f0ac2ed5483516e37a8c3eda155edc69b78e`. Preserve 30 reviewed profiles, 30 receipts and 122 positive facts; 77 profiles remain unknown. Default remains 104. Candidate acceptance exercises 24/24/24/24/11 explorer pages, 82 reviewed storefront destinations, evidence and historical 104 replay at 390 and 1280 px.
+
+```sh
+node scripts/build-release.mjs _site-107 --candidate-107
+python3 scripts/release-preflight.py _site-107 --candidate-107
+python3 scripts/browser-mixed-107-acceptance.py
+```

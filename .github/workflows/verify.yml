@@ -111,6 +111,8 @@ jobs:
         run: python scripts/browser-mixed-101-acceptance.py
       - name: Exercise additive 104-game catalog candidate and historical replay
         run: python scripts/browser-mixed-104-acceptance.py
+      - name: Exercise additive 107-game catalog candidate and historical replay
+        run: python scripts/browser-mixed-107-acceptance.py
       - name: Exercise Gameplay Facts on the exact 58-game release candidate
         env:
           PLAYMANCER_EXPECTED_CATALOG_COUNT: "58"
@@ -195,6 +197,13 @@ jobs:
           node scripts/build-release.mjs /tmp/playmancer-release104 --candidate-104
           python scripts/release-preflight.py /tmp/playmancer-release104 --candidate-104
           python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release104
+      - name: Exercise Gameplay Facts on the exact 107-game release candidate
+        env:
+          PLAYMANCER_EXPECTED_CATALOG_COUNT: "107"
+        run: |
+          node scripts/build-release.mjs /tmp/playmancer-release107 --candidate-107
+          python scripts/release-preflight.py /tmp/playmancer-release107 --candidate-107
+          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release107
       - name: Exercise 1,000-profile synthetic catalog discovery and share restoration
         run: python scripts/browser-large-catalog-acceptance.py
       - name: Exercise bounded Gameplay Facts on the validated sparse release fixture

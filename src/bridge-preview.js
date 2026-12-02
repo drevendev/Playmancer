@@ -80,7 +80,7 @@ function classify(game, {platform, coopOnly}, exclusions, positiveOnlyPlatforms)
 export function reviewedPilot(snapshotId) {
   return snapshotId.startsWith('wikidata-genre-pilot-') ||
     snapshotId.startsWith('multi-store-genre-pilot-') ||
-    ['54-2026-11-26','58-2026-11-27','62-2026-11-27','66-2026-11-28','70-2026-11-28','74-2026-11-28','78-2026-11-29','84-2026-11-29','87-2026-11-29','90-2026-11-30','95-2026-12-01','101-2026-12-01','104-2026-12-01'].some(suffix => snapshotId === 'multi-store-identity-candidate-' + suffix);
+    ['54-2026-11-26','58-2026-11-27','62-2026-11-27','66-2026-11-28','70-2026-11-28','74-2026-11-28','78-2026-11-29','84-2026-11-29','87-2026-11-29','90-2026-11-30','95-2026-12-01','101-2026-12-01','104-2026-12-01','107-2026-12-02'].some(suffix => snapshotId === 'multi-store-identity-candidate-' + suffix);
 }
 export function buildBridgePreview({catalog, snapshotId, startId, endId,
     platform='any',coopOnly=false,excluded=[],maxHops=4,minSimilarity=.1}={}) {
