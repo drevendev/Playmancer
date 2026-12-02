@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-110-2026-12-02",
+  "reviewedAt": "2026-12-02",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q5519847",
+        "reference": "https://www.wikidata.org/wiki/Q5519847",
+        "redirectQids": []
+      },
+      "name": "Game Dev Story",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1847240",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1847240",
+          "url": "https://store.steampowered.com/app/1847240"
+        },
+        {
+          "store": "googleplay",
+          "id": "net.kairosoft.android.gamedev3en",
+          "url": "https://play.google.com/store/apps/details?id=net.kairosoft.android.gamedev3en"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q901362",
+        "reference": "https://www.wikidata.org/wiki/Q901362",
+        "redirectQids": []
+      },
+      "name": "Mount & Blade",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/22100",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "22100",
+          "url": "https://store.steampowered.com/app/22100"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q112618504",
+        "reference": "https://www.wikidata.org/wiki/Q112618504",
+        "redirectQids": []
+      },
+      "name": "Ara: History Untold Anniversary Edition",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/2021880",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "2021880",
+          "url": "https://store.steampowered.com/app/2021880"
+        }
+      ]
+    }
+  ]
+}
