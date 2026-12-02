@@ -447,6 +447,26 @@ self.onmessage = ({ data }) => {
 };
 `].join("\n\n");
 new Script(workerScript, { filename: "playmancer-bridge-worker.js" });
+// The default authored player has one immutable fictional snapshot. Its inline
+// ranking and Bridge callers always use that snapshot, not an arbitrary ID.
+// Keep the full worker and all explicit --catalog builds on the shared policy.
+if (selectedSnapshot === null && effectiveSnapshot.kind === "synthetic" &&
+    effectiveSnapshot.snapshotId === "synthetic-demo-1") {
+  const { reviewedPilot } = await import(new URL("../src/bridge-preview.js", import.meta.url));
+  if (reviewedPilot(effectiveSnapshot.snapshotId))
+    throw new Error("Default fictional snapshot unexpectedly matches reviewed pilot policy");
+  const source = parts[3];
+  const start = "function reviewedPilot(snapshotId) {\n";
+  const end = "function buildBridgePreview(";
+  const from = source.indexOf(start), to = source.indexOf(end);
+  if (source.split(start).length !== 2 || source.split(end).length !== 2 || from < 0 || to <= from)
+    throw new Error("Unexpected default fictional pilot specialization boundary");
+  const definition = source.slice(from, to);
+  const knownShape = /^function reviewedPilot\(snapshotId\) \{\nreturn snapshotId\.startsWith\('wikidata-genre-pilot-'\) \|\|\nsnapshotId\.startsWith\('multi-store-genre-pilot-'\) \|\|\n\['\d+-\d{4}-\d{2}-\d{2}'(?:,'\d+-\d{4}-\d{2}-\d{2}')*\]\.some\(suffix => snapshotId === 'multi-store-identity-candidate-' \+ suffix\);\}\n$/;
+  if (!knownShape.test(definition))
+    throw new Error("Unexpected reviewed pilot policy structure");
+  parts[3] = source.slice(0, from) + "function reviewedPilot() { return false; }\n" + source.slice(to);
+}
 const script = parts.join("\n\n");
 // Compile, never execute, the merged browser code before replacing an artifact.
 // Individual modules can parse while conflicting declarations break their bundle.
