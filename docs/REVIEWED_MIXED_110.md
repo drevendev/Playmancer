@@ -1,4 +1,4 @@
-# Reviewed mixed-store expansion: 110-profile candidate
+# Reviewed mixed-store expansion: 110-profile release
 
 Refs #268. Reviewed December 2, 2026. Base: `catalog.multistore-107.real.json` (blob `43f70ce45f821465ab5e985b5fde59818f01e29c`).
 
@@ -21,9 +21,9 @@ cmp /tmp/playmancer-110.json examples/catalog.multistore-110.real.json
 node --test test/reviewed-mixed-110.test.js
 ```
 
-Expected: 110 distinct profiles, 109 storefront-linked base games, 102 Steam / 21 Google Play / 14 itch.io (overlap). All 107 previous profiles and sources remain unchanged. The default 107 release is unchanged. This is staging only: strict release binding, historical replay and independent hosted verification are still required before promotion.
+Expected: 110 distinct profiles, 109 storefront-linked base games, 102 Steam / 21 Google Play / 14 itch.io (overlap). All 107 previous profiles and sources remain unchanged. The previous 107 snapshot remains immutable and reproducible with `--candidate-107`. Ranking and reviewed gameplay evidence remain unchanged; share versions are not silently migrated.
 
-Opt-in release binding: catalog blob `e6f568285c739169fea57a6d6f285c95ee8b17bb`, observation blob `d7abe41e89dce8baefbe38a6c99750a632d91c96`. Preserve 30 reviewed profiles, 30 receipts and 122 positive facts; 80 profiles remain unknown. Default remains 107. Candidate acceptance exercises 24/24/24/24/14 explorer pages, 86 reviewed storefront destinations, the ambiguous Mount & Blade title and exact store identities, and historical 107 replay at 390 and 1280 px.
+Default release binding: catalog blob `e6f568285c739169fea57a6d6f285c95ee8b17bb`, observation blob `d7abe41e89dce8baefbe38a6c99750a632d91c96`. Preserve 30 reviewed profiles, 30 receipts and 122 positive facts; 80 profiles remain unknown. The default release configuration selects 110; public delivery requires exact hosted verification. Browser acceptance exercises 24/24/24/24/14 explorer pages, 86 reviewed storefront destinations, the ambiguous Mount & Blade title and exact store identities, and historical 107 replay at 390 and 1280 px.
 
 ```sh
 node scripts/build-release.mjs _site-110 --candidate-110
