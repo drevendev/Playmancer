@@ -173,7 +173,7 @@ with tempfile.TemporaryDirectory(prefix="playmancer-next-mixed-") as directory:
                             assert results.count() == 1,(width,query,results.count())
                         button = results.get_by_role("button",name="Add "+row["name"],exact=True)
                         assert button.count() == 1
-                        result_row = results.filter(has=button)
+                        result_row = results.filter(has=page.get_by_role("button", name="Add "+row["name"], exact=True))
                         assert set(result_row.locator(".storefront-links a").evaluate_all("(nodes)=>nodes.map(n=>n.href)")) == {s["url"] for s in row["stores"]}
                     for store in row["stores"]:
                         selector = page.locator("#store-filter")
