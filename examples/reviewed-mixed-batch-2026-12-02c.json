@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-112-2026-12-02",
+  "reviewedAt": "2026-12-02",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q142313189",
+        "reference": "https://www.wikidata.org/wiki/Q142313189",
+        "redirectQids": []
+      },
+      "name": "Your Big, Cute Monster Farm",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/3659410",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "3659410",
+          "url": "https://store.steampowered.com/app/3659410"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q124485776",
+        "reference": "https://www.wikidata.org/wiki/Q124485776",
+        "redirectQids": []
+      },
+      "name": "Writer's Rush",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/2745800",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "2745800",
+          "url": "https://store.steampowered.com/app/2745800"
+        }
+      ]
+    }
+  ]
+}
