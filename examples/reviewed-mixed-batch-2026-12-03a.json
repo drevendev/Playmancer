@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-115-2026-12-03",
+  "reviewedAt": "2026-12-03",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q48812342",
+        "reference": "https://www.wikidata.org/wiki/Q48812342",
+        "redirectQids": []
+      },
+      "name": "Crest - an indirect god sim",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/341710",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "eatcreatesleep.itch.io/crest",
+          "url": "https://eatcreatesleep.itch.io/crest"
+        },
+        {
+          "store": "steam",
+          "id": "341710",
+          "url": "https://store.steampowered.com/app/341710"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q122342725",
+        "reference": "https://www.wikidata.org/wiki/Q122342725",
+        "redirectQids": []
+      },
+      "name": "Talk to Strangers",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/963280",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "postmortempixels.itch.io/talk-to-strangers",
+          "url": "https://postmortempixels.itch.io/talk-to-strangers"
+        },
+        {
+          "store": "steam",
+          "id": "963280",
+          "url": "https://store.steampowered.com/app/963280"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q62989339",
+        "reference": "https://www.wikidata.org/wiki/Q62989339",
+        "redirectQids": []
+      },
+      "name": "HEADLINER",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/680980",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "unboundcreations.itch.io/headliner",
+          "url": "https://unboundcreations.itch.io/headliner"
+        },
+        {
+          "store": "steam",
+          "id": "680980",
+          "url": "https://store.steampowered.com/app/680980"
+        }
+      ]
+    }
+  ]
+}
