@@ -20,3 +20,11 @@ node --test test/reviewed-mixed-115.test.js
 ```
 
 Expected: 115 distinct profiles, 114 storefront-linked base games, 107 Steam / 21 Google Play / 17 itch.io (overlap). Preserve all 112 prior records and sources, historical versions and the default 112. All new gameplay evidence is unknown. This is an unbound catalog candidate, not a live publication.
+
+Opt-in release binding: catalog blob `388c17c294a5d298276d7b5cce1a2788198941a7`, observation blob `4b106acd42a5f312366f6b2713ed086dbbe5c77a`. Preserve the 30 reviewed profiles and 122 positive facts; 85 profiles remain unknown. Default remains 112. Candidate acceptance checks all five explorer pages, 94 recorded storefront destinations and historical 112 replay at 390 and 1280 px.
+
+```sh
+node scripts/build-release.mjs _site-115 --candidate-115
+python3 scripts/release-preflight.py _site-115 --candidate-115
+python3 scripts/browser-mixed-115-acceptance.py
+```
