@@ -21,7 +21,8 @@ import { prepareObservations, REVIEWED_OBSERVATIONS_SHA, REVIEWED_CATALOG_SHA, O
   CATALOG_104_ID, CATALOG_104_SHA, OBSERVATIONS_104_SHA,
   CATALOG_107_ID, CATALOG_107_SHA, OBSERVATIONS_107_SHA,
   CATALOG_110_ID, CATALOG_110_SHA, OBSERVATIONS_110_SHA,
-  CATALOG_112_ID, CATALOG_112_SHA, OBSERVATIONS_112_SHA } from '../src/observations.js';
+  CATALOG_112_ID, CATALOG_112_SHA, OBSERVATIONS_112_SHA,
+  CATALOG_115_ID, CATALOG_115_SHA, OBSERVATIONS_115_SHA } from '../src/observations.js';
 
 export const OBSERVATION_CATALOG_ID = 'multi-store-genre-pilot-30-2026-10-28';
 // Exact bindings; the candidate never aliases the live snapshot.
@@ -66,6 +67,8 @@ const bindings = new Map([
     file: 'examples/semantic-tags-reviewed-30.catalog110.v1.json' }],
   [CATALOG_112_ID, { catalogSha: CATALOG_112_SHA, evidence: OBSERVATIONS_112_SHA,
     file: 'examples/semantic-tags-reviewed-30.catalog112.v1.json' }],
+  [CATALOG_115_ID, { catalogSha: CATALOG_115_SHA, evidence: OBSERVATIONS_115_SHA,
+    file: 'examples/semantic-tags-reviewed-30.catalog115.v1.json' }],
 ]);
 export const gitObservationBlob = bytes => createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
 const observationJSON = value => JSON.stringify(value).replace(/[<>&\u2028\u2029]/g,

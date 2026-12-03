@@ -114,6 +114,7 @@ test("fixed fictional inline pilot policy preserves source, worker and explicit 
       "multi-store-identity-candidate-107-2026-12-02",
       "multi-store-identity-candidate-110-2026-12-02",
       "multi-store-identity-candidate-112-2026-12-02",
+      "multi-store-identity-candidate-115-2026-12-03",
       "multi-store-identity-candidate-111-2026-12-02", "unreviewed-custom",
     ]) {
       assert.equal(explicit(id), reviewedPilot(id), id);
@@ -122,6 +123,8 @@ test("fixed fictional inline pilot policy preserves source, worker and explicit 
     assert.equal(explicit(customId), true);
     assert.equal(workerPolicy("multi-store-identity-candidate-110-2026-12-02"), true);
     assert.equal(workerPolicy("multi-store-identity-candidate-112-2026-12-02"), true);
+    assert.equal(workerPolicy("multi-store-identity-candidate-115-2026-12-03"), true);
+    assert.equal(workerPolicy("multi-store-identity-candidate-114-2026-12-03"), false);
     assert.equal(workerPolicy("multi-store-identity-candidate-111-2026-12-02"), false);
   } finally { await rm(out, { recursive: true, force: true }); }
 });
