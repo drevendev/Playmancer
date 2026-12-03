@@ -1,0 +1,113 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { readFile } from "node:fs/promises";
+
+// Frozen reference from master 9d5b53839994d0b86e18ec85c3520634c20230fa, before receipt compaction.
+// New snapshots may extend the production table, but must not alter these
+// historical outputs (including link order, labels, and destinations).
+const historicalCounts = [
+  ["multi-store-genre-pilot-2026-10-28",3],
+  ["multi-store-genre-pilot-30-2026-10-28",4],
+  ["multi-store-genre-pilot-31-2026-11-24",5],
+  ["multi-store-genre-pilot-35-2026-11-24",6],
+  ["multi-store-genre-pilot-51-2026-11-25",8],
+  ["multi-store-identity-candidate-54-2026-11-26",10],
+  ["multi-store-identity-candidate-58-2026-11-27",12],
+  ["multi-store-identity-candidate-62-2026-11-27",14],
+  ["multi-store-identity-candidate-66-2026-11-28",16],
+  ["multi-store-identity-candidate-70-2026-11-28",18],
+  ["multi-store-identity-candidate-74-2026-11-28",20],
+  ["multi-store-identity-candidate-78-2026-11-29",22],
+  ["multi-store-identity-candidate-84-2026-11-29",24],
+  ["multi-store-identity-candidate-87-2026-11-29",26],
+  ["multi-store-identity-candidate-90-2026-11-30",28],
+  ["multi-store-identity-candidate-95-2026-12-01",30],
+  ["multi-store-identity-candidate-101-2026-12-01",32],
+  ["multi-store-identity-candidate-104-2026-12-01",34],
+  ["multi-store-identity-candidate-107-2026-12-02",36],
+  ["multi-store-identity-candidate-110-2026-12-02",38],
+  ["multi-store-identity-candidate-112-2026-12-02",40],
+  ["multi-store-identity-candidate-115-2026-12-03",42],
+  ["multi-store-identity-candidate-116-2026-12-03",44],
+];
+const historicalLinks = [
+  ["Original Wikidata games","docs/REAL_PILOT.md"],
+  ["Seven added Wikidata games","docs/REAL_EXPANSION.md"],
+  ["Six new Wikidata games","docs/REAL_EXPANSION_30.md"],
+  ["Bellbloom source receipt","docs/REAL_EXPANSION_31.md"],
+  ["Four reviewed Steam game receipts","examples/reviewed-steam-batch-2026-11-24.json"],
+  ["51-game expansion receipts","docs/REAL_EXPANSION_51.md"],
+  ["Sixteen reviewed Steam game receipts","examples/reviewed-steam-batch-2026-11-25.json"],
+  ["Mixed-store expansion receipts","docs/REVIEWED_MIXED_54.md"],
+  ["Three reviewed mixed-store game receipts","examples/reviewed-mixed-batch-2026-11-26.json"],
+  ["58-game mixed-store expansion receipts","docs/REVIEWED_MIXED_58.md"],
+  ["Four additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-11-27.json"],
+  ["62-game mixed-store expansion receipts","docs/REVIEWED_MIXED_62.md"],
+  ["Four additional reviewed game receipts","examples/reviewed-mixed-batch-2026-11-27b.json"],
+  ["66-game mixed-store expansion receipts","docs/REVIEWED_MIXED_66.md"],
+  ["Four additional reviewed game receipts","examples/reviewed-mixed-batch-2026-11-28.json"],
+  ["70-game expansion receipts","docs/REVIEWED_MIXED_70.md"],
+  ["Four additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-11-28b.json"],
+  ["74-game expansion receipts","docs/REVIEWED_MIXED_74.md"],
+  ["Four additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-11-28c.json"],
+  ["78-game expansion receipts","docs/REVIEWED_MIXED_78.md"],
+  ["Four additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-11-29.json"],
+  ["84-game expansion receipts","docs/REVIEWED_MIXED_84.md"],
+  ["Six additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-11-29b.json"],
+  ["87-game expansion receipts","docs/REVIEWED_MIXED_87.md"],
+  ["Three additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-11-29c.json"],
+  ["90-game expansion receipts","docs/REVIEWED_MIXED_90.md"],
+  ["Three additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-11-30a.json"],
+  ["95-game expansion receipts","docs/REVIEWED_MIXED_95.md"],
+  ["Five additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-12-01a.json"],
+  ["101-game expansion receipts","docs/REVIEWED_MIXED_101.md"],
+  ["Six additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-12-01b.json"],
+  ["104-game expansion receipts","docs/REVIEWED_MIXED_104.md"],
+  ["Three additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-12-01c.json"],
+  ["107-game expansion receipts","docs/REVIEWED_MIXED_107.md"],
+  ["Three additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-12-02a.json"],
+  ["110-game expansion receipts","docs/REVIEWED_MIXED_110.md"],
+  ["Three additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-12-02b.json"],
+  ["112-game expansion receipts","docs/REVIEWED_MIXED_112.md"],
+  ["Two additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-12-02c.json"],
+  ["115-game expansion receipts","docs/REVIEWED_MIXED_115.md"],
+  ["Three additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-12-03a.json"],
+  ["116-game expansion receipts","docs/REVIEWED_MIXED_116.md"],
+  ["One additional reviewed mixed-store receipt","examples/reviewed-mixed-batch-2026-12-03b.json"],
+  ["Dreven Games storefronts","docs/STOREFRONTS.md"],
+];
+
+test("all historical snapshot receipt rows retain exact accessible links and order", async () => {
+  const source = await readFile(new URL("../src/demo-ui.js", import.meta.url), "utf8");
+  const matches = [...source.matchAll(/function renderCatalogReceipts\(\) \{[\s\S]*?\n\}/g)];
+  assert.equal(matches.length, 1);
+  const base = "https://github.com/drevendev/Playmancer/blob/9d5b53839994d0b86e18ec85c3520634c20230fa/";
+  const element = (tag, label, className) => ({
+    tag, label, className, children: [],
+    append(...items) { this.children.push(...items); },
+  });
+  const render = new Function("CATALOG_VERSION", "catalogReceiptBase", "element",
+    matches[0][0] + "\nreturn renderCatalogReceipts();");
+  for (const [id, count] of historicalCounts) {
+    const row = render(id, () => base, element);
+    assert.equal(row.tag, "span", id);
+    assert.equal(row.className, "source-receipts", id);
+    const expected = [...historicalLinks.slice(0, count - 1), historicalLinks.at(-1)];
+    const children = ["Snapshot field receipts: "];
+    for (const [index, [label, path]] of expected.entries()) {
+      if (index) children.push("; ");
+      children.push({
+        ...element("a", label),
+        href: base + path,
+        target: "_blank",
+        rel: "noopener noreferrer",
+      });
+    }
+    assert.deepEqual(row.children, children, id);
+  }
+  for (const id of ["synthetic-demo-1", "", "unknown", null,
+    "multi-store-identity-candidate-116-2026-12-03-future",
+    "MULTI-STORE-IDENTITY-CANDIDATE-116-2026-12-03"]) {
+    assert.equal(render(id, () => { throw new Error("unexpected receipt base"); }, element), null, String(id));
+  }
+});
