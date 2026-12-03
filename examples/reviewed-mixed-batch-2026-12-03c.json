@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-119-2026-12-03",
+  "reviewedAt": "2026-12-03",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q107718792",
+        "reference": "https://www.wikidata.org/wiki/Q107718792",
+        "redirectQids": []
+      },
+      "name": "Hammerting",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/760650",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "760650",
+          "url": "https://store.steampowered.com/app/760650"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q106804267",
+        "reference": "https://www.wikidata.org/wiki/Q106804267",
+        "redirectQids": []
+      },
+      "name": "Secret Government",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/946990",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "946990",
+          "url": "https://store.steampowered.com/app/946990"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q22019736",
+        "reference": "https://www.wikidata.org/wiki/Q22019736",
+        "redirectQids": []
+      },
+      "name": "Randal's Monday",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/314810",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "314810",
+          "url": "https://store.steampowered.com/app/314810"
+        }
+      ]
+    }
+  ]
+}
