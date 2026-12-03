@@ -82,9 +82,9 @@ test("all historical snapshot receipt rows retain exact accessible links and ord
   const matches = [...source.matchAll(/function renderCatalogReceipts\(\) \{[\s\S]*?\n\}/g)];
   assert.equal(matches.length, 1);
   const base = "https://github.com/drevendev/Playmancer/blob/9d5b53839994d0b86e18ec85c3520634c20230fa/";
+  function append(...items) { this.children.push(...items); }
   const element = (tag, label, className) => ({
-    tag, label, className, children: [],
-    append(...items) { this.children.push(...items); },
+    tag, label, className, children: [], append,
   });
   const render = new Function("CATALOG_VERSION", "catalogReceiptBase", "element",
     matches[0][0] + "\nreturn renderCatalogReceipts();");
