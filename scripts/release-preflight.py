@@ -57,7 +57,7 @@ candidates = {
 }
 assert len(args) <= 2 and (len(args) < 2 or args[1] in candidates) and (not args or not args[0].startswith('-')), 'Expected [site [--candidate-30|--candidate-31|--candidate-35|--candidate-51|--candidate-54|--candidate-58|--candidate-62|--candidate-66|--candidate-70|--candidate-74|--candidate-78|--candidate-84|--candidate-87|--candidate-90|--candidate-95|--candidate-101|--candidate-104|--candidate-107|--candidate-110|--candidate-112|--candidate-115]]'
 site = Path(args[0] if args else '_site').resolve()
-expected_catalog, expected_evidence, expected_count = candidates[args[1]] if len(args) == 2 else candidates['--candidate-112']
+expected_catalog, expected_evidence, expected_count = candidates[args[1]] if len(args) == 2 else candidates['--candidate-115']
 root = Path(__file__).resolve().parents[1]
 base = {'index.html','.nojekyll','bridge-worker.js','player.css'}
 expected = base | {'observations.html'}
