@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-116-2026-12-03",
+  "reviewedAt": "2026-12-03",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q135075635",
+        "reference": "https://www.wikidata.org/wiki/Q135075635",
+        "redirectQids": []
+      },
+      "name": "Everything is Crab",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/3526710",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.SecretModeLimited.EverythingisCrab",
+          "url": "https://play.google.com/store/apps/details?id=com.SecretModeLimited.EverythingisCrab"
+        },
+        {
+          "store": "steam",
+          "id": "3526710",
+          "url": "https://store.steampowered.com/app/3526710"
+        }
+      ]
+    }
+  ]
+}
