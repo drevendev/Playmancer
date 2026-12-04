@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "baseSnapshotId": "multi-store-identity-candidate-121-2026-12-04",
+  "snapshotId": "multi-store-identity-enrichment-121-2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "gameId": "wikidata:q16273544",
+  "expectedSourceId": "reviewed-mixed-multi-store-identity-candidate-121-2026-12-04-wikidata-q16273544",
+  "identityRevision": "2577630696",
+  "reviewedSameBaseGame": true,
+  "store": {
+    "store": "googleplay",
+    "id": "su.sovietgames.everlasting_summer",
+    "url": "https://play.google.com/store/apps/details?id=su.sovietgames.everlasting_summer"
+  }
+}
