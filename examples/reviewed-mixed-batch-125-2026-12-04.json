@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-125-2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q18758128",
+        "reference": "https://www.wikidata.org/wiki/Q18758128",
+        "redirectQids": [
+          "Q131428020"
+        ]
+      },
+      "name": "UnderRail",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/250520",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "250520",
+          "url": "https://store.steampowered.com/app/250520"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q106967668",
+        "reference": "https://www.wikidata.org/wiki/Q106967668",
+        "redirectQids": []
+      },
+      "name": "Going Medieval",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1029780",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1029780",
+          "url": "https://store.steampowered.com/app/1029780"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q97212081",
+        "reference": "https://www.wikidata.org/wiki/Q97212081",
+        "redirectQids": []
+      },
+      "name": "Golf Club Nostalgia",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1556870",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1556870",
+          "url": "https://store.steampowered.com/app/1556870"
+        }
+      ]
+    }
+  ]
+}
