@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-121-2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q21775720",
+        "reference": "https://www.wikidata.org/wiki/Q21775720",
+        "redirectQids": []
+      },
+      "name": "Emily is Away",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/417860",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "417860",
+          "url": "https://store.steampowered.com/app/417860"
+        },
+        {
+          "store": "itch",
+          "id": "kyleseeley23.itch.io/emilyisaway",
+          "url": "https://kyleseeley23.itch.io/emilyisaway"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q16273544",
+        "reference": "https://www.wikidata.org/wiki/Q16273544",
+        "redirectQids": []
+      },
+      "name": "Everlasting Summer",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/331470",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "331470",
+          "url": "https://store.steampowered.com/app/331470"
+        }
+      ]
+    }
+  ]
+}
