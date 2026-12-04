@@ -17,3 +17,11 @@ node --test test/reviewed-mixed-121.test.js
 ```
 
 Expected: 121 distinct profiles, 120 with supported storefront links (113 Steam / 22 Google Play / 18 itch.io, with overlap). All previous records and source receipts retained; unreviewed features remain null. Candidate only, default remains 119. Independent review, opt-in release binding, browser checks and separate default promotion remain required.
+
+Opt-in release binding: catalog blob `5371d9bedbfcc6f968eb2e755f11f7b7a0430615`, observation blob `5059b0d9618f1d2004e6679ec0cac0b800d91b0d`. Preserve the 30 reviewed profiles and 122 positive facts; 91 profiles remain unknown. Default remains 119. Candidate acceptance checks all six explorer pages, 102 recorded storefront destinations and historical 119 replay at 390 and 1280 px.
+
+```sh
+node scripts/build-release.mjs _site-121 --candidate-121
+python3 scripts/release-preflight.py _site-121 --candidate-121
+python3 scripts/browser-mixed-121-acceptance.py
+```
