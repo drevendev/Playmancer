@@ -13,7 +13,7 @@ const candidates = new Map([['--candidate-30', 30], ['--candidate-31', 31], ['--
 if (args.length > 2 || (args.length === 2 && !candidates.has(args[1])) || args[0]?.startsWith('-'))
   throw new Error('Usage: node scripts/build-release.mjs [output-directory [--candidate-30|--candidate-31|--candidate-35|--candidate-51|--candidate-54|--candidate-58|--candidate-62|--candidate-66|--candidate-70|--candidate-74|--candidate-78|--candidate-84|--candidate-87|--candidate-90|--candidate-95|--candidate-101|--candidate-104|--candidate-107|--candidate-110|--candidate-112|--candidate-115|--candidate-116|--candidate-119|--candidate-121]]');
 const output = resolve(args[0] ?? join(root, '_site'));
-const catalogPath = join(root, `examples/catalog.multistore-${candidates.get(args[1]) ?? 119}.real.json`);
+const catalogPath = join(root, `examples/catalog.multistore-${candidates.get(args[1]) ?? 121}.real.json`);
 const bytes = await readFile(catalogPath);
 const revision = process.env.PLAYMANCER_REVISION ?? process.env.GITHUB_SHA ?? 'unpublished';
 // All source/bundle validation happens before touching a previous release.
