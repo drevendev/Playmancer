@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { appendReviewedMixedStore } from '../scripts/import-reviewed-mixed.mjs';
+import { readReleaseObservations, gitObservationBlob } from '../scripts/build-observations.mjs';
+import { CATALOG_125_ID, CATALOG_125_SHA, OBSERVATIONS_125_SHA, compareObservations, encodeObservationState, decodeObservationState, prepareObservations, OBSERVATIONS_122_SHA } from '../src/observations.js';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const read = path => readFileSync(join(root,path));
+test('125 production candidate pins exact importer bytes and preserves 30 observation receipts', async () => {
+  const oldBytes = read('examples/catalog.multistore-122.real.json');
+  const bytes = read('examples/catalog.multistore-125.real.json');
+  const old = JSON.parse(oldBytes), catalog = JSON.parse(bytes);
+  const batch = JSON.parse(read('examples/reviewed-mixed-batch-125-2026-12-04.json'));
+  assert.equal(JSON.stringify(appendReviewedMixedStore(old,batch),null,2)+'\n',bytes.toString());
+  assert.equal(gitObservationBlob(bytes), CATALOG_125_SHA);
+  assert.equal(gitObservationBlob(read('docs/REVIEWED_MIXED_125.md')), 'a1937c9a771d45fb53c6e7ba38e31e379f961090');
+  assert.equal(gitObservationBlob(read('docs/REVIEWED_STORE_ENRICHMENT.md')), '45ba6b6c7f7c89ef9749e9ffd076930ee5f5811f');
+  assert.equal(gitObservationBlob(read('examples/reviewed-store-enrichment-2026-12-04.json')), 'dcab4577d7856df619146b62b732999c5a2882d5');
+  assert.deepEqual(catalog.games.slice(0,122),old.games);
+  assert.deepEqual(catalog.sources.slice(0,old.sources.length),old.sources);
+  assert.equal(catalog.games.length,125);
+  assert.equal(catalog.games.filter(g=>g.kind==='game' && g.storeLinks.length).length,124);
+  const prior = await readReleaseObservations(root,old,oldBytes);
+  const model = await readReleaseObservations(root,catalog,bytes);
+  assert.equal(model.catalog,CATALOG_125_ID); assert.equal(model.evidence,OBSERVATIONS_125_SHA);
+  assert.equal(model.games.length,125); assert.equal(model.observedGames,30); assert.equal(model.factCount,122);
+  const a=JSON.parse(read('examples/semantic-tags-reviewed-30.catalog122.v1.json'));
+  const b=JSON.parse(read('examples/semantic-tags-reviewed-30.catalog125.v1.json'));
+  assert.deepEqual(b,{...a,catalogSnapshotId:CATALOG_125_ID,catalogGitBlobSha1:CATALOG_125_SHA});
+  for(const game of prior.games) assert.deepEqual(model.games.find(g=>g.id===game.id),game);
+  for(const game of catalog.games.slice(122)) {
+    assert.deepEqual(model.games.find(g=>g.id===game.id),{id:game.id,name:game.name,coverage:'unknown',facts:[]});
+    assert.equal(compareObservations(model,prior.games.find(g=>g.facts.length).id,game.id).status,'unknown');
+  }
+  const state={version:prior.version,catalog:prior.catalog,evidence:prior.evidence,pair:[],query:'',tag:''};
+  const hash=encodeObservationState(prior,state);
+  assert.deepEqual(decodeObservationState(prior,hash),state);
+  assert.throws(()=>decodeObservationState(model,hash));
+  assert.throws(()=>prepareObservations(catalog,b,OBSERVATIONS_122_SHA),/revision mismatch/);
+  assert.throws(()=>prepareObservations(old,a,OBSERVATIONS_125_SHA),/revision mismatch/);
+  await assert.rejects(readReleaseObservations(root,catalog,Buffer.concat([bytes,Buffer.from(' ')])),/blob mismatch/);
+});
