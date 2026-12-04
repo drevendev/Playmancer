@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-122-2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q131438861",
+        "reference": "https://www.wikidata.org/wiki/Q131438861",
+        "redirectQids": []
+      },
+      "name": "Esoteric Ebb",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/2057760",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "2057760",
+          "url": "https://store.steampowered.com/app/2057760"
+        }
+      ]
+    }
+  ]
+}
