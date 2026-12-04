@@ -274,7 +274,7 @@ def exercise(browser, base_url, engine, label, width, height):
             *(("docs/REVIEWED_MIXED_115.md", "examples/reviewed-mixed-batch-2026-12-03a.json") if expected_count in (115, 116, 119, 121, 122, 125) else ()),
             *(("docs/REVIEWED_MIXED_116.md", "examples/reviewed-mixed-batch-2026-12-03b.json") if expected_count in (116, 119, 121, 122, 125) else ()),
             *(("docs/REVIEWED_MIXED_119.md", "examples/reviewed-mixed-batch-2026-12-03c.json") if expected_count in (119, 121, 122, 125) else ()),
-            *(("docs/REVIEWED_MIXED_121.md", "examples/reviewed-mixed-batch-2026-12-04.json") if expected_count in (121, 122) else ()),
+            *(("docs/REVIEWED_MIXED_121.md", "examples/reviewed-mixed-batch-2026-12-04.json") if expected_count in (121, 122, 125) else ()),
             *(("docs/REVIEWED_MIXED_122.md", "examples/reviewed-mixed-batch-122-2026-12-04.json", "examples/reviewed-store-enrichment-2026-12-04.json") if expected_count in (122, 125) else ()),
             *(("docs/REVIEWED_MIXED_125.md", "examples/reviewed-mixed-batch-125-2026-12-04.json") if expected_count == 125 else ()),
             "docs/STOREFRONTS.md",
@@ -626,7 +626,7 @@ def exercise(browser, base_url, engine, label, width, height):
                           *([("Crest - an indirect god sim", 341710), ("Talk to Strangers", 963280), ("HEADLINER", 680980)] if expected_count in (115, 116, 119, 121, 122, 125) else []),
                           *([("Everything is Crab", 3526710)] if expected_count in (116, 119, 121, 122, 125) else []),
                           *([("Hammerting", 760650), ("Secret Government", 946990), ("Randal's Monday", 314810)] if expected_count in (119, 121, 122, 125) else []),
-                          *([("Emily is Away", 417860), ("Everlasting Summer", 331470)] if expected_count in (121, 122) else []),
+                          *([("Emily is Away", 417860), ("Everlasting Summer", 331470)] if expected_count in (121, 122, 125) else []),
                           *([("Esoteric Ebb", 2057760)] if expected_count in (122, 125) else []),
                           *([("Going Medieval", 1029780), ("UnderRail", 250520), ("Golf Club Nostalgia", 1556870)] if expected_count == 125 else [])):
             url = f"https://store.steampowered.com/app/{app}"
