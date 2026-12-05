@@ -31,6 +31,11 @@ with tempfile.TemporaryDirectory(prefix="playmancer-cyrillic-") as directory:
     if hosted or expected_sha:
         validate_hosted_identity(hosted, expected_sha)
     candidate_url = hosted.rstrip("/") + "/" if hosted else origin + "candidate/"
+    # Keep the original local alias-only regression; hosted successor must bind its own exact evidence.
+    count = int(os.environ.get("PLAYMANCER_EXPECTED_CATALOG_COUNT", "127")) if hosted else 127
+    assert count in (127, 129)
+    catalog_id = "multi-store-identity-candidate-129-2026-12-05" if count == 129 else CATALOG
+    evidence_id = "cea25e17de1cf5aff1e66182d124cfa5cbcd79d5" if count == 129 else EVIDENCE
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
@@ -70,8 +75,8 @@ with tempfile.TemporaryDirectory(prefix="playmancer-cyrillic-") as directory:
                 assert page.goto(candidate_url).ok
                 if hosted:
                     assert page.locator('meta[name="playmancer-revision"]').get_attribute("content")==expected_sha
-                assert page.locator('meta[name="playmancer-catalog"]').get_attribute("content")==CATALOG
-                assert page.locator("#observation-explorer-entry").get_attribute("data-observation-evidence")==EVIDENCE
+                assert page.locator('meta[name="playmancer-catalog"]').get_attribute("content")==catalog_id
+                assert page.locator("#observation-explorer-entry").get_attribute("data-observation-evidence")==evidence_id
                 page.locator("#intro-sample").click()
                 original_hash=page.evaluate("location.hash")
                 assert original_hash.startswith("#basket=") and original_hash!=old_hash
@@ -123,9 +128,9 @@ with tempfile.TemporaryDirectory(prefix="playmancer-cyrillic-") as directory:
                 assert page.evaluate("location.hash")==share
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 assert not errors and not external,(errors,external)
-                page.screenshot(path=str(ARTIFACTS/f"cyrillic-127-{width}.png"),full_page=True)
+                page.screenshot(path=str(ARTIFACTS/f"cyrillic-{count}-{width}.png"),full_page=True)
                 context.close()
-                print(f"127-profile Cyrillic release {'HOSTED' if hosted else 'LOCAL_HTTP'}: exact/partial uppercase, both store scopes, provenance, ranking and replay PASS at {width}px")
+                print(f"{count}-profile Cyrillic release {'HOSTED' if hosted else 'LOCAL_HTTP'}: exact/partial uppercase, both store scopes, provenance, ranking and replay PASS at {width}px")
             browser.close()
     finally:
         server.shutdown()
