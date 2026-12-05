@@ -1,0 +1,118 @@
+"""Exact immutable Cyrillic alias candidate: same game, stores and historical replay."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import subprocess
+import tempfile
+import threading
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+NAME = "The Life and Suffering of Sir Brante"
+ALIAS = "Жизнь и страдания господина Бранте"
+STORES = {"steam": "https://store.steampowered.com/app/1272160",
+          "googleplay": "https://play.google.com/store/apps/details?id=com.xp101.rpg.fearless.fantasy.game"}
+CATALOG = "multi-store-identity-alias-enrichment-127-2026-12-05"
+EVIDENCE = "3a2f36160255a27da7ab96f5bd4a82d2cc0926ff"
+ARTIFACTS = ROOT / ".test-artifacts"
+ARTIFACTS.mkdir(exist_ok=True)
+with tempfile.TemporaryDirectory(prefix="playmancer-cyrillic-") as directory:
+    work = Path(directory)
+    for folder, flag in (("prior", "--candidate-127"), ("candidate", "--candidate-127-cyrillic")):
+        subprocess.run(["node", "scripts/build-release.mjs", str(work / folder), flag], cwd=ROOT, check=True)
+        subprocess.run(["python3", "scripts/release-preflight.py", str(work / folder), flag], cwd=ROOT, check=True)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(work)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    origin = f"http://127.0.0.1:{server.server_port}/"
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            for width, height in ((390,844), (1280,800)):
+                context = browser.new_context(viewport={"width":width,"height":height})
+                old = context.new_page()
+                assert old.goto(origin + "prior/").ok
+                old.locator("#intro-sample").click()
+                old_hash = old.evaluate("location.hash")
+                weights = old.locator('#seeds input[type="range"]').evaluate_all("(nodes)=>nodes.map(n=>[n.id,n.value])")
+                ranking = old.locator("#results > li").evaluate_all("(nodes)=>nodes.map(n=>n.dataset.gameId)")
+                assert old_hash.startswith("#basket=") and len(weights)==2 and len(ranking)>0
+                old.locator("#search").fill(ALIAS)
+                assert old.locator("#search-results > li").count()==0
+                errors, external = [], []
+                def observe(page):
+                    page.on("pageerror", lambda e: errors.append(str(e)))
+                    page.on("request", lambda r: external.append(r.url) if not r.url.startswith(origin) else None)
+                page = context.new_page()
+                observe(page)
+                assert page.goto(origin+"candidate/"+old_hash).ok
+                assert page.locator("#error").is_visible()
+                assert "unavailable catalog" in page.locator("#error").inner_text().lower()
+                assert page.locator("#seeds > li").count()==0 and page.evaluate("location.hash")==old_hash
+                restored = context.new_page()
+                assert restored.goto(origin+"prior/"+old_hash).ok
+                assert restored.locator("#error").is_hidden()
+                assert restored.evaluate("location.hash")==old_hash
+                assert restored.locator('#seeds input[type="range"]').evaluate_all("(nodes)=>nodes.map(n=>[n.id,n.value])")==weights
+                restored.close()
+                old.close()
+                page.close()
+                page = context.new_page()
+                observe(page)
+                assert page.goto(origin+"candidate/").ok
+                assert page.locator('meta[name="playmancer-catalog"]').get_attribute("content")==CATALOG
+                assert page.locator("#observation-explorer-entry").get_attribute("data-observation-evidence")==EVIDENCE
+                page.locator("#intro-sample").click()
+                original_hash=page.evaluate("location.hash")
+                assert original_hash.startswith("#basket=") and original_hash!=old_hash
+                assert page.locator("#results > li").evaluate_all("(nodes)=>nodes.map(n=>n.dataset.gameId)")==ranking
+                search=page.locator("#search")
+                results=page.locator("#search-results > li")
+                for query in (NAME, ALIAS, ALIAS.upper(), "ГОСПОДИНА БРАНТЕ", *STORES.values()):
+                    search.fill(query)
+                    assert results.count()==1, (width,query,results.count())
+                    assert results.get_by_role("button",name="Add "+NAME,exact=True).count()==1
+                    assert set(results.locator(".storefront-links a").evaluate_all("(nodes)=>nodes.map(n=>n.href)"))==set(STORES.values())
+                    assert page.evaluate("location.hash")==original_hash
+                search.fill("https://store.steampowered.com/app/1460090")
+                assert results.count()==0
+                selector=page.locator("#store-filter")
+                if not selector.is_visible():
+                    page.locator("#intro-browse").click()
+                for store, url in STORES.items():
+                    selector.select_option(store)
+                    for query in (ALIAS.upper(),url):
+                        search.fill(query)
+                        assert results.count()==1
+                        assert results.get_by_role("button",name="Add "+NAME,exact=True).count()==1
+                    assert page.evaluate("location.hash")==original_hash
+                selector.select_option("all")
+                search.fill(ALIAS)
+                search.press("Enter")
+                favorite=page.locator("#seeds > li").filter(has=page.locator(".seed-name",has_text=NAME))
+                assert favorite.count()==1
+                favorite.locator(".seed-options > summary").click()
+                evidence=favorite.locator(".basket-evidence")
+                evidence.locator("summary").click()
+                links=evidence.locator("a").evaluate_all("(nodes)=>nodes.map(n=>n.href)")
+                assert any(h.endswith("/examples/reviewed-alias-enrichment-127-cyrillic-2026-12-05.json") for h in links)
+                assert any(h.endswith("/examples/reviewed-mixed-batch-2026-11-28c.json") for h in links)
+                assert "https://www.wikidata.org/wiki/Q110740273" in links
+                assert "https://corp.101xp.com/news/mobile-version" in links
+                assert "Catalog mechanics: unknown. Co-op: unknown." in evidence.inner_text()
+                footer=page.locator(".source-receipts a").evaluate_all("(nodes)=>nodes.map(n=>n.href)")
+                assert any(h.endswith("/docs/REVIEWED_ALIAS_127_CYRILLIC.md") for h in footer)
+                assert any(h.endswith("/examples/reviewed-alias-enrichment-127-cyrillic-2026-12-05.json") for h in footer)
+                share=page.evaluate("location.hash")
+                assert share!=original_hash
+                page.reload()
+                assert page.locator("#error").is_hidden()
+                assert page.locator("#seeds > li").filter(has=page.locator(".seed-name",has_text=NAME)).count()==1
+                assert page.evaluate("location.hash")==share
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                assert not errors and not external,(errors,external)
+                page.screenshot(path=str(ARTIFACTS/f"cyrillic-127-{width}.png"),full_page=True)
+                context.close()
+                print(f"127-profile Cyrillic candidate LOCAL_HTTP: exact/partial uppercase, both store scopes, provenance, ranking and replay PASS at {width}px")
+            browser.close()
+    finally:
+        server.shutdown()

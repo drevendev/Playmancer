@@ -462,7 +462,7 @@ if (selectedSnapshot === null && effectiveSnapshot.kind === "synthetic" &&
   if (source.split(start).length !== 2 || source.split(end).length !== 2 || from < 0 || to <= from)
     throw new Error("Unexpected default fictional pilot specialization boundary");
   const definition = source.slice(from, to);
-  const knownShape = /^function reviewedPilot\(snapshotId\) \{\nreturn snapshotId\.startsWith\('wikidata-genre-pilot-'\) \|\|\nsnapshotId\.startsWith\('multi-store-genre-pilot-'\) \|\|\n\['\d+-\d{4}-\d{2}-\d{2}'(?:,'\d+-\d{4}-\d{2}-\d{2}')*\]\.some\(suffix => snapshotId === 'multi-store-identity-candidate-' \+ suffix\);\}\n$/;
+  const knownShape = /^function reviewedPilot\(snapshotId\) \{\nreturn snapshotId === 'multi-store-identity-alias-enrichment-127-2026-12-05' \|\|\nsnapshotId\.startsWith\('wikidata-genre-pilot-'\) \|\|\nsnapshotId\.startsWith\('multi-store-genre-pilot-'\) \|\|\n\['\d+-\d{4}-\d{2}-\d{2}'(?:,'\d+-\d{4}-\d{2}-\d{2}')*\]\.some\(suffix => snapshotId === 'multi-store-identity-candidate-' \+ suffix\);\}\n$/;
   if (!knownShape.test(definition))
     throw new Error("Unexpected reviewed pilot policy structure");
   parts[3] = source.slice(0, from) + "function reviewedPilot() { return false; }\n" + source.slice(to);
