@@ -33,6 +33,7 @@ const historicalCounts = [
   ["multi-store-identity-candidate-121-2026-12-04",48],
   ["multi-store-identity-candidate-122-2026-12-04",51],
   ["multi-store-identity-candidate-125-2026-12-04",53],
+  ["multi-store-identity-candidate-127-2026-12-05",56],
 ];
 const historicalLinks = [
   ["Original Wikidata games","docs/REAL_PILOT.md"],
@@ -87,6 +88,9 @@ const historicalLinks = [
   ["Existing-game storefront enrichment","examples/reviewed-store-enrichment-2026-12-04.json"],
   ["125-game expansion receipts","docs/REVIEWED_MIXED_125.md"],
   ["Three additional reviewed Steam receipts","examples/reviewed-mixed-batch-125-2026-12-04.json"],
+  ["127-game expansion receipts","docs/REVIEWED_MIXED_127.md"],
+  ["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-127-2026-12-05.json"],
+  ["Existing-game alternate-title enrichment","examples/reviewed-alias-enrichment-2026-12-05.json"],
   ["Dreven Games storefronts","docs/STOREFRONTS.md"],
 ];
 
