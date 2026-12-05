@@ -73,7 +73,9 @@ export function appendReviewedMixedStore(base, batch) {
   const names = new Set(validated.games.flatMap(game => [game.name, ...game.aliases]).map(titleKey));
   const additions = [];
   for (const row of batch.games) {
-    record(row, ["identity", "name", "reviewedBaseGame", "releaseEvidence", "stores"], "game receipt");
+    const rowFields = ["identity", "name", "reviewedBaseGame", "releaseEvidence", "stores"];
+    if (row && Object.hasOwn(row, "reviewedAliases")) rowFields.push("reviewedAliases");
+    record(row, rowFields, "game receipt");
     if (row.reviewedBaseGame !== true || typeof row.name !== "string" ||
         !row.name.trim() || row.name !== row.name.trim() ||
         !Array.isArray(row.stores) || !row.stores.length || row.stores.length > 3)
@@ -85,6 +87,27 @@ export function appendReviewedMixedStore(base, batch) {
     const stores = row.stores.map(canonicalStore).sort((a, b) => compare(a.store, b.store));
     if (new Set(stores.map(store => store.store)).size !== stores.length)
       throw new Error("Duplicate store receipt");
+    // An optional receipt extension leaves all legacy v1 outputs byte-identical.
+    // Reviewers must attest the title on a source already tied to this identity.
+    let aliases = [];
+    if (Object.hasOwn(row, "reviewedAliases")) {
+      if (!Array.isArray(row.reviewedAliases) || row.reviewedAliases.length < 1 ||
+          row.reviewedAliases.length > 8)
+        throw new Error("Invalid reviewed alias list");
+      const references = new Set([row.identity.reference, release, ...stores.map(store => store.url)]);
+      aliases = Array.from(row.reviewedAliases, alias => {
+        record(alias, ["name", "reference"], "alias receipt");
+        if (typeof alias.name !== "string" || !alias.name.trim() ||
+            alias.name !== alias.name.trim() || alias.name.length > 160 ||
+            /[\u0000-\u001f\u007f]/u.test(alias.name) ||
+            !references.has(alias.reference))
+          throw new Error("Invalid reviewed alias or reference");
+        const key = titleKey(alias.name);
+        if (names.has(key)) throw new Error("Ambiguous title or alias: " + alias.name);
+        names.add(key);
+        return alias;
+      }).sort((a, b) => compare(a.name, b.name));
+    }
     const redirects = [...row.identity.redirectQids].sort(compare);
     const externalIds = [
       { provider: row.identity.provider, id: row.identity.id },
@@ -97,12 +120,14 @@ export function appendReviewedMixedStore(base, batch) {
       ...redirects.map(qid => "Reviewed redirect: https://www.wikidata.org/wiki/" + qid),
       "Base-game release: " + release,
       ...stores.map(store => store.store + " identifier/link: " + store.url),
+      ...aliases.map(alias => "Reviewed alias: " + JSON.stringify(alias.name) + " — " + alias.reference),
       "Reviewed " + batch.reviewedAt + "; factual identifiers and links only; no store content rights claimed."
     ].join("; ");
     additions.push({
       source: { id: sourceId, kind: "licensed", attribution,
-        rights: { status: "approved", reference: row.identity.provider === "wikidata" ? cc0 : release, fields } },
-      game: { id, kind: "game", name: row.name, description: null, aliases: [], externalIds,
+        rights: { status: "approved", reference: row.identity.provider === "wikidata" ? cc0 : release,
+          fields: aliases.length ? [...fields, "aliases"] : fields } },
+      game: { id, kind: "game", name: row.name, description: null, aliases: aliases.map(alias => alias.name), externalIds,
         sourceId, parentId: null, mechanics: null, themes: null, platforms: null, coop: null,
         storeLinks: stores.map(({store, url}) => ({store, url})) }
     });
