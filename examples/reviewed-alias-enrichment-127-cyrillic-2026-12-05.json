@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "baseSnapshotId": "multi-store-identity-candidate-127-2026-12-05",
+  "snapshotId": "multi-store-identity-alias-enrichment-127-2026-12-05",
+  "reviewedAt": "2026-12-05",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "gameId": "wikidata:q110740273",
+  "expectedSourceId": "reviewed-mixed-multi-store-identity-candidate-74-2026-11-28-wikidata-q110740273",
+  "reviewedSameBaseGame": true,
+  "alias": {
+    "name": "Жизнь и страдания господина Бранте",
+    "reference": "https://www.wikidata.org/wiki/Q110740273"
+  }
+}
