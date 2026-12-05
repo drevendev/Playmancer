@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "baseSnapshotId": "multi-store-identity-candidate-125-2026-12-04",
+  "snapshotId": "multi-store-identity-alias-enrichment-125-2026-12-05",
+  "reviewedAt": "2026-12-05",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "gameId": "wikidata:q97212081",
+  "expectedSourceId": "reviewed-mixed-multi-store-identity-candidate-125-2026-12-04-wikidata-q97212081",
+  "reviewedSameBaseGame": true,
+  "alias": {
+    "name": "Golf Club: Wasteland",
+    "reference": "https://www.wikidata.org/wiki/Q97212081"
+  }
+}
