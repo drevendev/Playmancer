@@ -14,7 +14,7 @@ const titleKey = name => name.normalize("NFKC").trim().replace(/\s+/gu, " ").toL
 function keys(game) {
   return [
     ["canonical-id", game.id],
-    ["title", titleKey(game.name)],
+    ...[game.name, ...game.aliases].map(name => ["title", titleKey(name)]),
     ...game.externalIds.map(({provider,id}) => ["external-id", provider, id]),
     ...game.storeLinks.map(({url}) => ["store-url", url])
   ].map(parts => JSON.stringify(parts));
