@@ -141,6 +141,7 @@ function renderCatalogReceipts() {
     ["multi-store-identity-candidate-121-2026-12-04",["121-game expansion receipts","docs/REVIEWED_MIXED_121.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-12-04.json"]],
     ["multi-store-identity-candidate-122-2026-12-04",["122-game expansion receipts","docs/REVIEWED_MIXED_122.md"],["One additional reviewed Steam receipt","examples/reviewed-mixed-batch-122-2026-12-04.json"],["Existing-game storefront enrichment","examples/reviewed-store-enrichment-2026-12-04.json"]],
     ["multi-store-identity-candidate-125-2026-12-04",["125-game expansion receipts","docs/REVIEWED_MIXED_125.md"],["Three additional reviewed Steam receipts","examples/reviewed-mixed-batch-125-2026-12-04.json"]],
+    ["multi-store-identity-candidate-127-2026-12-05",["127-game expansion receipts","docs/REVIEWED_MIXED_127.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-127-2026-12-05.json"],["Existing-game alternate-title enrichment","examples/reviewed-alias-enrichment-2026-12-05.json"]],
   ];
   const releaseIndex = history.findIndex(([id]) => id === CATALOG_VERSION);
   if (releaseIndex === -1) return null;
@@ -174,6 +175,9 @@ function renderBasketEvidence(game) {
     ["wikidata-cc0-multi-store-genre-pilot-51-2026-11-25", "examples/reviewed-steam-batch-2026-11-25.json"],
   ]).get(game.sourceId);
   const mixedReceipt = new Map([
+    ["reviewed-mixed-multi-store-identity-alias-enrichment-125-2026-12-05-wikidata-q97212081", { identity: "https://www.wikidata.org/wiki/Q97212081", release: "https://store.steampowered.com/app/1556870", wikidata: true, receipt: "examples/reviewed-alias-enrichment-2026-12-05.json", priorReceipt: "examples/reviewed-mixed-batch-125-2026-12-04.json" }],
+    ["reviewed-mixed-multi-store-identity-candidate-127-2026-12-05-wikidata-q114107494", { identity: "https://www.wikidata.org/wiki/Q114107494", release: "https://store.steampowered.com/app/1269640", wikidata: true, receipt: "examples/reviewed-mixed-batch-127-2026-12-05.json" }],
+    ["reviewed-mixed-multi-store-identity-candidate-127-2026-12-05-wikidata-q124062972", { identity: "https://www.wikidata.org/wiki/Q124062972", release: "https://store.steampowered.com/app/289090", wikidata: true, receipt: "examples/reviewed-mixed-batch-127-2026-12-05.json" }],
     ["reviewed-mixed-multi-store-identity-candidate-125-2026-12-04-wikidata-q18758128", { identity: "https://www.wikidata.org/wiki/Q18758128", release: "https://store.steampowered.com/app/250520", wikidata: true, receipt: "examples/reviewed-mixed-batch-125-2026-12-04.json" }],
     ["reviewed-mixed-multi-store-identity-candidate-125-2026-12-04-wikidata-q106967668", { identity: "https://www.wikidata.org/wiki/Q106967668", release: "https://store.steampowered.com/app/1029780", wikidata: true, receipt: "examples/reviewed-mixed-batch-125-2026-12-04.json" }],
     ["reviewed-mixed-multi-store-identity-candidate-125-2026-12-04-wikidata-q97212081", { identity: "https://www.wikidata.org/wiki/Q97212081", release: "https://store.steampowered.com/app/1556870", wikidata: true, receipt: "examples/reviewed-mixed-batch-125-2026-12-04.json" }],
@@ -287,6 +291,7 @@ function renderBasketEvidence(game) {
     addSource(mixedReceipt.wikidata ? "Inspect Wikidata item" : "Inspect developer project", mixedReceipt.identity);
     if (mixedReceipt.release !== mixedReceipt.identity) addSource("Inspect release evidence", mixedReceipt.release);
     addSource("Inspect reviewed mixed-store receipts", catalogReceiptBase() + (mixedReceipt.receipt ?? "examples/reviewed-mixed-batch-2026-11-26.json"));
+    if (mixedReceipt.priorReceipt) addSource("Inspect original storefront receipt", catalogReceiptBase() + mixedReceipt.priorReceipt);
   } else if (steamBatchReceipt) addSource("Inspect reviewed Steam batch receipts", catalogReceiptBase() + steamBatchReceipt);
   else if (!validQid) addSource("Inspect publisher/storefront receipts", catalogReceiptBase() +
     (game.sourceId === "dreven-owned-bellbloom" ? "docs/REAL_EXPANSION_31.md" : "docs/STOREFRONTS.md"));
