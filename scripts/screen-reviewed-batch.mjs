@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 // Offline diagnostic for reviewed receipts. Does not fetch, publish, approve or
 // write a catalog. All publication still uses the strict mixed-store importer.
-import { readFile } from "node:fs/promises";
+import { readBoundedJson } from "./read-bounded-json.mjs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { appendReviewedMixedStore } from "./import-reviewed-mixed.mjs";
 import { validateCatalogSnapshot } from "../src/catalog.js";
 
 export const MAX_SCREEN_ROWS = 50;
+export const MAX_SCREEN_BASE_BYTES = 8 * 1024 * 1024;
+export const MAX_SCREEN_BATCH_BYTES = 256 * 1024;
 const envelope = ["schemaVersion", "snapshotId", "reviewedAt", "rightsBasis", "games"];
 const titleKey = name => name.normalize("NFKC").trim().replace(/\s+/gu, " ").toLowerCase();
 
@@ -83,7 +85,10 @@ async function main() {
   const args = process.argv.slice(2);
   if (args.length !== 2 || args.some(path => path.startsWith("-")))
     throw new Error("Usage: node scripts/screen-reviewed-batch.mjs BASE.json REVIEWED_BATCH.json");
-  const [base, batch] = await Promise.all(args.map(async path => JSON.parse(await readFile(path,"utf8"))));
+  const [base, batch] = await Promise.all([
+    readBoundedJson(args[0], MAX_SCREEN_BASE_BYTES, "Base snapshot"),
+    readBoundedJson(args[1], MAX_SCREEN_BATCH_BYTES, "Reviewed batch")
+  ]);
   const report = screenReviewedBatch(base,batch);
   console.log(JSON.stringify(report,null,2));
   if (report.readyIndices.length !== report.rows.length) process.exitCode = 2;
