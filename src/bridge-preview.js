@@ -78,7 +78,8 @@ function classify(game, {platform, coopOnly}, exclusions, positiveOnlyPlatforms)
   return unknown ? 'unknown' : 'pass';
 }
 export function reviewedPilot(snapshotId) {
-  return snapshotId.startsWith('wikidata-genre-pilot-') ||
+  return snapshotId === 'multi-store-identity-alias-enrichment-127-2026-12-05' ||
+    snapshotId.startsWith('wikidata-genre-pilot-') ||
     snapshotId.startsWith('multi-store-genre-pilot-') ||
     ['54-2026-11-26','58-2026-11-27','62-2026-11-27','66-2026-11-28','70-2026-11-28','74-2026-11-28','78-2026-11-29','84-2026-11-29','87-2026-11-29','90-2026-11-30','95-2026-12-01','101-2026-12-01','104-2026-12-01','107-2026-12-02','110-2026-12-02','112-2026-12-02','115-2026-12-03','116-2026-12-03','119-2026-12-03','121-2026-12-04','122-2026-12-04','125-2026-12-04','127-2026-12-05'].some(suffix => snapshotId === 'multi-store-identity-candidate-' + suffix);
 }
