@@ -90,3 +90,20 @@ is only accepted when the same record contains its matching canonical link.
 Collision detection uses the publisher-qualified key for both forms. Existing
 snapshot bytes, canonical game IDs and share versions are not rewritten. A
 storefront reference is identity evidence, not permission to copy its contents.
+
+## Reviewed alternate titles (mixed-store receipts)
+
+New append-only mixed-store receipts may include an optional `reviewedAliases`
+array of one to eight records with exactly `name` and `reference`. The reference
+must be the same row's identity, release evidence, or canonical storefront URL;
+the reviewer must actually establish that the title refers to that same base
+game. A structurally valid reference alone does not establish source truth or
+publication rights. Do not copy descriptions or admit another edition as an alias.
+
+The importer reserves normalized titles and aliases together, records each alias
+with its reference in the source attribution, and grants the aliases field only
+for records containing reviewed aliases. The offline screener quarantines all
+otherwise eligible rows involved in normalized title/alias collisions. Omission
+of the optional field preserves legacy receipt output exactly. This is additive
+intake support, not an edit to previously released snapshots; enrichment of an
+already admitted game requires a separately reviewed immutable snapshot.
