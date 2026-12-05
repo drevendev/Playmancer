@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-127-2026-12-05",
+  "reviewedAt": "2026-12-05",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q114107494",
+        "reference": "https://www.wikidata.org/wiki/Q114107494",
+        "redirectQids": []
+      },
+      "name": "Beacon Pines",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1269640",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "hidingspot.itch.io/beacon-pines",
+          "url": "https://hidingspot.itch.io/beacon-pines"
+        },
+        {
+          "store": "steam",
+          "id": "1269640",
+          "url": "https://store.steampowered.com/app/1269640"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q124062972",
+        "reference": "https://www.wikidata.org/wiki/Q124062972",
+        "redirectQids": []
+      },
+      "name": "Ampu-Tea",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/289090",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "289090",
+          "url": "https://store.steampowered.com/app/289090"
+        }
+      ]
+    }
+  ]
+}
