@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-129-2026-12-05",
+  "reviewedAt": "2026-12-05",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q119711007",
+        "reference": "https://www.wikidata.org/wiki/Q119711007",
+        "redirectQids": []
+      },
+      "name": "Sovereign Syndicate",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1674920",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1674920",
+          "url": "https://store.steampowered.com/app/1674920"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q48988603",
+        "reference": "https://www.wikidata.org/wiki/Q48988603",
+        "redirectQids": []
+      },
+      "name": "Scorn",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/698670",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "698670",
+          "url": "https://store.steampowered.com/app/698670"
+        }
+      ]
+    }
+  ]
+}
