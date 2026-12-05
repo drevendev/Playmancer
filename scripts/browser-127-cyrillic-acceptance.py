@@ -2,6 +2,8 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import os
+from hosted_validation import validate_hosted_identity
 import subprocess
 import tempfile
 import threading
@@ -24,6 +26,11 @@ with tempfile.TemporaryDirectory(prefix="playmancer-cyrillic-") as directory:
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(work)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     origin = f"http://127.0.0.1:{server.server_port}/"
+    hosted = os.environ.get("PLAYMANCER_HOSTED_URL")
+    expected_sha = os.environ.get("PLAYMANCER_EXPECTED_SHA")
+    if hosted or expected_sha:
+        validate_hosted_identity(hosted, expected_sha)
+    candidate_url = hosted.rstrip("/") + "/" if hosted else origin + "candidate/"
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
@@ -41,10 +48,12 @@ with tempfile.TemporaryDirectory(prefix="playmancer-cyrillic-") as directory:
                 errors, external = [], []
                 def observe(page):
                     page.on("pageerror", lambda e: errors.append(str(e)))
-                    page.on("request", lambda r: external.append(r.url) if not r.url.startswith(origin) else None)
+                    page.on("request", lambda r: external.append(r.url) if not r.url.startswith(candidate_url) else None)
                 page = context.new_page()
                 observe(page)
-                assert page.goto(origin+"candidate/"+old_hash).ok
+                assert page.goto(candidate_url+old_hash).ok
+                if hosted:
+                    assert page.locator('meta[name="playmancer-revision"]').get_attribute("content")==expected_sha
                 assert page.locator("#error").is_visible()
                 assert "unavailable catalog" in page.locator("#error").inner_text().lower()
                 assert page.locator("#seeds > li").count()==0 and page.evaluate("location.hash")==old_hash
@@ -58,7 +67,9 @@ with tempfile.TemporaryDirectory(prefix="playmancer-cyrillic-") as directory:
                 page.close()
                 page = context.new_page()
                 observe(page)
-                assert page.goto(origin+"candidate/").ok
+                assert page.goto(candidate_url).ok
+                if hosted:
+                    assert page.locator('meta[name="playmancer-revision"]').get_attribute("content")==expected_sha
                 assert page.locator('meta[name="playmancer-catalog"]').get_attribute("content")==CATALOG
                 assert page.locator("#observation-explorer-entry").get_attribute("data-observation-evidence")==EVIDENCE
                 page.locator("#intro-sample").click()
@@ -105,6 +116,8 @@ with tempfile.TemporaryDirectory(prefix="playmancer-cyrillic-") as directory:
                 share=page.evaluate("location.hash")
                 assert share!=original_hash
                 page.reload()
+                if hosted:
+                    assert page.locator('meta[name="playmancer-revision"]').get_attribute("content")==expected_sha
                 assert page.locator("#error").is_hidden()
                 assert page.locator("#seeds > li").filter(has=page.locator(".seed-name",has_text=NAME)).count()==1
                 assert page.evaluate("location.hash")==share
@@ -112,7 +125,7 @@ with tempfile.TemporaryDirectory(prefix="playmancer-cyrillic-") as directory:
                 assert not errors and not external,(errors,external)
                 page.screenshot(path=str(ARTIFACTS/f"cyrillic-127-{width}.png"),full_page=True)
                 context.close()
-                print(f"127-profile Cyrillic candidate LOCAL_HTTP: exact/partial uppercase, both store scopes, provenance, ranking and replay PASS at {width}px")
+                print(f"127-profile Cyrillic release {'HOSTED' if hosted else 'LOCAL_HTTP'}: exact/partial uppercase, both store scopes, provenance, ranking and replay PASS at {width}px")
             browser.close()
     finally:
         server.shutdown()

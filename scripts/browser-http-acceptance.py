@@ -163,7 +163,10 @@ def exercise(browser, base_url, engine, label, width, height):
                             121: "multi-store-identity-candidate-121-2026-12-04",
                             122: "multi-store-identity-candidate-122-2026-12-04",
                             125: "multi-store-identity-candidate-125-2026-12-04",
-                            127: "multi-store-identity-candidate-127-2026-12-05"}[expected_count]
+                            127: "multi-store-identity-alias-enrichment-127-2026-12-05"}[expected_count]
+        if expected_count == 127 and os.environ.get("PLAYMANCER_EXPECTED_CATALOG_ID"):
+            expected_catalog = os.environ["PLAYMANCER_EXPECTED_CATALOG_ID"]
+            assert expected_catalog in ("multi-store-identity-candidate-127-2026-12-05", "multi-store-identity-alias-enrichment-127-2026-12-05")
         is_real_pilot = catalog_id == expected_catalog
         check(case, "real catalog sample and honest data provenance",
               is_real_pilot and page.locator("#seeds > li").count() >= 2
@@ -279,6 +282,7 @@ def exercise(browser, base_url, engine, label, width, height):
             *(("docs/REVIEWED_MIXED_122.md", "examples/reviewed-mixed-batch-122-2026-12-04.json", "examples/reviewed-store-enrichment-2026-12-04.json") if expected_count in (122, 125, 127) else ()),
             *(("docs/REVIEWED_MIXED_125.md", "examples/reviewed-mixed-batch-125-2026-12-04.json") if expected_count in (125, 127) else ()),
             *(("docs/REVIEWED_MIXED_127.md", "examples/reviewed-mixed-batch-127-2026-12-05.json", "examples/reviewed-alias-enrichment-2026-12-05.json") if expected_count == 127 else ()),
+            *(("docs/REVIEWED_ALIAS_127_CYRILLIC.md", "examples/reviewed-alias-enrichment-127-cyrillic-2026-12-05.json") if expected_catalog == "multi-store-identity-alias-enrichment-127-2026-12-05" else ()),
             "docs/STOREFRONTS.md",
         )
         # A published player's receipts must not drift when master advances.
