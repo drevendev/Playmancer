@@ -55,6 +55,9 @@ with tempfile.TemporaryDirectory(prefix="playmancer-next-mixed-") as directory:
     if hosted or expected_sha:
         validate_hosted_identity(hosted, expected_sha)
     url = hosted.rstrip("/") + "/" if hosted else f"http://127.0.0.1:{server.server_port}/site/"
+    # The historical local candidate is retained; Pages now serves its same-count alias successor.
+    catalog_id = "multi-store-identity-alias-enrichment-127-2026-12-05" if hosted else "multi-store-identity-candidate-127-2026-12-05"
+    evidence_id = "3a2f36160255a27da7ab96f5bd4a82d2cc0926ff" if hosted else "46b14e59cc241da190c11b9301eb6fc92a982ff9"
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
@@ -100,13 +103,13 @@ with tempfile.TemporaryDirectory(prefix="playmancer-next-mixed-") as directory:
                 if hosted:
                     assert page.locator('meta[name="playmancer-revision"]').get_attribute("content") == expected_sha
                 assert page.evaluate("location.hash") == ""
-                assert page.locator('meta[name="playmancer-catalog"]').get_attribute("content") == "multi-store-identity-candidate-127-2026-12-05"
-                assert page.locator("#observation-explorer-entry").get_attribute("data-observation-evidence") == "46b14e59cc241da190c11b9301eb6fc92a982ff9"
+                assert page.locator('meta[name="playmancer-catalog"]').get_attribute("content") == catalog_id
+                assert page.locator("#observation-explorer-entry").get_attribute("data-observation-evidence") == evidence_id
                 explore = context.new_page()
                 assert explore.goto(url + "observations.html").ok
                 if hosted:
                     assert explore.locator('meta[name="playmancer-revision"]').get_attribute("content") == expected_sha
-                assert explore.locator('meta[name="playmancer-observations"]').get_attribute("content") == "46b14e59cc241da190c11b9301eb6fc92a982ff9"
+                assert explore.locator('meta[name="playmancer-observations"]').get_attribute("content") == evidence_id
                 # The real explorer switches to bounded pages above 64 profiles.
                 expected_ids = {game["id"] for game in json.loads(snapshot.read_text())["games"]}
                 assert len(expected_ids) == 127

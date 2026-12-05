@@ -176,6 +176,7 @@ jobs:
           python scripts/browser-http-acceptance.py
           python scripts/browser-observations-acceptance.py --engine all
           python scripts/browser-mixed-127-acceptance.py
+          python scripts/browser-127-cyrillic-acceptance.py
       # A second exact-revision check catches a native branch/Jekyll publisher
       # overwriting the validated bundle while multi-engine browser tests run.
       # Do not retry away this post-journey regression: fail on the first mismatch.
@@ -198,6 +199,7 @@ jobs:
             .test-artifacts/observations-browser.json
             .test-artifacts/observations-*.png
             .test-artifacts/mixed-127-*.png
+            .test-artifacts/cyrillic-127-*.png
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
