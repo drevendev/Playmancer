@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-131-2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q28045408",
+        "reference": "https://www.wikidata.org/wiki/Q28045408",
+        "redirectQids": []
+      },
+      "name": "Reigns",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/474750",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.devolver.reigns",
+          "url": "https://play.google.com/store/apps/details?id=com.devolver.reigns"
+        },
+        {
+          "store": "steam",
+          "id": "474750",
+          "url": "https://store.steampowered.com/app/474750"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q15984890",
+        "reference": "https://www.wikidata.org/wiki/Q15984890",
+        "redirectQids": []
+      },
+      "name": "Goat Simulator",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/265930",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.coffeestainstudios.goatsimulator",
+          "url": "https://play.google.com/store/apps/details?id=com.coffeestainstudios.goatsimulator"
+        },
+        {
+          "store": "steam",
+          "id": "265930",
+          "url": "https://store.steampowered.com/app/265930"
+        }
+      ]
+    }
+  ]
+}
