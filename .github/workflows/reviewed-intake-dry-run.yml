@@ -1,0 +1,72 @@
+name: Reviewed catalog intake dry run
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Checked-in real catalog JSON path
+        required: true
+        default: examples/catalog.multistore-74.real.json
+        type: string
+      batch:
+        description: Checked-in reviewed receipt JSON path
+        required: true
+        default: examples/reviewed-mixed-batch-2026-11-29.json
+        type: string
+  pull_request:
+    paths:
+      - '.github/workflows/reviewed-intake-dry-run.yml'
+      - 'scripts/reviewed-intake-dry-run.mjs'
+      - 'scripts/screen-reviewed-batch.mjs'
+      - 'scripts/read-bounded-json.mjs'
+      - 'scripts/import-reviewed-mixed.mjs'
+      - 'src/catalog.js'
+      - 'test/reviewed-intake-dry-run.test.js'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reviewed-intake-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  dry-run:
+    name: Screen reviewed receipts without publication
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify native dry-run exit and sanitization contract
+        run: node --test test/reviewed-intake-dry-run.test.js
+      - name: Capture structural report and preserve exit semantics
+        env:
+          BASE: ${{ inputs.base || 'examples/catalog.multistore-74.real.json' }}
+          BATCH: ${{ inputs.batch || 'examples/reviewed-mixed-batch-2026-11-29.json' }}
+        shell: bash
+        run: |
+          report="$RUNNER_TEMP/reviewed-intake-report.json"
+          set +e
+          node scripts/reviewed-intake-dry-run.mjs "$BASE" "$BATCH" > "$report"
+          status=$?
+          set -e
+          case "$status" in
+            0) echo 'All rows structurally screened; NOT source or release verification.' ;;
+            2) echo 'Quarantined rows present; inspect sanitized report. NOT an approved batch.' ;;
+            *) rm -f "$report"; echo 'Invalid or failed screen; no report retained.' >&2; exit 1 ;;
+          esac
+          test -s "$report"
+          printf 'Reviewed intake screen exit %s. No catalog written or published.\n' "$status" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-intake-report-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reviewed-intake-report.json
+          if-no-files-found: error
+          retention-days: 7

@@ -23,3 +23,30 @@ reviewed subset explicitly, then use the ordinary strict importer, tests,
 release binding and separate promotion gates. Never publish rejected input or
 private selection metadata. The exact 74-to-78 receipt is a regression fixture;
 it does not add games to the current release.
+
+## Repository Actions dry run
+
+The read-only **Reviewed catalog intake dry run** workflow exercises the native
+screening wrapper on a daily historical 74-to-78 receipt fixture. This is a
+scheduled contract check, not an acquisition job or new inventory. Manual
+workflow dispatch can instead select existing reviewed example JSON files on
+the checked-out revision. The operator must select the intended current base
+and verify source evidence before any ordinary import.
+
+```sh
+node scripts/reviewed-intake-dry-run.mjs examples/catalog.multistore-74.real.json examples/reviewed-mixed-batch-2026-11-29.json
+```
+
+The wrapper uses the bounded CLI, a 30-second subprocess timeout and a 4 MiB
+output limit. It rejects paths outside the checked-in example filename
+conventions and symlinked inputs. Exit 0 retains a structural summary; exit 2
+also retains a summary, explicitly recording quarantined rows, and is not
+approval. Exit 1 (including invalid reports, timeouts and input errors) fails
+the workflow and retains no report. The artifact contains only scope, exit
+status, counts, row indices and structural statuses; raw reasons, conflict
+keys, identity values and input records are excluded. The artifact is bound to
+the workflow revision and attempt and retained for seven days.
+
+No catalog, cursor, branch, issue, release, or Pages asset is written by this
+workflow. The schedule does not fetch external data; source-vetted incremental
+discovery and explicit intake of new receipts remain separate work.
