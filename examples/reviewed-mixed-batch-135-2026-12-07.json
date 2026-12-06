@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-135-2026-12-07",
+  "reviewedAt": "2026-12-07",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q64845244",
+        "reference": "https://www.wikidata.org/wiki/Q64845244",
+        "redirectQids": []
+      },
+      "name": "Heaven's Vault",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/774201",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "774201",
+          "url": "https://store.steampowered.com/app/774201"
+        }
+      ]
+    }
+  ]
+}
