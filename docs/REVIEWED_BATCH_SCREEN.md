@@ -10,7 +10,7 @@ node scripts/screen-reviewed-batch.mjs examples/catalog.multistore-74.real.json 
 The JSON report lists input row indices and a projected count, not a published
 snapshot. Exit 0 means all rows passed structural checks; 2 means one or more
 rows are blocked or in conflict; 1 means the envelope or combined validation
-failed. No output file is written. Limit: 50 receipts per invocation. All
+failed. No output file is written. Before parsing, the CLI bounds regular UTF-8 JSON files to 8 MiB for the base and 256 KiB for the reviewed batch; invalid UTF-8, non-regular inputs and oversized files fail with exit 1 and no report. A file growing during reading cannot exceed the read budget by more than one detection byte. Limit: 50 receipts per invocation. All
 individually valid sides of an identity/title/store collision are quarantined,
 rather than silently admitting the first row. Existing rows are blocked by
 the strict importer, including a replay against a newer base.

@@ -1,7 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { screenReviewedBatch, MAX_SCREEN_ROWS } from "../scripts/screen-reviewed-batch.mjs";
+import { readFileSync, mkdtempSync, rmSync, writeFileSync, truncateSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { screenReviewedBatch, MAX_SCREEN_ROWS, MAX_SCREEN_BASE_BYTES, MAX_SCREEN_BATCH_BYTES } from "../scripts/screen-reviewed-batch.mjs";
 import { appendReviewedMixedStore } from "../scripts/import-reviewed-mixed.mjs";
 
 const read = file => JSON.parse(readFileSync(new URL("../examples/" + file, import.meta.url)));
@@ -61,4 +65,37 @@ test("envelope and bounded screening fail closed", () => {
     {...batch,reviewedAt:"2026-02-30"},
     {...batch,privateNote:"unexpected"}
   ]) assert.throws(()=>screenReviewedBatch(base,bad));
+});
+
+test("CLI distinguishes ready, mixed and invalid bounded inputs", t => {
+  const dir = mkdtempSync(join(tmpdir(), "playmancer-screen-cli-"));
+  t.after(() => rmSync(dir,{recursive:true,force:true}));
+  const basePath = join(dir,"base.json"), batchPath = join(dir,"batch.json");
+  const cli = fileURLToPath(new URL("../scripts/screen-reviewed-batch.mjs", import.meta.url));
+  const run = () => spawnSync(process.execPath,[cli,basePath,batchPath],{encoding:"utf8",timeout:10000});
+  writeFileSync(basePath,JSON.stringify(base));
+  writeFileSync(batchPath,JSON.stringify(batch));
+  let result = run();
+  assert.equal(result.status,0,result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout).readyIndices,[0,1,2,3]);
+  writeFileSync(batchPath,JSON.stringify({...batch,games:[{...coral,reviewedBaseGame:false},tycoon]}));
+  result = run();
+  assert.equal(result.status,2,result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout).readyIndices,[1]);
+  writeFileSync(batchPath,JSON.stringify({...batch,games:[]}));
+  result = run();
+  assert.equal(result.status,1,result.stderr);
+  assert.equal(result.stdout,"");
+  writeFileSync(batchPath,"{");
+  truncateSync(batchPath,MAX_SCREEN_BATCH_BYTES+1);
+  result = run();
+  assert.equal(result.status,1,result.stderr);
+  assert.match(result.stderr,/Reviewed batch exceeds .* byte limit/);
+  assert.equal(result.stdout,"");
+  writeFileSync(batchPath,JSON.stringify(batch));
+  truncateSync(basePath,MAX_SCREEN_BASE_BYTES+1);
+  result = run();
+  assert.equal(result.status,1,result.stderr);
+  assert.match(result.stderr,/Base snapshot exceeds .* byte limit/);
+  assert.equal(result.stdout,"");
 });
