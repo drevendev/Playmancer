@@ -6,7 +6,7 @@ import { screenReviewedBatch } from "../scripts/screen-reviewed-batch.mjs";
 import { validateCatalogSnapshot, resolveCatalogIdentity } from "../src/catalog.js";
 const read = name => readFileSync(new URL("../examples/" + name, import.meta.url), "utf8");
 
-test("131 candidate preserves the prior catalog and adds two canonical games across four stores", () => {
+test("131 candidate preserves the prior catalog and adds two canonical games with four storefront links", () => {
   const base = JSON.parse(read("catalog.multistore-129.real.json"));
   const batch = JSON.parse(read("reviewed-mixed-batch-131-2026-12-06.json"));
   const before = JSON.stringify(base);
