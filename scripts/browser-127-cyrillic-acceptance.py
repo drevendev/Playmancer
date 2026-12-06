@@ -33,9 +33,9 @@ with tempfile.TemporaryDirectory(prefix="playmancer-cyrillic-") as directory:
     candidate_url = hosted.rstrip("/") + "/" if hosted else origin + "candidate/"
     # Keep the original local alias-only regression; hosted successor must bind its own exact evidence.
     count = int(os.environ.get("PLAYMANCER_EXPECTED_CATALOG_COUNT", "127")) if hosted else 127
-    assert count in (127, 129)
-    catalog_id = "multi-store-identity-candidate-129-2026-12-05" if count == 129 else CATALOG
-    evidence_id = "cea25e17de1cf5aff1e66182d124cfa5cbcd79d5" if count == 129 else EVIDENCE
+    assert count in (127, 129, 131)
+    catalog_id = {129: "multi-store-identity-candidate-129-2026-12-05", 131: "multi-store-identity-candidate-131-2026-12-06"}.get(count, CATALOG)
+    evidence_id = {129: "cea25e17de1cf5aff1e66182d124cfa5cbcd79d5", 131: "ccbc208f18d34bdc84eaedaf8b8ec711f9379f4b"}.get(count, EVIDENCE)
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
