@@ -145,6 +145,7 @@ function renderCatalogReceipts() {
     ["multi-store-identity-alias-enrichment-127-2026-12-05",["Cyrillic title enrichment","docs/REVIEWED_ALIAS_127_CYRILLIC.md"],["Reviewed Cyrillic title receipt","examples/reviewed-alias-enrichment-127-cyrillic-2026-12-05.json"]],
     ["multi-store-identity-candidate-129-2026-12-05",["129-game expansion receipts","docs/REVIEWED_MIXED_129.md"],["Two additional reviewed Steam receipts","examples/reviewed-mixed-batch-129-2026-12-05.json"]],
     ["multi-store-identity-candidate-131-2026-12-06",["131-game expansion receipts","docs/REVIEWED_MIXED_131.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-131-2026-12-06.json"]],
+    ["multi-store-identity-candidate-133-2026-12-06",["133-game expansion receipts","docs/REVIEWED_MIXED_133.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-133-2026-12-06.json"]],
   ];
   const releaseIndex = history.findIndex(([id]) => id === CATALOG_VERSION);
   if (releaseIndex === -1) return null;
@@ -178,6 +179,8 @@ function renderBasketEvidence(game) {
     ["wikidata-cc0-multi-store-genre-pilot-51-2026-11-25", "examples/reviewed-steam-batch-2026-11-25.json"],
   ]).get(game.sourceId);
   const mixedReceipt = new Map([
+    ["reviewed-mixed-multi-store-identity-candidate-133-2026-12-06-wikidata-q54958457", { identity: "https://www.wikidata.org/wiki/Q54958457", release: "https://store.steampowered.com/app/717640", wikidata: true, receipt: "examples/reviewed-mixed-batch-133-2026-12-06.json" }],
+    ["reviewed-mixed-multi-store-identity-candidate-133-2026-12-06-wikidata-q60743421", { identity: "https://www.wikidata.org/wiki/Q60743421", release: "https://store.steampowered.com/app/897820", wikidata: true, receipt: "examples/reviewed-mixed-batch-133-2026-12-06.json" }],
     ["reviewed-mixed-multi-store-identity-candidate-131-2026-12-06-wikidata-q15984890", { identity: "https://www.wikidata.org/wiki/Q15984890", release: "https://store.steampowered.com/app/265930", wikidata: true, receipt: "examples/reviewed-mixed-batch-131-2026-12-06.json" }],
     ["reviewed-mixed-multi-store-identity-candidate-131-2026-12-06-wikidata-q28045408", { identity: "https://www.wikidata.org/wiki/Q28045408", release: "https://store.steampowered.com/app/474750", wikidata: true, receipt: "examples/reviewed-mixed-batch-131-2026-12-06.json" }],
     ["reviewed-mixed-multi-store-identity-candidate-129-2026-12-05-wikidata-q119711007", { identity: "https://www.wikidata.org/wiki/Q119711007", release: "https://store.steampowered.com/app/1674920", wikidata: true, receipt: "examples/reviewed-mixed-batch-129-2026-12-05.json" }],
