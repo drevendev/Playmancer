@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-134-2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q6392377",
+        "reference": "https://www.wikidata.org/wiki/Q6392377",
+        "redirectQids": []
+      },
+      "name": "Kentucky Route Zero",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/231200",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "cardboardcomputer.itch.io/kentucky-route-zero",
+          "url": "https://cardboardcomputer.itch.io/kentucky-route-zero"
+        },
+        {
+          "store": "steam",
+          "id": "231200",
+          "url": "https://store.steampowered.com/app/231200"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Kentucky Route Zero: PC Edition",
+          "reference": "https://store.steampowered.com/app/231200"
+        }
+      ]
+    }
+  ]
+}
