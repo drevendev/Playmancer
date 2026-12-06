@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-133-2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q54958457",
+        "reference": "https://www.wikidata.org/wiki/Q54958457",
+        "redirectQids": []
+      },
+      "name": "Reigns: Her Majesty",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/717640",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.devolver.reigns2",
+          "url": "https://play.google.com/store/apps/details?id=com.devolver.reigns2"
+        },
+        {
+          "store": "steam",
+          "id": "717640",
+          "url": "https://store.steampowered.com/app/717640"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q60743421",
+        "reference": "https://www.wikidata.org/wiki/Q60743421",
+        "redirectQids": []
+      },
+      "name": "Reigns: Game of Thrones",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/897820",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.devolver.reignsGot",
+          "url": "https://play.google.com/store/apps/details?id=com.devolver.reignsGot"
+        },
+        {
+          "store": "steam",
+          "id": "897820",
+          "url": "https://store.steampowered.com/app/897820"
+        }
+      ]
+    }
+  ]
+}
