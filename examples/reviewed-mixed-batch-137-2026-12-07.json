@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-137-2026-12-07",
+  "reviewedAt": "2026-12-07",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q66759545",
+        "reference": "https://www.wikidata.org/wiki/Q66759545",
+        "redirectQids": []
+      },
+      "name": "Frog Detective 1: The Haunted Island",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/963000",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "fisho.itch.io/haunted-island",
+          "url": "https://fisho.itch.io/haunted-island"
+        },
+        {
+          "store": "steam",
+          "id": "963000",
+          "url": "https://store.steampowered.com/app/963000"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "The Haunted Island, a Frog Detective Game",
+          "reference": "https://www.wikidata.org/wiki/Q66759545"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q85762191",
+        "reference": "https://www.wikidata.org/wiki/Q85762191",
+        "redirectQids": []
+      },
+      "name": "Frog Detective 2: The Case of the Invisible Wizard",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1047220",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "fisho.itch.io/frog-detective-2",
+          "url": "https://fisho.itch.io/frog-detective-2"
+        },
+        {
+          "store": "steam",
+          "id": "1047220",
+          "url": "https://store.steampowered.com/app/1047220"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Frog Detective 2",
+          "reference": "https://www.wikidata.org/wiki/Q85762191"
+        }
+      ]
+    }
+  ]
+}
