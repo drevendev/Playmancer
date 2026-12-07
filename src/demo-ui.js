@@ -1349,8 +1349,13 @@ $("error-recover").addEventListener("click", () => { $("reset").click(); $("reco
 $("share").addEventListener("click", async () => {
   const url = new URL(location.href); url.hash = encodeState(state);
   $("share-link").value = url.href; $("share-box").hidden = false;
-  try { await navigator.clipboard.writeText(url.href); $("share-status").textContent = "Basket link copied. It includes weights, filters, exclusions, and both versions."; }
-  catch { $("share-status").textContent = "Copy the selected URL manually. Your basket is fully encoded in it."; $("share-link").focus(); $("share-link").select(); }
+  const focus = document.activeElement;
+  try { await navigator.clipboard.writeText(url.href); if ($("share-link").value === url.href) $("share-status").textContent = "Basket link copied. It includes weights, filters, exclusions, and both versions."; }
+  catch {
+    if ($("share-link").value !== url.href) return;
+    $("share-status").textContent = "Copy the URL manually. Your basket is fully encoded in it.";
+    if (document.activeElement === focus && (focus === $("share") || focus === document.body)) { $("share-link").focus(); $("share-link").select(); }
+  }
 });
 showCatalogIdentity();
 if (!syntheticCatalog) prepareRealQuickPath();
