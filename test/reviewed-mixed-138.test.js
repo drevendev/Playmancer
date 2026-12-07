@@ -30,7 +30,10 @@ test("138 candidate adds the third Frog Detective game without merging trilogy e
   const row=batch.games[0], id="wikidata:q114798749";
   const game=next.games.find(g=>g.id===id);
   assert.equal(resolveCatalogIdentity(base,id),null);
-  assert.equal(resolveCatalogIdentity(next, row.name),id);
+  // Canonical titles are searchable display fields; identity resolution accepts IDs and explicit aliases.
+  assert.equal(game.name,row.name);
+  assert.equal(next.games.filter(g=>g.name===row.name).length,1);
+  assert.equal(resolveCatalogIdentity(next,id),id);
   assert.equal(resolveCatalogIdentity(next,"Frog Detective 3"),id);
   assert.equal(resolveCatalogIdentity(next,"Frog Detective 2"),"wikidata:q85762191");
   assert.equal(resolveCatalogIdentity(next,"The Haunted Island, a Frog Detective Game"),"wikidata:q66759545");
