@@ -43,6 +43,55 @@ def geometry(page, name):
     page.screenshot(path=str(OUT / f"{LABEL}-{name}-result.png"), animations="disabled")
     return result
 
+
+def verify_share_focus(ctx, url):
+    # Exercise the actual player with deterministic clipboard completion, not a
+    # timing sleep or a mocked share handler.
+    for scenario in ("manual", "late-rejection", "success", "stale"):
+        page = ctx.new_page()
+        try:
+            page.add_init_script("""Object.defineProperty(navigator, 'clipboard', {
+                value: {writeText: () => new Promise((resolve, reject) => {
+                    window.finishCopy = ok => ok ? resolve() : reject(new Error('test rejection'));
+                })}
+            });""")
+            page.goto(url)
+            page.wait_for_function("document.querySelectorAll('#seeds > li').length === 2")
+            page.locator("#share").click()
+            page.wait_for_function("typeof window.finishCopy === 'function'")
+            link = page.locator("#share-link").input_value()
+            assert link.startswith(url + "#basket=")
+            if scenario != "manual":
+                page.locator("#search").focus()
+            if scenario == "stale":
+                page.keyboard.type("Inscryption")
+                page.get_by_role("button", name="Add Inscryption", exact=True).click()
+                assert page.locator("#seeds > li").count() == 3
+                assert not page.locator("#share-box").is_visible()
+            focus = page.evaluate("document.activeElement.id")
+            page.evaluate("async ok => { window.finishCopy(ok); await Promise.resolve(); }", scenario == "success")
+            if scenario == "stale":
+                assert page.locator("#share-status").inner_text() == ""
+                assert page.locator("#share-link").input_value() == ""
+                assert page.evaluate("document.activeElement.id") == focus
+                continue
+            page.wait_for_function("document.querySelector('#share-status').textContent.length > 0")
+            assert page.locator("#share-link").input_value() == link
+            if scenario == "manual":
+                assert page.evaluate("document.activeElement.id") == "share-link"
+                assert page.locator("#share-link").evaluate("n => n.selectionStart === 0 && n.selectionEnd === n.value.length")
+                assert "manually" in page.locator("#share-status").inner_text()
+            else:
+                assert page.evaluate("document.activeElement.id") == "search"
+                assert ("copied" if scenario == "success" else "manually") in page.locator("#share-status").inner_text()
+                page.keyboard.type("Inscryption")
+                assert page.locator("#search").input_value() == "Inscryption"
+                page.get_by_role("button", name="Add Inscryption", exact=True).click()
+                assert page.locator("#seeds > li").count() == 3
+        finally:
+            page.close()
+
+
 try:
     before, after = serve(Path(sys.argv[1]).resolve()), serve(Path(os.environ.get("PLAYMANCER_GEOMETRY_SITE", str(ROOT / "_site"))).resolve())
     with sync_playwright() as p:
@@ -55,9 +104,24 @@ try:
             # Capture a versioned two-game basket, then add the same three real games.
             builder.locator("#share").click()
             two = builder.locator("#share-link").input_value().split("#", 1)[1]
+            # Historical Share can move focus asynchronously on clipboard failure.
+            # Finish the actual copy attempt before using the historical search.
+            builder.wait_for_function("document.querySelector('#share-status').textContent.length > 0")
             for title in ("Inscryption", "Dwarf Fortress", "FTL: Faster Than Light"):
-                builder.locator("#search").fill(title)
-                builder.get_by_role("button", name=f"Add {title}", exact=True).click()
+                try:
+                    builder.locator("#search").fill(title)
+                    builder.get_by_role("button", name=f"Add {title}", exact=True).click()
+                except Exception:
+                    print("Historical basket search diagnostic:", builder.evaluate("""() => ({
+                        active: document.activeElement?.id,
+                        query: document.querySelector('#search').value,
+                        store: document.querySelector('#store-filter').value,
+                        shareStatus: document.querySelector('#share-status').textContent,
+                        addButtons: [...document.querySelectorAll('button')].map(n => n.textContent).filter(t => t.trim() === 'Add').length,
+                        results: [...document.querySelectorAll('button[aria-label^="Add "]')].map(n => n.getAttribute('aria-label'))
+                    })"""))
+                    builder.screenshot(path=str(OUT / f"{LABEL}-{width}-historical-search-failure.png"), animations="disabled")
+                    raise
             five = builder.evaluate("location.hash.slice(1)")
             for count, fragment in ((2, two), (5, five)):
                 records = []
@@ -200,6 +264,9 @@ try:
                 assert not summary.is_visible()
                 assert probe.locator("#results > li").count() > 0
                 probe.close()
+            if LABEL == "compact-basket":
+                verify_share_focus(ctx, after)
+                print(f"Controlled Share focus and stale-completion regression PASS at {width}px")
             ctx.close()
         browser.close()
 finally:
