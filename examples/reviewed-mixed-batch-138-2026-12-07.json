@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-138-2026-12-07",
+  "reviewedAt": "2026-12-07",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q114798749",
+        "reference": "https://www.wikidata.org/wiki/Q114798749",
+        "redirectQids": []
+      },
+      "name": "Frog Detective 3: Corruption at Cowboy County",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1171320",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "fisho.itch.io/frog-detective-3",
+          "url": "https://fisho.itch.io/frog-detective-3"
+        },
+        {
+          "store": "steam",
+          "id": "1171320",
+          "url": "https://store.steampowered.com/app/1171320"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Frog Detective 3",
+          "reference": "https://www.wikidata.org/wiki/Q114798749"
+        }
+      ]
+    }
+  ]
+}
