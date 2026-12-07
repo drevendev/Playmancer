@@ -1,0 +1,48 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { appendReviewedMixedStore } from "../scripts/import-reviewed-mixed.mjs";
+import { screenReviewedBatch } from "../scripts/screen-reviewed-batch.mjs";
+import { validateCatalogSnapshot, resolveCatalogIdentity } from "../src/catalog.js";
+const read = name => readFileSync(new URL("../examples/" + name, import.meta.url), "utf8");
+
+test("138 candidate adds the third Frog Detective game without merging trilogy entries", () => {
+  const base = JSON.parse(read("catalog.multistore-137.real.json"));
+  const batch = JSON.parse(read("reviewed-mixed-batch-138-2026-12-07.json"));
+  const before = JSON.stringify(base);
+  const next = appendReviewedMixedStore(base, batch);
+  const report = screenReviewedBatch(base, batch);
+  assert.deepEqual(report.readyIndices, [0]);
+  assert.equal(report.proposedCount, 138);
+  assert.equal(JSON.stringify(base), before);
+  assert.equal(JSON.stringify(next, null, 2)+"\n", read("catalog.multistore-138.real.json"));
+  assert.deepEqual(validateCatalogSnapshot(next, {requirePublishable:true}), next);
+  assert.deepEqual(next.games.slice(0,137), base.games);
+  assert.deepEqual(next.sources.slice(0,94), base.sources);
+  assert.equal(next.sources.length, 95);
+  assert.equal(next.games.length, 138);
+  assert.equal(new Set(next.games.map(g=>g.id)).size, 138);
+  assert.equal(next.games.filter(g=>g.kind==="game"&&g.storeLinks.length).length, 137);
+  const links=next.games.flatMap(g=>g.storeLinks);
+  assert.equal(links.length,180);
+  assert.equal(new Set(links.map(s=>s.url)).size,180);
+  assert.deepEqual(Object.fromEntries(["steam","googleplay","itch"].map(store=>[store,links.filter(s=>s.store===store).length])),{steam:130,googleplay:27,itch:23});
+  const row=batch.games[0], id="wikidata:q114798749";
+  const game=next.games.find(g=>g.id===id);
+  assert.equal(resolveCatalogIdentity(base,id),null);
+  // Canonical titles are searchable display fields; identity resolution accepts IDs and explicit aliases.
+  assert.equal(game.name,row.name);
+  assert.equal(next.games.filter(g=>g.name===row.name).length,1);
+  assert.equal(resolveCatalogIdentity(next,id),id);
+  assert.equal(resolveCatalogIdentity(next,"Frog Detective 3"),id);
+  assert.equal(resolveCatalogIdentity(next,"Frog Detective 2"),"wikidata:q85762191");
+  assert.equal(resolveCatalogIdentity(next,"The Haunted Island, a Frog Detective Game"),"wikidata:q66759545");
+  assert.deepEqual(game.aliases,["Frog Detective 3"]);
+  assert.deepEqual(game.externalIds,[{provider:"wikidata",id:row.identity.id},...row.stores.map(({store,id})=>({provider:store,id}))]);
+  assert.deepEqual(game.storeLinks,row.stores.map(({store,url})=>({store,url})));
+  for (const field of ["description","mechanics","themes","platforms","coop"]) assert.equal(game[field],null);
+  assert.throws(()=>appendReviewedMixedStore(next,{...batch,snapshotId:"duplicate-candidate-138"}));
+  const bundle=structuredClone(batch);
+  bundle.games[0].stores[1].url="https://store.steampowered.com/bundle/28689/Frog_Detective_1_2_3/";
+  assert.throws(()=>appendReviewedMixedStore(base,bundle));
+});
