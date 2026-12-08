@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-140-2026-12-08",
+  "reviewedAt": "2026-12-08",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q17985365",
+        "reference": "https://www.wikidata.org/wiki/Q17985365",
+        "redirectQids": []
+      },
+      "name": "80 Days",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/381780",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.inkle.eightydays",
+          "url": "https://play.google.com/store/apps/details?id=com.inkle.eightydays"
+        },
+        {
+          "store": "steam",
+          "id": "381780",
+          "url": "https://store.steampowered.com/app/381780"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q123755780",
+        "reference": "https://www.wikidata.org/wiki/Q123755780",
+        "redirectQids": []
+      },
+      "name": "A Highland Song",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1240060",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1240060",
+          "url": "https://store.steampowered.com/app/1240060"
+        }
+      ]
+    }
+  ]
+}
