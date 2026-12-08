@@ -171,11 +171,11 @@ jobs:
           HOME: /root
           PLAYMANCER_HOSTED_URL: ${{ needs.publish.outputs.page_url }}
           PLAYMANCER_EXPECTED_SHA: ${{ github.sha }}
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "140"
+          PLAYMANCER_EXPECTED_CATALOG_COUNT: "142"
         run: |
           python scripts/browser-http-acceptance.py
           python scripts/browser-observations-acceptance.py --engine all
-          python scripts/browser-mixed-140-acceptance.py
+          python scripts/browser-mixed-142-acceptance.py
           python scripts/browser-127-cyrillic-acceptance.py
       # A second exact-revision check catches a native branch/Jekyll publisher
       # overwriting the validated bundle while multi-engine browser tests run.
@@ -198,8 +198,8 @@ jobs:
             .test-artifacts/http-*.png
             .test-artifacts/observations-browser.json
             .test-artifacts/observations-*.png
-            .test-artifacts/mixed-140-*.png
-            .test-artifacts/cyrillic-140-*.png
+            .test-artifacts/mixed-142-*.png
+            .test-artifacts/cyrillic-142-*.png
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
