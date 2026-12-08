@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-142-2026-12-08",
+  "reviewedAt": "2026-12-08",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q107089412",
+        "reference": "https://www.wikidata.org/wiki/Q107089412",
+        "redirectQids": []
+      },
+      "name": "Overboard!",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1546920",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.InkleLtd.Overboard",
+          "url": "https://play.google.com/store/apps/details?id=com.InkleLtd.Overboard"
+        },
+        {
+          "store": "itch",
+          "id": "inkle.itch.io/overboard",
+          "url": "https://inkle.itch.io/overboard"
+        },
+        {
+          "store": "steam",
+          "id": "1546920",
+          "url": "https://store.steampowered.com/app/1546920"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q133264078",
+        "reference": "https://www.wikidata.org/wiki/Q133264078",
+        "redirectQids": []
+      },
+      "name": "Expelled!",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/2963890",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "2963890",
+          "url": "https://store.steampowered.com/app/2963890"
+        }
+      ]
+    }
+  ]
+}
