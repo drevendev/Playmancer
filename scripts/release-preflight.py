@@ -69,8 +69,9 @@ candidates = {
     '--candidate-137': ('multi-store-identity-candidate-137-2026-12-07', '924fec5cb97b86a068f2cedc43907c57ca5cc705', 137),
     '--candidate-138': ('multi-store-identity-candidate-138-2026-12-07', '897278eaac740b664243db0c1b877fe87d3da972', 138),
     '--candidate-140': ('multi-store-identity-candidate-140-2026-12-08', 'e6a20161cc7a842253cb57687242d8d9e014be9f', 140),
+    '--candidate-142': ('multi-store-identity-candidate-142-2026-12-08', 'e4ce37848305bc24bb4ccddbe12084266d256a89', 142),
 }
-assert len(args) <= 2 and (len(args) < 2 or args[1] in candidates) and (not args or not args[0].startswith('-')), 'Expected [site [--candidate-30|--candidate-31|--candidate-35|--candidate-51|--candidate-54|--candidate-58|--candidate-62|--candidate-66|--candidate-70|--candidate-74|--candidate-78|--candidate-84|--candidate-87|--candidate-90|--candidate-95|--candidate-101|--candidate-104|--candidate-107|--candidate-110|--candidate-112|--candidate-115|--candidate-116|--candidate-119|--candidate-121|--candidate-122|--candidate-125|--candidate-127|--candidate-127-cyrillic|--candidate-129|--candidate-131|--candidate-133|--candidate-134|--candidate-135|--candidate-137|--candidate-138|--candidate-140]]'
+assert len(args) <= 2 and (len(args) < 2 or args[1] in candidates) and (not args or not args[0].startswith('-')), 'Expected [site [--candidate-30|--candidate-31|--candidate-35|--candidate-51|--candidate-54|--candidate-58|--candidate-62|--candidate-66|--candidate-70|--candidate-74|--candidate-78|--candidate-84|--candidate-87|--candidate-90|--candidate-95|--candidate-101|--candidate-104|--candidate-107|--candidate-110|--candidate-112|--candidate-115|--candidate-116|--candidate-119|--candidate-121|--candidate-122|--candidate-125|--candidate-127|--candidate-127-cyrillic|--candidate-129|--candidate-131|--candidate-133|--candidate-134|--candidate-135|--candidate-137|--candidate-138|--candidate-140|--candidate-142]]'
 site = Path(args[0] if args else '_site').resolve()
 expected_catalog, expected_evidence, expected_count = candidates[args[1]] if len(args) == 2 else candidates['--candidate-140']
 root = Path(__file__).resolve().parents[1]
