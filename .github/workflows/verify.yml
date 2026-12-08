@@ -29,6 +29,10 @@ jobs:
         run: python3 -m unittest discover -s test -p 'test_pages_live_probe.py' -v
       - name: Test native GitHub Pages publisher sequencing gate
         run: python3 -m unittest discover -s test -p 'test_pages_native_publisher_gate.py' -v
+      - name: Test offline indexed catalog discovery
+        run: |
+          node scripts/validate-catalog.mjs examples/catalog.multistore-142.real.json --publishable
+          python3 -m unittest discover -s test -p 'test_catalog_discovery_index.py' -v
       - run: npm run validate:catalog
       - name: Verify reproducible five-method benchmark
         run: |
