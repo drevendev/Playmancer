@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-144-2026-12-09",
+  "reviewedAt": "2026-12-09",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q677869",
+        "reference": "https://www.wikidata.org/wiki/Q677869",
+        "redirectQids": []
+      },
+      "name": "Crusader Kings II",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/203770",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "203770",
+          "url": "https://store.steampowered.com/app/203770"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q30095053",
+        "reference": "https://www.wikidata.org/wiki/Q30095053",
+        "redirectQids": []
+      },
+      "name": "Endless Space 2",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/392110",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "392110",
+          "url": "https://store.steampowered.com/app/392110"
+        }
+      ]
+    }
+  ]
+}
