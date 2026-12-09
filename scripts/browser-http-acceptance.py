@@ -20,6 +20,31 @@ from playwright.sync_api import sync_playwright
 from hosted_validation import validate_hosted_identity, verified_same_origin_worker
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def expected_catalog_receipts(snapshot_id):
+    """Read the exact checkout's strict JSON table, never the served page."""
+    source = (ROOT / "src/demo-ui.js").read_text(encoding="utf-8")
+    begin = "  // BEGIN CATALOG RECEIPT TABLE (strict JSON, shared with checkout-based acceptance)\n"
+    end = "  // END CATALOG RECEIPT TABLE\n"
+    if source.count(begin) != 1 or source.count(end) != 1:
+        raise ValueError("Missing or duplicate catalog receipt table boundaries")
+    block = source.split(begin, 1)[1].split(end, 1)[0]
+    prefix, suffix = "  const receiptTable = ", ";\n"
+    if not block.startswith(prefix) or not block.endswith(suffix):
+        raise ValueError("Invalid catalog receipt table declaration")
+    table = json.loads(block[len(prefix):-len(suffix)])
+    history = table["history"]
+    ids = [row[0] for row in history]
+    if len(ids) != len(set(ids)) or snapshot_id not in ids:
+        raise ValueError("Unknown or duplicate catalog receipt snapshot ID")
+    return [
+        *table["prefix"],
+        *(pair for row in history[:ids.index(snapshot_id) + 1] for pair in row[1:]),
+        *table["suffix"],
+    ]
+
+
 ARTIFACTS = Path(os.environ.get("PLAYMANCER_HTTP_ARTIFACTS", str(ROOT / ".test-artifacts"))).resolve()
 ARTIFACTS.mkdir(parents=True, exist_ok=True)
 OVERRIDE = os.environ.get("PLAYMANCER_HTTP_SITE")
@@ -262,61 +287,20 @@ def exercise(browser, base_url, engine, label, width, height):
                       && before('#recommendations','#observation-explorer-entry');
               }"""))
         receipts = page.locator(".source-receipts a")
-        expected_receipt_paths = (
-            "docs/REAL_PILOT.md",
-            "docs/REAL_EXPANSION.md",
-            "docs/REAL_EXPANSION_30.md",
-            "docs/REAL_EXPANSION_31.md",
-            "examples/reviewed-steam-batch-2026-11-24.json",
-            *(("docs/REAL_EXPANSION_51.md", "examples/reviewed-steam-batch-2026-11-25.json") if expected_count in (51, 54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_54.md", "examples/reviewed-mixed-batch-2026-11-26.json") if expected_count in (54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_58.md", "examples/reviewed-mixed-batch-2026-11-27.json") if expected_count in (58, 62, 66, 70, 74, 78, 84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_62.md", "examples/reviewed-mixed-batch-2026-11-27b.json") if expected_count in (62, 66, 70, 74, 78, 84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_66.md", "examples/reviewed-mixed-batch-2026-11-28.json") if expected_count in (66, 70, 74, 78, 84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_70.md", "examples/reviewed-mixed-batch-2026-11-28b.json") if expected_count in (70, 74, 78, 84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_74.md", "examples/reviewed-mixed-batch-2026-11-28c.json") if expected_count in (74, 78, 84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_78.md", "examples/reviewed-mixed-batch-2026-11-29.json") if expected_count in (78, 84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_84.md", "examples/reviewed-mixed-batch-2026-11-29b.json") if expected_count in (84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_87.md", "examples/reviewed-mixed-batch-2026-11-29c.json") if expected_count in (87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_90.md", "examples/reviewed-mixed-batch-2026-11-30a.json") if expected_count in (90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_95.md", "examples/reviewed-mixed-batch-2026-12-01a.json") if expected_count in (95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_101.md", "examples/reviewed-mixed-batch-2026-12-01b.json") if expected_count in (101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_104.md", "examples/reviewed-mixed-batch-2026-12-01c.json") if expected_count in (104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_107.md", "examples/reviewed-mixed-batch-2026-12-02a.json") if expected_count in (107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_110.md", "examples/reviewed-mixed-batch-2026-12-02b.json") if expected_count in (110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_112.md", "examples/reviewed-mixed-batch-2026-12-02c.json") if expected_count in (112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_115.md", "examples/reviewed-mixed-batch-2026-12-03a.json") if expected_count in (115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_116.md", "examples/reviewed-mixed-batch-2026-12-03b.json") if expected_count in (116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_119.md", "examples/reviewed-mixed-batch-2026-12-03c.json") if expected_count in (119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_121.md", "examples/reviewed-mixed-batch-2026-12-04.json") if expected_count in (121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_122.md", "examples/reviewed-mixed-batch-122-2026-12-04.json", "examples/reviewed-store-enrichment-2026-12-04.json") if expected_count in (122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_125.md", "examples/reviewed-mixed-batch-125-2026-12-04.json") if expected_count in (125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_127.md", "examples/reviewed-mixed-batch-127-2026-12-05.json", "examples/reviewed-alias-enrichment-2026-12-05.json") if expected_count in (127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_ALIAS_127_CYRILLIC.md", "examples/reviewed-alias-enrichment-127-cyrillic-2026-12-05.json") if expected_catalog in ("multi-store-identity-alias-enrichment-127-2026-12-05", "multi-store-identity-candidate-129-2026-12-05", "multi-store-identity-candidate-131-2026-12-06", "multi-store-identity-candidate-133-2026-12-06", "multi-store-identity-candidate-134-2026-12-06", "multi-store-identity-candidate-135-2026-12-07", "multi-store-identity-candidate-137-2026-12-07", "multi-store-identity-candidate-138-2026-12-07", "multi-store-identity-candidate-140-2026-12-08", "multi-store-identity-candidate-142-2026-12-08", "multi-store-identity-candidate-144-2026-12-09") else ()),
-            *(("docs/REVIEWED_MIXED_129.md", "examples/reviewed-mixed-batch-129-2026-12-05.json") if expected_count in (129, 131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_131.md", "examples/reviewed-mixed-batch-131-2026-12-06.json") if expected_count in (131, 133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_133.md", "examples/reviewed-mixed-batch-133-2026-12-06.json") if expected_count in (133, 134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_134.md", "examples/reviewed-mixed-batch-134-2026-12-06.json") if expected_count in (134, 135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_135.md", "examples/reviewed-mixed-batch-135-2026-12-07.json") if expected_count in (135, 137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_137.md", "examples/reviewed-mixed-batch-137-2026-12-07.json") if expected_count in (137, 138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_138.md", "examples/reviewed-mixed-batch-138-2026-12-07.json") if expected_count in (138, 140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_140.md", "examples/reviewed-mixed-batch-140-2026-12-08.json") if expected_count in (140, 142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_142.md", "examples/reviewed-mixed-batch-142-2026-12-08.json") if expected_count in (142, 144) else ()),
-            *(("docs/REVIEWED_MIXED_144.md", "examples/reviewed-mixed-batch-144-2026-12-09.json") if expected_count == 144 else ()),
-            "docs/STOREFRONTS.md",
-        )
+        expected_receipts = expected_catalog_receipts(expected_catalog)
         # A published player's receipts must not drift when master advances.
         # Unpublished local fixture builds intentionally retain master navigation.
         receipt_ref = served_sha if served_sha and re.fullmatch(r"[0-9a-f]{40}", served_sha) else "master"
         receipt_prefix = "https://github.com/drevendev/Playmancer/blob/" + receipt_ref + "/"
         check(case, f"{expected_count}-game footer links every catalog expansion and publisher receipt",
-              receipts.count() == len(expected_receipt_paths)
+              receipts.count() == len(expected_receipts)
               and all(
                   receipts.nth(i).get_attribute("href") == receipt_prefix + path
+                  and receipts.nth(i).inner_text() == label
                   and receipts.nth(i).get_attribute("target") == "_blank"
                   and "noopener" in (receipts.nth(i).get_attribute("rel") or "")
                   and "noreferrer" in (receipts.nth(i).get_attribute("rel") or "")
-                  for i, path in enumerate(expected_receipt_paths)
+                  for i, (label, path) in enumerate(expected_receipts)
               ))
         # Pre-selection store navigation is optional and must never rewrite
         # the pinned basket, load third-party data, or force a favorite choice.
