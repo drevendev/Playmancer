@@ -10,6 +10,7 @@ from pathlib import Path
 
 STORES = {"steam", "googleplay", "itch"}
 MAX_PAGE = 50
+MAX_SPARSE_NAMES = 4096
 MAX_SOURCE_BYTES = 8 * 1024 * 1024
 
 
@@ -39,7 +40,7 @@ def populate(db, snapshot_id, digest, games):
         CREATE INDEX store_order ON links(store,sort,game_id);
         CREATE TABLE name_range(sort TEXT NOT NULL, game_id TEXT NOT NULL,
                                 last_rowid INTEGER NOT NULL, PRIMARY KEY(sort,game_id)) WITHOUT ROWID;
-        PRAGMA user_version=2;
+        PRAGMA user_version=3;
     """)
     with db:
         db.execute("INSERT INTO revision VALUES (?,?)", (snapshot_id, digest))
@@ -68,19 +69,43 @@ def populate(db, snapshot_id, digest, games):
                       FROM name_search JOIN games ON games.id=name_search.game_id
                       GROUP BY games.sort,games.id""")
 
+        build_sparse_scopes(db)
 
-def ordered_text_rows(db, q, store, after, count):
+
+def build_sparse_scopes(db):
+    # Copy only small, sparse storefront name sets. The global row IDs and
+    # tokenizer remain identical; scope membership is fixed by the snapshot.
+    budget = min(MAX_SPARSE_NAMES, db.execute("SELECT count(*) FROM names").fetchone()[0] // 8)
+    for store in sorted(STORES):
+        count = db.execute("""SELECT count(*) FROM (
+                              SELECT 1 FROM links JOIN names ON names.game_id=links.game_id
+                              WHERE links.store=? LIMIT ?)""", (store, budget+1)).fetchone()[0]
+        if count > budget:
+            continue
+        table = "name_search_" + store
+        db.execute(f"CREATE VIRTUAL TABLE {table} USING fts5(game_id UNINDEXED,value,tokenize='trigram')")
+        db.execute(f"""INSERT INTO {table}(rowid,game_id,value)
+                       SELECT name_search.rowid,name_search.game_id,name_search.value FROM name_search
+                       WHERE EXISTS (SELECT 1 FROM links WHERE links.game_id=name_search.game_id AND links.store=?)""", (store,))
+
+
+def ordered_text_rows(db, q, store, after, count, version=2):
     boundary = db.execute("""SELECT last_rowid FROM name_range
                             WHERE (sort,game_id) <= (?,?)
                             ORDER BY sort DESC,game_id DESC LIMIT 1""", after).fetchone()
-    sql = """SELECT games.id,games.title,games.sort FROM name_search
-             CROSS JOIN games ON games.id=name_search.game_id
-             WHERE name_search MATCH ? AND name_search.rowid > ?"""
+    table = "name_search"
+    if version == 3 and store in STORES:
+        scoped = "name_search_" + store
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (scoped,)).fetchone():
+            table = scoped
+    sql = f"""SELECT games.id,games.title,games.sort FROM {table}
+             CROSS JOIN games ON games.id={table}.game_id
+             WHERE {table} MATCH ? AND {table}.rowid > ?"""
     args = ['"' + q.replace('"','""') + '"', boundary[0] if boundary else 0]
-    if store != "all":
+    if store != "all" and table == "name_search":
         sql += " AND EXISTS (SELECT 1 FROM links WHERE links.game_id=games.id AND links.store=?)"
         args.append(store)
-    sql += " ORDER BY name_search.rowid"
+    sql += f" ORDER BY {table}.rowid"
     rows = []
     with closing(db.execute(sql, args)) as matches:
         for row in matches:
@@ -158,14 +183,14 @@ def search(db, query, store="all", limit=24, cursor=None):
     # materialized set of every game in that store. Old offline indexes retain
     # their original query and cursor semantics until rebuilt.
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    if not q and store != "all" and version in (1, 2):
+    if not q and store != "all" and version in (1, 2, 3):
         sql = """SELECT games.id,games.title,links.sort FROM links
                  JOIN games ON games.id=links.game_id
                  WHERE links.store=? AND (links.sort,links.game_id) > (?,?)
                  ORDER BY links.sort,links.game_id LIMIT ?"""
         args = [store, *after]
-    if not is_url and len(q) >= 3 and version == 2:
-        rows = ordered_text_rows(db, q, store, after, limit+1)
+    if not is_url and len(q) >= 3 and version in (2, 3):
+        rows = ordered_text_rows(db, q, store, after, limit+1, version)
     else:
         rows = db.execute(sql, [*args, limit+1]).fetchall()
     items = []
