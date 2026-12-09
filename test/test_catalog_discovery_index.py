@@ -261,6 +261,41 @@ class DiscoveryIndexTests(unittest.TestCase):
             self.assertIsNone(db.execute("SELECT name FROM sqlite_master WHERE name='name_search_googleplay'").fetchone())
             self.assertEqual(len(INDEX.search(db, "fixture", "googleplay")["items"]), 3)
 
+    def test_sparse_projection_build_seeks_only_scoped_names(self):
+        rows = [
+            game(f"g{i:06}", f"Fixture {i // 2:06}",
+                 [] if i % 100 == 0 else
+                 [f"Alias {i:06}", "Бесконечное Лето", "Бесконечное Лето"] if i % 100 == 1 else
+                 [f"Alias {i:06}"],
+                 [("steam", f"https://store.steampowered.com/app/{1000+i}"),
+                  *([("googleplay", f"https://play.google.com/store/apps/details?id=fixture.g{i}")]
+                    if i % 100 in (0, 1, 2) else [])])
+            for i in reversed(range(300))
+        ]
+        with sqlite3.connect(":memory:") as db:
+            statements = []
+            db.set_trace_callback(statements.append)
+            INDEX.populate(db, "fixture", "digest", rows)
+            db.set_trace_callback(None)
+            for scope in ("googleplay", "itch"):
+                expected = db.execute("""SELECT rowid,game_id,value FROM name_search
+                    WHERE game_id IN (SELECT game_id FROM links WHERE store=?)
+                    ORDER BY rowid""", (scope,)).fetchall()
+                actual = db.execute(f"SELECT rowid,game_id,value FROM name_search_{scope} ORDER BY rowid").fetchall()
+                self.assertEqual(actual, expected)
+                if scope == "googleplay":
+                    self.assertEqual(len(actual), 18)
+                else:
+                    self.assertEqual(actual, [])
+                inserts = [stmt for stmt in statements
+                           if stmt.startswith(f"INSERT INTO name_search_{scope}(rowid,game_id,value)")]
+                self.assertEqual(len(inserts), 1)
+                plan = " ".join(row[3] for row in db.execute("EXPLAIN QUERY PLAN " + inserts[0]))
+                self.assertIn("SEARCH links", plan)
+                self.assertIn("SEARCH names", plan)
+                self.assertIn("SEARCH name_range", plan)
+                self.assertNotIn("SCAN name_search", plan)
+
     def test_exact_reviewed_catalog(self):
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)/"index.sqlite"

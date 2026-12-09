@@ -225,3 +225,35 @@ Local native focused test against actual v2 and v3 scripts passed; the
 expanded repository regression, exact real catalog, Node/build and
 browser checks require hosted Verify. No catalog, ingestion, ranking,
 service deployment or Pages payload change.
+
+
+## Sparse projection build seek (2026-12-09)
+
+Keep schema version 3 and identical FTS rows. Build sparse scopes by seeking
+store membership and the normalized names of its games. Since global name
+row IDs are contiguous and sorted by normalized name within each game,
+recover each ID as the stored last row ID minus its name count plus its
+one-based name position. The window sorts operate only on the already
+capped sparse set; no global FTS content scan is needed for this step.
+
+Isolated native SQL benchmark (SQLite 3.46.1), baseline
+`e18ec6b18a17e8dacf18671272147deaf50157df`: 100,000 fictional games
+inserted in reverse order, adjacent title ties, three distinct normalized
+names per game, alternating Steam/itch and ten Google Play links. Seven
+warm SELECT timings, excluding FTS insertion and the common base build:
+
+| Scope | Rows | Old median ms | New median ms |
+| --- | ---: | ---: | ---: |
+| Google Play | 30 | 130.017 | 0.110 |
+| No matching membership | 0 | 125.633 | 0.008 |
+
+Complete projected row IDs, game IDs and values matched; actual insertion
+into separate FTS tables and MATCH results for broad, alias, Cyrillic
+and missing queries also matched. The candidate plan uses indexed
+links, names and name_range lookups, with local window sorts. No claim
+about total build time, cold-cache or service latency. The global FTS
+construction and range computation still scale with all names; the
+dense-store query limitation is unchanged. The repository regression
+adds variable alias counts, duplicate aliases, ties and plan assertions.
+Full repository and exact 142-catalog acceptance are pending hosted CI.
+No catalog admission, ranking, ingestion or public payload change.
