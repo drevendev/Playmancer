@@ -113,7 +113,12 @@ def search(db, query, store="all", limit=24, cursor=None):
         sql += " AND id IN (SELECT game_id FROM names WHERE value=?)"
         args.append(q)
     if store != "all" and not is_url:
-        sql += " AND id IN (SELECT game_id FROM links WHERE store=?)"
+        # Text matches already select candidate IDs. Probe each candidate's
+        # indexed storefront membership instead of materializing the store.
+        if q:
+            sql += " AND EXISTS (SELECT 1 FROM links WHERE links.game_id=games.id AND links.store=?)"
+        else:
+            sql += " AND id IN (SELECT game_id FROM links WHERE store=?)"
         args.append(store)
     sql += " ORDER BY sort,id LIMIT ?"
     # Empty scoped browse is a keyset range in storefront order, not a

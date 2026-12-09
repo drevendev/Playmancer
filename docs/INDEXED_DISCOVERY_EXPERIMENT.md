@@ -103,3 +103,35 @@ revision-bound cursor with after [normalized title, game ID] from the
 table above. Compare complete search outputs and take nine warm timings
 using time.perf_counter(), with page size 24. No fixture rows are admitted
 to the public catalog.
+
+## Scoped text lookup follow-up (2026-12-09)
+
+For a nonempty name or alias query, the FTS/exact-name candidate set now
+probes storefront membership through the existing (game_id, store) primary
+key. It no longer materializes the entire storefront separately. No schema,
+cursor, URL lookup, empty browse, ranking, or catalog changes. Version-0 and
+version-1 indexes use the same text path.
+
+Matched synthetic benchmark, SQLite 3.46.1: same in-memory 100,000-profile
+store-scoped fixture above, plus one distinct alias `Alias 000000` through
+`Alias 099999` per profile. Compared actual `search` outputs using the same
+database, snapshot/digest, page size 24 and nine warm timings on baseline
+`8b761c1ef4d50437bc1d1029becd05d29439fae9` and candidate. All six result
+objects including cursors and links were identical.
+
+| Query | Store | After | Returned | Old ms | New ms |
+| --- | --- | --- | ---: | ---: | ---: |
+| alias 099999 | Steam | start | 1 | 8.372 | 0.534 |
+| 99999 | Steam | start | 1 | 7.667 | 0.089 |
+| fixture | Steam | start | 24 | 172.169 | 164.488 |
+| fixture | Steam | Fixture 090000 | 24 | 177.953 | 142.967 |
+| alias 040000 | Google Play | start | 1 | 0.409 | 0.415 |
+| not found | Steam | start | 0 | 0.016 | 0.016 |
+
+Broad substring retrieval still materializes and sorts FTS matches; these
+numbers are not a service-level latency guarantee. The focused native Python
+regression passed against the modified script with indexed membership plans,
+short exact aliases, Cyrillic, title ties, multi-store projection and replay
+under both schema versions. Full repository Node/build/browser and exact
+142-catalog acceptance were not run locally; require hosted Verify before
+independent merge acceptance. No public inventory change.
