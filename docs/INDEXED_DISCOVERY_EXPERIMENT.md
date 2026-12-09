@@ -183,3 +183,45 @@ syntax, old cursor equivalence, arbitrary intermediate cursor boundary,
 and query plans without a temporary sort. Full repository acceptance
 and exact 142-catalog test require hosted Verify. No catalog, ranking,
 ingestion, or public Pages payload changes.
+
+## Sparse storefront trigram projections (2026-12-09)
+
+New offline indexes use schema version 3. For each supported store, copy
+the exact normalized title/alias FTS rows only when the number of names
+is at most both 4,096 and one eighth of all names. Count at most budget+1
+rows per store during selection. The projected FTS table retains the global
+row IDs and same tokenizer: cursor boundaries, literal matching, adjacent
+alias deduplication and full result/store links are unchanged. Empty scopes
+also have an empty projection. Dense or over-budget scopes retain the
+version-2 global MATCH plus indexed membership path. Older v0/v1/v2
+indexes remain readable; rebuild to a new file to use this optimization.
+The threshold is a conservative prototype choice, not a tuned optimum.
+
+Matched in-memory SQLite 3.46.1 synthetic benchmark, baseline
+`e318d8ed1372c572b54b448b73c108e867b25c3e`, same reverse-order 100k
+fixture as above, seven warm timings, page size 24. All nine complete
+outputs including cursors and links were identical.
+
+| Query | Store | After | Old median ms | New median ms |
+| --- | --- | --- | ---: | ---: |
+| fixture | Google Play | start | 322.677 | 0.134 |
+| fixture | Google Play | Fixture 040000 | 190.495 | 0.076 |
+| fixture | Steam | start | 0.354 | 0.375 |
+| fixture | Steam | Fixture 090000 | 0.405 | 0.401 |
+| alias 099999 | Steam | start | 0.625 | 0.608 |
+| steam | Steam | start | 0.018 | 0.021 |
+| missing | Google Play | start | 0.017 | 0.014 |
+| fixture | all | start | 0.250 | 0.282 |
+| alias 040000 | Google Play | start | 0.432 | 0.037 |
+
+Build elapsed 2.315 to 2.504 s; page bytes 110,792,704 to 110,813,184
+(+20,480). This fixture has only ten Google Play games; it does not
+establish a latency bound for a dense scope with rare intersections.
+The additional build work can scan global FTS rows for eligible scopes.
+An alternative store-token column probe was rejected: a query for
+"steam" incurred a large false-posting cost even when no title matched.
+The separate scoped tables avoid indexing store names as game names.
+Local native focused test against actual v2 and v3 scripts passed; the
+expanded repository regression, exact real catalog, Node/build and
+browser checks require hosted Verify. No catalog, ingestion, ranking,
+service deployment or Pages payload change.
