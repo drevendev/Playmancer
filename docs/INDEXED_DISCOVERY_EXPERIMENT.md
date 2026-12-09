@@ -60,3 +60,46 @@ with tempfile.TemporaryDirectory() as d:
 Exact URL and rare-name queries can use an indexed path; broad substring queries still materialize the matching ID set and sort it. Bounded response size is not bounded query work. The 301 ms broad-query result at 100k and the database footprint rule out declaring this a million-game architecture or sending the database wholesale to mobile. No HTTP, cold-cache, transfer, browser or concurrent service latency was measured.
 
 Keep the current offline player and exact versioned evidence. Next compare a prefix/order index and a bounded candidate retrieval strategy against this same fixture, preserving deterministic cursor semantics and explicitly measuring broad/late queries and short titles. Then decide how to deliver revision-addressed search pages (static shards versus an external indexed service), with last-good rollback and an independently tested historical basket path. Do not equate searchable titles with evidence-rich recommendation candidates. Scheduled source-specific ingestion still needs its own persisted cursor, idempotent upsert, provenance/rights and quarantine gates; this prototype does not solve those.
+
+## Store-scoped browse follow-up (2026-12-09)
+
+Newly built indexes use SQLite user_version 1 and a covering ordering index
+on (store, normalized title, canonical game ID). Empty storefront-scoped
+browse seeks directly into that order, including late pages; it no longer
+materializes the entire storefront membership and sorts it for each page.
+Version-0 offline databases remain readable with their original query path.
+Rebuild to a **new file** to obtain the faster path; no migration or cursor
+rewriting is required. Text and URL queries retain the original behavior.
+The broad substring bottleneck above remains unresolved.
+
+Matched local in-memory benchmark, SQLite 3.46.1: 100,000 fictional profiles,
+no aliases, alternating Steam/itch links plus one additional Google Play
+link every 10,000 rows. Same inputs and cursor on baseline
+`d4410d5dcfa70af9badfa7ae1f157ec43bbdf994` and candidate, page size 24,
+nine warm queries per case, median elapsed milliseconds including projection.
+The full returned objects (including next cursors and links) were equal.
+
+| Empty query scope | After title | Rows | Old ms | New ms |
+| --- | --- | ---: | ---: | ---: |
+| Steam | start | 24 | 31.601 | 0.083 |
+| Steam | Fixture 090000 | 24 | 29.714 | 0.089 |
+| Google Play | Fixture 040000 | 5 | 0.030 | 0.026 |
+
+Build elapsed 1.341 to 1.520 s; SQLite page count times page size
+50,507,776 to 56,082,432 bytes (+11.0%). This is a local synthetic
+measurement, not public catalog growth, service latency or a million-row
+guarantee. The added test exercises dense, sparse, empty and unscoped
+pages, title ties, old cursors and actual query plans without a fragile
+wall-clock assertion. The test passed locally against the exact modified
+script; full repository tests and exact 142-catalog acceptance are left to CI.
+
+Reproduce the fixture by generating IDs `g000000` through `g099999`,
+titles `Fixture 000000` through `Fixture 099999`, using Steam app IDs
+100000+i on odd i and itch URLs `https://fixture.itch.io/game-{i}` on
+even i, and Play URLs with package `fixture.g{i}` on multiples of
+10,000. Use separate in-memory databases populated by each revision with
+snapshot "synthetic-scale" and digest "fixture"; construct the same
+revision-bound cursor with after [normalized title, game ID] from the
+table above. Compare complete search outputs and take nine warm timings
+using time.perf_counter(), with page size 24. No fixture rows are admitted
+to the public catalog.
