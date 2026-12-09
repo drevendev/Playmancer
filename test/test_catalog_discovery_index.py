@@ -21,7 +21,7 @@ class DiscoveryIndexTests(unittest.TestCase):
         self.db = sqlite3.connect(":memory:")
         INDEX.populate(self.db,"synthetic-test","fixture",[
             game("a","Hades",links=[("steam","https://store.steampowered.com/app/1145360")]),
-            game("b","Hades II",links=[("steam","https://store.steampowered.com/app/1145350"),("googleplay","https://play.google.com/store/apps/details?id=fixture.hades2")]),
+            game("b","Hades II",["II"],links=[("steam","https://store.steampowered.com/app/1145350"),("googleplay","https://play.google.com/store/apps/details?id=fixture.hades2")]),
             game("c","Everlasting Summer",["Бесконечное Лето"],[("googleplay","https://play.google.com/store/apps/details?id=su.sovietgames.everlasting_summer")]),
             game("d","Echoes",links=[("itch","https://one.itch.io/echoes")]),
             game("e","Echoes",links=[("itch","https://two.itch.io/echoes")]),
@@ -141,6 +141,28 @@ class DiscoveryIndexTests(unittest.TestCase):
                 plan = " ".join(row[3] for row in current.execute("EXPLAIN QUERY PLAN " + query))
                 self.assertIn("store_order", plan)
                 self.assertNotIn("TEMP B-TREE", plan)
+
+    def test_scoped_text_membership_uses_candidate_lookup(self):
+        for version in (0, 1):
+            self.db.execute(f"PRAGMA user_version={version}")
+            statements = []
+            self.db.set_trace_callback(statements.append)
+            first = INDEX.search(self.db, "Hades", "steam", 1)
+            last = INDEX.search(self.db, "Hades", "steam", 1, first["next"])
+            self.assertEqual([x["id"] for x in first["items"] + last["items"]], ["a", "b"])
+            self.assertIsNone(last["next"])
+            self.assertEqual(len(last["items"][0]["storeLinks"]), 2)
+            self.assertEqual(self.ids("II", store="steam"), ["b"])
+            self.assertEqual(self.ids("II", store="itch"), [])
+            self.assertEqual(self.ids("НЕЧНОЕ", store="googleplay"), ["c"])
+            self.assertEqual(self.ids("Echoes", store="itch"), ["d", "e"])
+            self.db.set_trace_callback(None)
+            queries = [stmt for stmt in statements if stmt.startswith("SELECT id,title,sort FROM games")]
+            self.assertEqual(len(queries), 6)
+            for query in queries:
+                plan = " ".join(row[3] for row in self.db.execute("EXPLAIN QUERY PLAN " + query))
+                self.assertIn("SEARCH links", plan)
+                self.assertIn("game_id=? AND store=?", plan)
 
     def test_exact_reviewed_catalog(self):
         with tempfile.TemporaryDirectory() as tmp:
