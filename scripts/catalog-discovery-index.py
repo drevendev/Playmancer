@@ -84,9 +84,15 @@ def build_sparse_scopes(db):
             continue
         table = "name_search_" + store
         db.execute(f"CREATE VIRTUAL TABLE {table} USING fts5(game_id UNINDEXED,value,tokenize='trigram')")
+        # Global row IDs are contiguous in normalized-name order within each
+        # game. Recover their exact values from the stored interval endpoint.
         db.execute(f"""INSERT INTO {table}(rowid,game_id,value)
-                       SELECT name_search.rowid,name_search.game_id,name_search.value FROM name_search
-                       WHERE EXISTS (SELECT 1 FROM links WHERE links.game_id=name_search.game_id AND links.store=?)""", (store,))
+                       SELECT name_range.last_rowid - count(*) OVER (PARTITION BY names.game_id)
+                              + row_number() OVER (PARTITION BY names.game_id ORDER BY names.value) AS rowid,
+                              names.game_id,names.value
+                       FROM links CROSS JOIN names ON names.game_id=links.game_id
+                       CROSS JOIN name_range ON name_range.sort=links.sort AND name_range.game_id=links.game_id
+                       WHERE links.store=? ORDER BY rowid""", (store,))
 
 
 def ordered_text_rows(db, q, store, after, count, version=2):
