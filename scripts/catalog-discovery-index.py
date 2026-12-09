@@ -37,7 +37,9 @@ def populate(db, snapshot_id, digest, games):
                            PRIMARY KEY(game_id,store));
         CREATE INDEX store_scope ON links(store,game_id);
         CREATE INDEX store_order ON links(store,sort,game_id);
-        PRAGMA user_version=1;
+        CREATE TABLE name_range(sort TEXT NOT NULL, game_id TEXT NOT NULL,
+                                last_rowid INTEGER NOT NULL, PRIMARY KEY(sort,game_id)) WITHOUT ROWID;
+        PRAGMA user_version=2;
     """)
     with db:
         db.execute("INSERT INTO revision VALUES (?,?)", (snapshot_id, digest))
@@ -50,12 +52,43 @@ def populate(db, snapshot_id, digest, games):
             db.execute("INSERT INTO games VALUES (?,?,?)", (gid, title, normalized(title)))
             names = sorted({normalized(n) for n in [title, *game.get("aliases", [])] if normalized(n)})
             db.executemany("INSERT INTO names VALUES (?,?)", [(gid,n) for n in names])
-            db.executemany("INSERT INTO name_search VALUES (?,?)", [(gid,n) for n in names])
             for link in game.get("storeLinks", []):
                 store, url = link["store"], link["url"]
                 if store not in STORES or not url.startswith("https://"):
                     raise ValueError("Unsupported storefront link")
                 db.execute("INSERT INTO links VALUES (?,?,?,?,?)", (gid,store,url,url_key(url),normalized(title)))
+
+        # Assign contiguous FTS rowids in canonical game order, independent of
+        # input order. All aliases of a game occupy the same interval.
+        db.execute("""INSERT INTO name_search(rowid,game_id,value)
+                      SELECT row_number() OVER (ORDER BY games.sort,games.id,names.value),
+                             names.game_id,names.value FROM games JOIN names ON names.game_id=games.id""")
+        db.execute("""INSERT INTO name_range
+                      SELECT games.sort,games.id,max(name_search.rowid)
+                      FROM name_search JOIN games ON games.id=name_search.game_id
+                      GROUP BY games.sort,games.id""")
+
+
+def ordered_text_rows(db, q, store, after, count):
+    boundary = db.execute("""SELECT last_rowid FROM name_range
+                            WHERE (sort,game_id) <= (?,?)
+                            ORDER BY sort DESC,game_id DESC LIMIT 1""", after).fetchone()
+    sql = """SELECT games.id,games.title,games.sort FROM name_search
+             CROSS JOIN games ON games.id=name_search.game_id
+             WHERE name_search MATCH ? AND name_search.rowid > ?"""
+    args = ['"' + q.replace('"','""') + '"', boundary[0] if boundary else 0]
+    if store != "all":
+        sql += " AND EXISTS (SELECT 1 FROM links WHERE links.game_id=games.id AND links.store=?)"
+        args.append(store)
+    sql += " ORDER BY name_search.rowid"
+    rows = []
+    with closing(db.execute(sql, args)) as matches:
+        for row in matches:
+            if not rows or row[0] != rows[-1][0]:
+                rows.append(row)
+                if len(rows) == count:
+                    break
+    return rows
 
 
 def build(source, destination):
@@ -124,13 +157,17 @@ def search(db, query, store="all", limit=24, cursor=None):
     # Empty scoped browse is a keyset range in storefront order, not a
     # materialized set of every game in that store. Old offline indexes retain
     # their original query and cursor semantics until rebuilt.
-    if not q and store != "all" and db.execute("PRAGMA user_version").fetchone()[0] == 1:
+    version = db.execute("PRAGMA user_version").fetchone()[0]
+    if not q and store != "all" and version in (1, 2):
         sql = """SELECT games.id,games.title,links.sort FROM links
                  JOIN games ON games.id=links.game_id
                  WHERE links.store=? AND (links.sort,links.game_id) > (?,?)
                  ORDER BY links.sort,links.game_id LIMIT ?"""
         args = [store, *after]
-    rows = db.execute(sql, [*args, limit+1]).fetchall()
+    if not is_url and len(q) >= 3 and version == 2:
+        rows = ordered_text_rows(db, q, store, after, limit+1)
+    else:
+        rows = db.execute(sql, [*args, limit+1]).fetchall()
     items = []
     for gid,title,_ in rows[:limit]:
         links = db.execute("SELECT store,url FROM links WHERE game_id=? ORDER BY store", (gid,))

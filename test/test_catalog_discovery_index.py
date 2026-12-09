@@ -114,7 +114,7 @@ class DiscoveryIndexTests(unittest.TestCase):
                 values = current.execute(f"SELECT {columns} FROM {table}").fetchall()
                 placeholders = ",".join("?" for _ in columns.split(","))
                 legacy.executemany(f"INSERT INTO {table} VALUES ({placeholders})", values)
-            self.assertEqual(current.execute("PRAGMA user_version").fetchone()[0], 1)
+            self.assertEqual(current.execute("PRAGMA user_version").fetchone()[0], 2)
             for store in ("steam", "itch", "googleplay", "all"):
                 cursor, seen = None, []
                 while True:
@@ -163,6 +163,49 @@ class DiscoveryIndexTests(unittest.TestCase):
                 plan = " ".join(row[3] for row in self.db.execute("EXPLAIN QUERY PLAN " + query))
                 self.assertIn("SEARCH links", plan)
                 self.assertIn("game_id=? AND store=?", plan)
+
+    def test_ordered_trigrams_preserve_pages_and_legacy_cursors(self):
+        rows = [
+            game("z", "Fixture Z", ["Fixture alias", "Fixture again"], [("steam", "https://store.steampowered.com/app/1000")]),
+            game("b", "Fixture A", ["Fixture also"], [("steam", "https://store.steampowered.com/app/1001"), ("itch", "https://fixture.itch.io/b")]),
+            game("a", "Fixture A", ["Fixture extra"], [("itch", "https://fixture.itch.io/a")]),
+            game("c", "Alpha", ["Fixture alias", "Бесконечное Лето", 'A "quoted" title', "II"]),
+            game("d", "Unrelated", ["Other"]),
+        ]
+        with sqlite3.connect(":memory:") as current:
+            INDEX.populate(current, "fixture", "digest", rows)
+            self.assertEqual(current.execute("PRAGMA user_version").fetchone()[0], 2)
+            for query in ("fixture", "alias", "НЕЧНОЕ", '"quoted"', '" OR *', "II", "missing", ""):
+                for store in ("all", "steam", "itch", "googleplay"):
+                    cursor = None
+                    while True:
+                        current.execute("PRAGMA user_version=1")
+                        expected = INDEX.search(current, query, store, 1, cursor)
+                        current.execute("PRAGMA user_version=2")
+                        actual = INDEX.search(current, query, store, 1, cursor)
+                        self.assertEqual(actual, expected)
+                        cursor = expected["next"]
+                        if cursor is None:
+                            break
+            broad = INDEX.search(current, "fixture", limit=50)
+            self.assertEqual([x["id"] for x in broad["items"]], ["c", "a", "b", "z"])
+            self.assertIsNone(broad["next"])
+            between = {"binding": ["fixture", "digest", "fixture", "all"], "after": ["fixture a", "aa"]}
+            self.assertEqual([x["id"] for x in INDEX.search(current, "fixture", cursor=between)["items"]], ["b", "z"])
+            statements = []
+            current.set_trace_callback(statements.append)
+            first = INDEX.search(current, "fixture", "steam", 1)
+            last = INDEX.search(current, "fixture", "steam", 1, first["next"])
+            current.set_trace_callback(None)
+            self.assertEqual([x["id"] for x in first["items"] + last["items"]], ["b", "z"])
+            self.assertIsNone(last["next"])
+            queries = [stmt for stmt in statements if stmt.startswith("SELECT games.id,games.title,games.sort FROM name_search")]
+            self.assertEqual(len(queries), 2)
+            for query in queries:
+                plan = " ".join(row[3] for row in current.execute("EXPLAIN QUERY PLAN " + query))
+                self.assertIn("VIRTUAL TABLE INDEX", plan)
+                self.assertIn("SEARCH links", plan)
+                self.assertNotIn("TEMP B-TREE", plan)
 
     def test_exact_reviewed_catalog(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -135,3 +135,51 @@ short exact aliases, Cyrillic, title ties, multi-store projection and replay
 under both schema versions. Full repository Node/build/browser and exact
 142-catalog acceptance were not run locally; require hosted Verify before
 independent merge acceptance. No public inventory change.
+
+## Title-ordered trigram pages (2026-12-09)
+
+New databases use schema version 2. Assign FTS row IDs in normalized
+title, canonical ID, alias order; all matching aliases of a game are
+contiguous. A separate range index maps the existing keyset boundary
+to the final row ID at or before that boundary. The original trigram
+MATCH tokenizer and expression remain unchanged. Stream results in FTS
+row order, probe storefront membership when scoped, deduplicate adjacent
+game IDs, and stop at page size plus one distinct match. No intermediate
+full matching-ID set or sort is required for this path. Version-0 and
+version-1 databases remain readable using their original text search;
+rebuild to a new file to use the new path. Old cursors remain valid
+against identical snapshot/digest/query/store bindings.
+
+Matched in-memory synthetic 100,000-game benchmark, SQLite 3.46.1:
+baseline `0e68385c8cbe1429b638095f928c37bb006b7c5d` vs candidate.
+Use the store fixture above, insert games in reverse order, and add
+one distinct alias `Fixture alias 000000` through `Fixture alias 099999`
+per game (both title and alias match the broad query). Seven warm
+timings per case, same page size 24, including result/link projection.
+All nine complete result objects, including next cursors and links,
+were equal.
+
+| Query | Scope | After | Old median ms | New median ms |
+| --- | --- | --- | ---: | ---: |
+| fixture | all | start | 311.223 | 0.316 |
+| fixture | Steam | start | 340.904 | 0.387 |
+| fixture | Steam | Fixture 090000 | 310.868 | 0.404 |
+| fixture | Google Play | start | 335.719 | 329.865 |
+| alias 099999 | Steam | start | 0.350 | 0.487 |
+| 99999 | Steam | start | 0.093 | 0.092 |
+| not found | Steam | start | 0.018 | 0.019 |
+| literal quote/operator string | all | start | 0.017 | 0.019 |
+| fixture | all | Fixture 099980 | 304.740 | 0.405 |
+
+Build 2.524 to 2.761 seconds, SQLite page bytes 107,253,760 to
+110,792,704 (+3.3%). Dense matching pages benefit substantially;
+sparse storefront membership can still require scanning essentially
+the entire match list, and rare alias lookup became slightly slower.
+This is not a bound on worst-case query work, a cold-cache/HTTP
+measurement, or a million-game deployment. The local native focused
+regression passed against the exact modified script, including reverse
+input order, aliases, title ties, sparse scopes, Unicode, literal query
+syntax, old cursor equivalence, arbitrary intermediate cursor boundary,
+and query plans without a temporary sort. Full repository acceptance
+and exact 142-catalog test require hosted Verify. No catalog, ranking,
+ingestion, or public Pages payload changes.
