@@ -114,7 +114,7 @@ class DiscoveryIndexTests(unittest.TestCase):
                 values = current.execute(f"SELECT {columns} FROM {table}").fetchall()
                 placeholders = ",".join("?" for _ in columns.split(","))
                 legacy.executemany(f"INSERT INTO {table} VALUES ({placeholders})", values)
-            self.assertEqual(current.execute("PRAGMA user_version").fetchone()[0], 2)
+            self.assertEqual(current.execute("PRAGMA user_version").fetchone()[0], 3)
             for store in ("steam", "itch", "googleplay", "all"):
                 cursor, seen = None, []
                 while True:
@@ -174,14 +174,14 @@ class DiscoveryIndexTests(unittest.TestCase):
         ]
         with sqlite3.connect(":memory:") as current:
             INDEX.populate(current, "fixture", "digest", rows)
-            self.assertEqual(current.execute("PRAGMA user_version").fetchone()[0], 2)
+            self.assertEqual(current.execute("PRAGMA user_version").fetchone()[0], 3)
             for query in ("fixture", "alias", "НЕЧНОЕ", '"quoted"', '" OR *', "II", "missing", ""):
                 for store in ("all", "steam", "itch", "googleplay"):
                     cursor = None
                     while True:
                         current.execute("PRAGMA user_version=1")
                         expected = INDEX.search(current, query, store, 1, cursor)
-                        current.execute("PRAGMA user_version=2")
+                        current.execute("PRAGMA user_version=3")
                         actual = INDEX.search(current, query, store, 1, cursor)
                         self.assertEqual(actual, expected)
                         cursor = expected["next"]
@@ -206,6 +206,60 @@ class DiscoveryIndexTests(unittest.TestCase):
                 self.assertIn("VIRTUAL TABLE INDEX", plan)
                 self.assertIn("SEARCH links", plan)
                 self.assertNotIn("TEMP B-TREE", plan)
+
+    def test_sparse_scope_trigrams_preserve_pages_and_bound_copies(self):
+        rows = [
+            game(f"g{i:06}", f"Fixture {i // 2:06}",
+                 [f"Fixture alias {i:06}", "Бесконечное Лето" if i % 100 == 0 else 'A "quoted" title'],
+                 [("steam", f"https://store.steampowered.com/app/{1000+i}"),
+                  *([("googleplay", f"https://play.google.com/store/apps/details?id=fixture.g{i}")] if i % 100 == 0 else [])])
+            for i in reversed(range(300))
+        ]
+        with sqlite3.connect(":memory:") as db:
+            INDEX.populate(db, "fixture", "digest", rows)
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 3)
+            self.assertEqual(db.execute("SELECT count(*) FROM name_search_googleplay").fetchone()[0], 9)
+            self.assertEqual(db.execute("SELECT count(*) FROM name_search_itch").fetchone()[0], 0)
+            self.assertIsNone(db.execute("SELECT name FROM sqlite_master WHERE name='name_search_steam'").fetchone())
+            # The sparse projection must preserve global rowids and every alias.
+            self.assertEqual(db.execute("SELECT rowid,game_id,value FROM name_search_googleplay ORDER BY rowid").fetchall(),
+                             db.execute("""SELECT rowid,game_id,value FROM name_search
+                                           WHERE game_id IN (SELECT game_id FROM links WHERE store='googleplay')
+                                           ORDER BY rowid""").fetchall())
+            for q in ("fixture", "alias", "НЕЧНОЕ", '"quoted"', "steam", "missing", "II", "",
+                      "https://store.steampowered.com/app/1000"):
+                for scope in ("all", "steam", "googleplay", "itch"):
+                    cursor = None
+                    while True:
+                        db.execute("PRAGMA user_version=2")
+                        expected = INDEX.search(db, q, scope, 2 if scope == "googleplay" else 17, cursor)
+                        db.execute("PRAGMA user_version=3")
+                        actual = INDEX.search(db, q, scope, 2 if scope == "googleplay" else 17, cursor)
+                        self.assertEqual(actual, expected)
+                        cursor = expected["next"]
+                        if cursor is None:
+                            break
+            statements = []
+            db.set_trace_callback(statements.append)
+            first = INDEX.search(db, "fixture", "googleplay", 2)
+            last = INDEX.search(db, "fixture", "googleplay", 2, first["next"])
+            db.set_trace_callback(None)
+            self.assertEqual([x["id"] for x in first["items"] + last["items"]],
+                             ["g000000", "g000100", "g000200"])
+            self.assertIsNone(last["next"])
+            queries = [stmt for stmt in statements if stmt.startswith("SELECT games.id,games.title,games.sort FROM name_search_googleplay")]
+            self.assertEqual(len(queries), 2)
+            for query in queries:
+                plan = " ".join(row[3] for row in db.execute("EXPLAIN QUERY PLAN " + query))
+                self.assertIn("VIRTUAL TABLE INDEX", plan)
+                self.assertNotIn("TEMP B-TREE", plan)
+                self.assertNotIn("SEARCH links", plan)
+        # Exercise the absolute cap independently of the density cutoff.
+        from unittest.mock import patch
+        with sqlite3.connect(":memory:") as db, patch.object(INDEX, "MAX_SPARSE_NAMES", 8):
+            INDEX.populate(db, "fixture", "digest", rows)
+            self.assertIsNone(db.execute("SELECT name FROM sqlite_master WHERE name='name_search_googleplay'").fetchone())
+            self.assertEqual(len(INDEX.search(db, "fixture", "googleplay")["items"]), 3)
 
     def test_exact_reviewed_catalog(self):
         with tempfile.TemporaryDirectory() as tmp:
