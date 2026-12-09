@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-146-2026-12-09",
+  "reviewedAt": "2026-12-09",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q18215873",
+        "reference": "https://www.wikidata.org/wiki/Q18215873",
+        "redirectQids": []
+      },
+      "name": "Endless Legend",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/289130",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "289130",
+          "url": "https://store.steampowered.com/app/289130"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q18642577",
+        "reference": "https://www.wikidata.org/wiki/Q18642577",
+        "redirectQids": []
+      },
+      "name": "Dungeon of the Endless",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/249050",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "249050",
+          "url": "https://store.steampowered.com/app/249050"
+        }
+      ]
+    }
+  ]
+}
