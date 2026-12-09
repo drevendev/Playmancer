@@ -88,6 +88,60 @@ class DiscoveryIndexTests(unittest.TestCase):
                 INDEX.build(source,dest)
             self.assertFalse(dest.exists())
 
+    def test_scoped_browse_uses_store_order_and_preserves_legacy_cursors(self):
+        rows = [
+            game(f"g{i:03}", f"Fixture {i // 2:03}", links=[
+                ("steam", f"https://store.steampowered.com/app/{1000 + i}"),
+                *([("itch", f"https://fixture.itch.io/game-{i}")] if i % 100 == 0 else []),
+            ])
+            for i in range(300)
+        ]
+        with sqlite3.connect(":memory:") as current, sqlite3.connect(":memory:") as legacy:
+            INDEX.populate(current, "fixture", "digest", rows)
+            # Original v0 schema and data, without the new ordering column/index.
+            legacy.executescript("""
+                CREATE TABLE revision(snapshot TEXT NOT NULL,digest TEXT NOT NULL);
+                CREATE TABLE games(id TEXT PRIMARY KEY,title TEXT NOT NULL,sort TEXT NOT NULL);
+                CREATE INDEX game_order ON games(sort,id);
+                CREATE TABLE links(game_id TEXT REFERENCES games(id),store TEXT NOT NULL,
+                    url TEXT NOT NULL,key TEXT UNIQUE NOT NULL,PRIMARY KEY(game_id,store));
+                CREATE INDEX store_scope ON links(store,game_id);
+            """)
+            for table, columns in [
+                ("revision", "snapshot,digest"), ("games", "id,title,sort"),
+                ("links", "game_id,store,url,key"),
+            ]:
+                values = current.execute(f"SELECT {columns} FROM {table}").fetchall()
+                placeholders = ",".join("?" for _ in columns.split(","))
+                legacy.executemany(f"INSERT INTO {table} VALUES ({placeholders})", values)
+            self.assertEqual(current.execute("PRAGMA user_version").fetchone()[0], 1)
+            for store in ("steam", "itch", "googleplay", "all"):
+                cursor, seen = None, []
+                while True:
+                    expected = INDEX.search(legacy, "", store, 17, cursor)
+                    actual = INDEX.search(current, "", store, 17, cursor)
+                    self.assertEqual(actual, expected)
+                    seen.extend(item["id"] for item in actual["items"])
+                    cursor = expected["next"]
+                    if cursor is None:
+                        break
+                expected_ids = [
+                    row["id"] for row in rows
+                    if store == "all" or any(link["store"] == store for link in row["storeLinks"])
+                ]
+                self.assertEqual(seen, expected_ids)
+            statements = []
+            current.set_trace_callback(statements.append)
+            first = INDEX.search(current, "", "steam", 17)
+            INDEX.search(current, "", "steam", 17, first["next"])
+            current.set_trace_callback(None)
+            queries = [stmt for stmt in statements if stmt.startswith("SELECT games.id,games.title,links.sort")]
+            self.assertEqual(len(queries), 2)
+            for query in queries:
+                plan = " ".join(row[3] for row in current.execute("EXPLAIN QUERY PLAN " + query))
+                self.assertIn("store_order", plan)
+                self.assertNotIn("TEMP B-TREE", plan)
+
     def test_exact_reviewed_catalog(self):
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)/"index.sqlite"
