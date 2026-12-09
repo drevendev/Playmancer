@@ -161,3 +161,31 @@ test("all historical snapshot receipt rows retain exact accessible links and ord
     assert.equal(render(id, () => { throw new Error("unexpected receipt base"); }, element), null, String(id));
   }
 });
+
+test("receipt table can append an exact future ID without changing historical links", async () => {
+  const source = await readFile(new URL("../src/demo-ui.js", import.meta.url), "utf8");
+  const begin = "  // BEGIN CATALOG RECEIPT TABLE (strict JSON, shared with checkout-based acceptance)\n";
+  const end = "  // END CATALOG RECEIPT TABLE\n";
+  assert.equal(source.split(begin).length, 2);
+  assert.equal(source.split(end).length, 2);
+  const declaration = source.split(begin)[1].split(end)[0];
+  const prefix = "  const receiptTable = ";
+  assert.ok(declaration.startsWith(prefix) && declaration.endsWith(";\n"));
+  const table = JSON.parse(declaration.slice(prefix.length, -2));
+  assert.equal(new Set(table.history.map(([id]) => id)).size, table.history.length);
+  const future = "synthetic-future-receipt-test-only";
+  assert.ok(!table.history.some(([id]) => id === future));
+  table.history.push([future, ["Future test receipt", "docs/test-only.md"]]);
+  const changed = source.replace(declaration, () => prefix + JSON.stringify(table) + ";\n");
+  const render = new Function("CATALOG_VERSION", "catalogReceiptBase", "element",
+    changed.match(/function renderCatalogReceipts\(\) \{[\s\S]*?\n\}/)[0] + "\nreturn renderCatalogReceipts();");
+  const element = (tag, label, className) => ({
+    tag, label, className, children: [], append(...items) { this.children.push(...items); },
+  });
+  const paths = id => render(id, () => "base/", element).children.filter(item => item.tag === "a")
+    .map(item => item.href);
+  const old = paths(historicalCounts.at(-1)[0]);
+  assert.deepEqual(old, historicalLinks.map(([, path]) => "base/" + path));
+  assert.deepEqual(paths(future), [...old.slice(0, -1), "base/docs/test-only.md", old.at(-1)]);
+  assert.equal(render(future + "-unknown", () => { throw new Error("unknown"); }, element), null);
+});

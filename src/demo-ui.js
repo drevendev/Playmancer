@@ -113,57 +113,63 @@ function catalogReceiptBase() {
 function renderCatalogReceipts() {
   // Each exact snapshot inherits the receipt groups of its predecessors.
   // Non-cumulative releases require an explicit policy change, not a guessed ID.
-  const history = [
-    ["multi-store-genre-pilot-2026-10-28"],
-    ["multi-store-genre-pilot-30-2026-10-28",["Six new Wikidata games","docs/REAL_EXPANSION_30.md"]],
-    ["multi-store-genre-pilot-31-2026-11-24",["Bellbloom source receipt","docs/REAL_EXPANSION_31.md"]],
-    ["multi-store-genre-pilot-35-2026-11-24",["Four reviewed Steam game receipts","examples/reviewed-steam-batch-2026-11-24.json"]],
-    ["multi-store-genre-pilot-51-2026-11-25",["51-game expansion receipts","docs/REAL_EXPANSION_51.md"],["Sixteen reviewed Steam game receipts","examples/reviewed-steam-batch-2026-11-25.json"]],
-    ["multi-store-identity-candidate-54-2026-11-26",["Mixed-store expansion receipts","docs/REVIEWED_MIXED_54.md"],["Three reviewed mixed-store game receipts","examples/reviewed-mixed-batch-2026-11-26.json"]],
-    ["multi-store-identity-candidate-58-2026-11-27",["58-game mixed-store expansion receipts","docs/REVIEWED_MIXED_58.md"],["Four additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-11-27.json"]],
-    ["multi-store-identity-candidate-62-2026-11-27",["62-game mixed-store expansion receipts","docs/REVIEWED_MIXED_62.md"],["Four additional reviewed game receipts","examples/reviewed-mixed-batch-2026-11-27b.json"]],
-    ["multi-store-identity-candidate-66-2026-11-28",["66-game mixed-store expansion receipts","docs/REVIEWED_MIXED_66.md"],["Four additional reviewed game receipts","examples/reviewed-mixed-batch-2026-11-28.json"]],
-    ["multi-store-identity-candidate-70-2026-11-28",["70-game expansion receipts","docs/REVIEWED_MIXED_70.md"],["Four additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-11-28b.json"]],
-    ["multi-store-identity-candidate-74-2026-11-28",["74-game expansion receipts","docs/REVIEWED_MIXED_74.md"],["Four additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-11-28c.json"]],
-    ["multi-store-identity-candidate-78-2026-11-29",["78-game expansion receipts","docs/REVIEWED_MIXED_78.md"],["Four additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-11-29.json"]],
-    ["multi-store-identity-candidate-84-2026-11-29",["84-game expansion receipts","docs/REVIEWED_MIXED_84.md"],["Six additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-11-29b.json"]],
-    ["multi-store-identity-candidate-87-2026-11-29",["87-game expansion receipts","docs/REVIEWED_MIXED_87.md"],["Three additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-11-29c.json"]],
-    ["multi-store-identity-candidate-90-2026-11-30",["90-game expansion receipts","docs/REVIEWED_MIXED_90.md"],["Three additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-11-30a.json"]],
-    ["multi-store-identity-candidate-95-2026-12-01",["95-game expansion receipts","docs/REVIEWED_MIXED_95.md"],["Five additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-12-01a.json"]],
-    ["multi-store-identity-candidate-101-2026-12-01",["101-game expansion receipts","docs/REVIEWED_MIXED_101.md"],["Six additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-12-01b.json"]],
-    ["multi-store-identity-candidate-104-2026-12-01",["104-game expansion receipts","docs/REVIEWED_MIXED_104.md"],["Three additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-12-01c.json"]],
-    ["multi-store-identity-candidate-107-2026-12-02",["107-game expansion receipts","docs/REVIEWED_MIXED_107.md"],["Three additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-12-02a.json"]],
-    ["multi-store-identity-candidate-110-2026-12-02",["110-game expansion receipts","docs/REVIEWED_MIXED_110.md"],["Three additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-12-02b.json"]],
-    ["multi-store-identity-candidate-112-2026-12-02",["112-game expansion receipts","docs/REVIEWED_MIXED_112.md"],["Two additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-12-02c.json"]],
-    ["multi-store-identity-candidate-115-2026-12-03",["115-game expansion receipts","docs/REVIEWED_MIXED_115.md"],["Three additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-12-03a.json"]],
-    ["multi-store-identity-candidate-116-2026-12-03",["116-game expansion receipts","docs/REVIEWED_MIXED_116.md"],["One additional reviewed mixed-store receipt","examples/reviewed-mixed-batch-2026-12-03b.json"]],
-    ["multi-store-identity-candidate-119-2026-12-03",["119-game expansion receipts","docs/REVIEWED_MIXED_119.md"],["Three additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-12-03c.json"]],
-    ["multi-store-identity-candidate-121-2026-12-04",["121-game expansion receipts","docs/REVIEWED_MIXED_121.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-12-04.json"]],
-    ["multi-store-identity-candidate-122-2026-12-04",["122-game expansion receipts","docs/REVIEWED_MIXED_122.md"],["One additional reviewed Steam receipt","examples/reviewed-mixed-batch-122-2026-12-04.json"],["Existing-game storefront enrichment","examples/reviewed-store-enrichment-2026-12-04.json"]],
-    ["multi-store-identity-candidate-125-2026-12-04",["125-game expansion receipts","docs/REVIEWED_MIXED_125.md"],["Three additional reviewed Steam receipts","examples/reviewed-mixed-batch-125-2026-12-04.json"]],
-    ["multi-store-identity-candidate-127-2026-12-05",["127-game expansion receipts","docs/REVIEWED_MIXED_127.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-127-2026-12-05.json"],["Existing-game alternate-title enrichment","examples/reviewed-alias-enrichment-2026-12-05.json"]],
-    ["multi-store-identity-alias-enrichment-127-2026-12-05",["Cyrillic title enrichment","docs/REVIEWED_ALIAS_127_CYRILLIC.md"],["Reviewed Cyrillic title receipt","examples/reviewed-alias-enrichment-127-cyrillic-2026-12-05.json"]],
-    ["multi-store-identity-candidate-129-2026-12-05",["129-game expansion receipts","docs/REVIEWED_MIXED_129.md"],["Two additional reviewed Steam receipts","examples/reviewed-mixed-batch-129-2026-12-05.json"]],
-    ["multi-store-identity-candidate-131-2026-12-06",["131-game expansion receipts","docs/REVIEWED_MIXED_131.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-131-2026-12-06.json"]],
-    ["multi-store-identity-candidate-133-2026-12-06",["133-game expansion receipts","docs/REVIEWED_MIXED_133.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-133-2026-12-06.json"]],
-    ["multi-store-identity-candidate-134-2026-12-06",["134-game expansion receipts","docs/REVIEWED_MIXED_134.md"],["One additional reviewed mixed-store receipt","examples/reviewed-mixed-batch-134-2026-12-06.json"]],
-    ["multi-store-identity-candidate-135-2026-12-07",["135-game expansion receipts","docs/REVIEWED_MIXED_135.md"],["One additional reviewed mixed-store receipt","examples/reviewed-mixed-batch-135-2026-12-07.json"]],
-    ["multi-store-identity-candidate-137-2026-12-07",["137-game expansion receipts","docs/REVIEWED_MIXED_137.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-137-2026-12-07.json"]],
-    ["multi-store-identity-candidate-138-2026-12-07",["138-game expansion receipts","docs/REVIEWED_MIXED_138.md"],["One additional reviewed mixed-store receipt","examples/reviewed-mixed-batch-138-2026-12-07.json"]],
-    ["multi-store-identity-candidate-140-2026-12-08",["140-game expansion receipts","docs/REVIEWED_MIXED_140.md"],["Two additional reviewed mixed-store receipt","examples/reviewed-mixed-batch-140-2026-12-08.json"]],
-    ["multi-store-identity-candidate-142-2026-12-08",["142-game expansion receipts","docs/REVIEWED_MIXED_142.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-142-2026-12-08.json"]],
-    ["multi-store-identity-candidate-144-2026-12-09",["144-game expansion receipts","docs/REVIEWED_MIXED_144.md"],["Two additional reviewed Steam receipts","examples/reviewed-mixed-batch-144-2026-12-09.json"]],
-  ];
+  // BEGIN CATALOG RECEIPT TABLE (strict JSON, shared with checkout-based acceptance)
+  const receiptTable = {
+    "prefix": [["Original Wikidata games","docs/REAL_PILOT.md"],["Seven added Wikidata games","docs/REAL_EXPANSION.md"]],
+    "history": [
+      ["multi-store-genre-pilot-2026-10-28"],
+      ["multi-store-genre-pilot-30-2026-10-28",["Six new Wikidata games","docs/REAL_EXPANSION_30.md"]],
+      ["multi-store-genre-pilot-31-2026-11-24",["Bellbloom source receipt","docs/REAL_EXPANSION_31.md"]],
+      ["multi-store-genre-pilot-35-2026-11-24",["Four reviewed Steam game receipts","examples/reviewed-steam-batch-2026-11-24.json"]],
+      ["multi-store-genre-pilot-51-2026-11-25",["51-game expansion receipts","docs/REAL_EXPANSION_51.md"],["Sixteen reviewed Steam game receipts","examples/reviewed-steam-batch-2026-11-25.json"]],
+      ["multi-store-identity-candidate-54-2026-11-26",["Mixed-store expansion receipts","docs/REVIEWED_MIXED_54.md"],["Three reviewed mixed-store game receipts","examples/reviewed-mixed-batch-2026-11-26.json"]],
+      ["multi-store-identity-candidate-58-2026-11-27",["58-game mixed-store expansion receipts","docs/REVIEWED_MIXED_58.md"],["Four additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-11-27.json"]],
+      ["multi-store-identity-candidate-62-2026-11-27",["62-game mixed-store expansion receipts","docs/REVIEWED_MIXED_62.md"],["Four additional reviewed game receipts","examples/reviewed-mixed-batch-2026-11-27b.json"]],
+      ["multi-store-identity-candidate-66-2026-11-28",["66-game mixed-store expansion receipts","docs/REVIEWED_MIXED_66.md"],["Four additional reviewed game receipts","examples/reviewed-mixed-batch-2026-11-28.json"]],
+      ["multi-store-identity-candidate-70-2026-11-28",["70-game expansion receipts","docs/REVIEWED_MIXED_70.md"],["Four additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-11-28b.json"]],
+      ["multi-store-identity-candidate-74-2026-11-28",["74-game expansion receipts","docs/REVIEWED_MIXED_74.md"],["Four additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-11-28c.json"]],
+      ["multi-store-identity-candidate-78-2026-11-29",["78-game expansion receipts","docs/REVIEWED_MIXED_78.md"],["Four additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-11-29.json"]],
+      ["multi-store-identity-candidate-84-2026-11-29",["84-game expansion receipts","docs/REVIEWED_MIXED_84.md"],["Six additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-11-29b.json"]],
+      ["multi-store-identity-candidate-87-2026-11-29",["87-game expansion receipts","docs/REVIEWED_MIXED_87.md"],["Three additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-11-29c.json"]],
+      ["multi-store-identity-candidate-90-2026-11-30",["90-game expansion receipts","docs/REVIEWED_MIXED_90.md"],["Three additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-11-30a.json"]],
+      ["multi-store-identity-candidate-95-2026-12-01",["95-game expansion receipts","docs/REVIEWED_MIXED_95.md"],["Five additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-12-01a.json"]],
+      ["multi-store-identity-candidate-101-2026-12-01",["101-game expansion receipts","docs/REVIEWED_MIXED_101.md"],["Six additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-12-01b.json"]],
+      ["multi-store-identity-candidate-104-2026-12-01",["104-game expansion receipts","docs/REVIEWED_MIXED_104.md"],["Three additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-12-01c.json"]],
+      ["multi-store-identity-candidate-107-2026-12-02",["107-game expansion receipts","docs/REVIEWED_MIXED_107.md"],["Three additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-12-02a.json"]],
+      ["multi-store-identity-candidate-110-2026-12-02",["110-game expansion receipts","docs/REVIEWED_MIXED_110.md"],["Three additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-12-02b.json"]],
+      ["multi-store-identity-candidate-112-2026-12-02",["112-game expansion receipts","docs/REVIEWED_MIXED_112.md"],["Two additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-12-02c.json"]],
+      ["multi-store-identity-candidate-115-2026-12-03",["115-game expansion receipts","docs/REVIEWED_MIXED_115.md"],["Three additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-12-03a.json"]],
+      ["multi-store-identity-candidate-116-2026-12-03",["116-game expansion receipts","docs/REVIEWED_MIXED_116.md"],["One additional reviewed mixed-store receipt","examples/reviewed-mixed-batch-2026-12-03b.json"]],
+      ["multi-store-identity-candidate-119-2026-12-03",["119-game expansion receipts","docs/REVIEWED_MIXED_119.md"],["Three additional reviewed Steam receipts","examples/reviewed-mixed-batch-2026-12-03c.json"]],
+      ["multi-store-identity-candidate-121-2026-12-04",["121-game expansion receipts","docs/REVIEWED_MIXED_121.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-2026-12-04.json"]],
+      ["multi-store-identity-candidate-122-2026-12-04",["122-game expansion receipts","docs/REVIEWED_MIXED_122.md"],["One additional reviewed Steam receipt","examples/reviewed-mixed-batch-122-2026-12-04.json"],["Existing-game storefront enrichment","examples/reviewed-store-enrichment-2026-12-04.json"]],
+      ["multi-store-identity-candidate-125-2026-12-04",["125-game expansion receipts","docs/REVIEWED_MIXED_125.md"],["Three additional reviewed Steam receipts","examples/reviewed-mixed-batch-125-2026-12-04.json"]],
+      ["multi-store-identity-candidate-127-2026-12-05",["127-game expansion receipts","docs/REVIEWED_MIXED_127.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-127-2026-12-05.json"],["Existing-game alternate-title enrichment","examples/reviewed-alias-enrichment-2026-12-05.json"]],
+      ["multi-store-identity-alias-enrichment-127-2026-12-05",["Cyrillic title enrichment","docs/REVIEWED_ALIAS_127_CYRILLIC.md"],["Reviewed Cyrillic title receipt","examples/reviewed-alias-enrichment-127-cyrillic-2026-12-05.json"]],
+      ["multi-store-identity-candidate-129-2026-12-05",["129-game expansion receipts","docs/REVIEWED_MIXED_129.md"],["Two additional reviewed Steam receipts","examples/reviewed-mixed-batch-129-2026-12-05.json"]],
+      ["multi-store-identity-candidate-131-2026-12-06",["131-game expansion receipts","docs/REVIEWED_MIXED_131.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-131-2026-12-06.json"]],
+      ["multi-store-identity-candidate-133-2026-12-06",["133-game expansion receipts","docs/REVIEWED_MIXED_133.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-133-2026-12-06.json"]],
+      ["multi-store-identity-candidate-134-2026-12-06",["134-game expansion receipts","docs/REVIEWED_MIXED_134.md"],["One additional reviewed mixed-store receipt","examples/reviewed-mixed-batch-134-2026-12-06.json"]],
+      ["multi-store-identity-candidate-135-2026-12-07",["135-game expansion receipts","docs/REVIEWED_MIXED_135.md"],["One additional reviewed mixed-store receipt","examples/reviewed-mixed-batch-135-2026-12-07.json"]],
+      ["multi-store-identity-candidate-137-2026-12-07",["137-game expansion receipts","docs/REVIEWED_MIXED_137.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-137-2026-12-07.json"]],
+      ["multi-store-identity-candidate-138-2026-12-07",["138-game expansion receipts","docs/REVIEWED_MIXED_138.md"],["One additional reviewed mixed-store receipt","examples/reviewed-mixed-batch-138-2026-12-07.json"]],
+      ["multi-store-identity-candidate-140-2026-12-08",["140-game expansion receipts","docs/REVIEWED_MIXED_140.md"],["Two additional reviewed mixed-store receipt","examples/reviewed-mixed-batch-140-2026-12-08.json"]],
+      ["multi-store-identity-candidate-142-2026-12-08",["142-game expansion receipts","docs/REVIEWED_MIXED_142.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-142-2026-12-08.json"]],
+      ["multi-store-identity-candidate-144-2026-12-09",["144-game expansion receipts","docs/REVIEWED_MIXED_144.md"],["Two additional reviewed Steam receipts","examples/reviewed-mixed-batch-144-2026-12-09.json"]]
+    ],
+    "suffix": [["Dreven Games storefronts","docs/STOREFRONTS.md"]]
+  };
+  // END CATALOG RECEIPT TABLE
+  const history = receiptTable.history;
   const releaseIndex = history.findIndex(([id]) => id === CATALOG_VERSION);
   if (releaseIndex === -1) return null;
   const base = catalogReceiptBase();
   const row = element("span", undefined, "source-receipts");
   row.append("Snapshot field receipts: ");
   const references = [
-    ["Original Wikidata games", "docs/REAL_PILOT.md"],
-    ["Seven added Wikidata games", "docs/REAL_EXPANSION.md"],
+    ...receiptTable.prefix,
     ...history.slice(0, releaseIndex + 1).flatMap(([, ...receipts]) => receipts),
-    ["Dreven Games storefronts", "docs/STOREFRONTS.md"],
+    ...receiptTable.suffix,
   ];
   for (const [index, [label, path]] of references.entries()) {
     if (index) row.append("; ");
