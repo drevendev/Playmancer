@@ -33,9 +33,11 @@ def populate(db, snapshot_id, digest, games):
         CREATE INDEX exact_name ON names(value,game_id);
         CREATE VIRTUAL TABLE name_search USING fts5(game_id UNINDEXED,value,tokenize='trigram');
         CREATE TABLE links(game_id TEXT REFERENCES games(id), store TEXT NOT NULL,
-                           url TEXT NOT NULL, key TEXT UNIQUE NOT NULL,
+                           url TEXT NOT NULL, key TEXT UNIQUE NOT NULL, sort TEXT NOT NULL,
                            PRIMARY KEY(game_id,store));
         CREATE INDEX store_scope ON links(store,game_id);
+        CREATE INDEX store_order ON links(store,sort,game_id);
+        PRAGMA user_version=1;
     """)
     with db:
         db.execute("INSERT INTO revision VALUES (?,?)", (snapshot_id, digest))
@@ -53,7 +55,7 @@ def populate(db, snapshot_id, digest, games):
                 store, url = link["store"], link["url"]
                 if store not in STORES or not url.startswith("https://"):
                     raise ValueError("Unsupported storefront link")
-                db.execute("INSERT INTO links VALUES (?,?,?,?)", (gid,store,url,url_key(url)))
+                db.execute("INSERT INTO links VALUES (?,?,?,?,?)", (gid,store,url,url_key(url),normalized(title)))
 
 
 def build(source, destination):
@@ -114,6 +116,15 @@ def search(db, query, store="all", limit=24, cursor=None):
         sql += " AND id IN (SELECT game_id FROM links WHERE store=?)"
         args.append(store)
     sql += " ORDER BY sort,id LIMIT ?"
+    # Empty scoped browse is a keyset range in storefront order, not a
+    # materialized set of every game in that store. Old offline indexes retain
+    # their original query and cursor semantics until rebuilt.
+    if not q and store != "all" and db.execute("PRAGMA user_version").fetchone()[0] == 1:
+        sql = """SELECT games.id,games.title,links.sort FROM links
+                 JOIN games ON games.id=links.game_id
+                 WHERE links.store=? AND (links.sort,links.game_id) > (?,?)
+                 ORDER BY links.sort,links.game_id LIMIT ?"""
+        args = [store, *after]
     rows = db.execute(sql, [*args, limit+1]).fetchall()
     items = []
     for gid,title,_ in rows[:limit]:
