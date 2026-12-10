@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-150-2026-12-10",
+  "reviewedAt": "2026-12-10",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q27870279",
+        "reference": "https://www.wikidata.org/wiki/Q27870279",
+        "redirectQids": []
+      },
+      "name": "Paladins",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/444090",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "444090",
+          "url": "https://store.steampowered.com/app/444090"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q94278229",
+        "reference": "https://www.wikidata.org/wiki/Q94278229",
+        "redirectQids": []
+      },
+      "name": "Old World",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/597180",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "597180",
+          "url": "https://store.steampowered.com/app/597180"
+        }
+      ]
+    }
+  ]
+}
