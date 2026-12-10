@@ -1014,6 +1014,7 @@ function renderDocumentedConnections(result) {
     for (const edge of edges) {
       row.append(element("p", edge.explanation));
       const source = element("a", "Read developer source (new tab)", "fact-compare-link");
+      source.setAttribute("aria-label", `Read ${BY_ID.get(edge.from).name} developer source (new tab)`);
       source.href = edge.url;
       source.target = "_blank";
       source.rel = "noopener noreferrer";

@@ -1733,13 +1733,18 @@ def exercise(browser, base_url, engine, label, width, height):
             sovereign = "wikidata:q119711007"
             other = "wikidata:q106960062"
 
+            relation_cases = 0
+
             def relation_basket(ids, platform="any", coop=False, excluded=None):
+                nonlocal relation_cases
+                relation_cases += 1
                 payload = {"v": saved["v"], "catalog": catalog_id, "method": saved["method"],
                            "mode": "intersection", "seeds": [{"id": game, "weight": 1} for game in ids],
                            "platform": platform, "coopOnly": coop, "lambda": 0.3,
                            "excluded": excluded or []}
                 fragment = "#basket=" + quote(json.dumps(payload, separators=(",", ":")), safe="")
-                relation_page.goto(base_url + "/" + fragment, wait_until="load")
+                # A fresh document for each share avoids same-fragment navigation races.
+                relation_page.goto(base_url + "/?relation-case=" + str(relation_cases) + fragment, wait_until="load")
                 relation_page.wait_for_function(
                     "n => document.querySelectorAll('#seeds > li').length === n", arg=len(ids))
                 check(case, "relation recovery leaves the exact shared basket intact",
@@ -1755,10 +1760,13 @@ def exercise(browser, base_url, engine, label, width, height):
                   and "not ranked" in panel.inner_text()
                   and "remain uncertain" in panel.inner_text()
                   and panel.locator("li[data-game-id]").evaluate_all("els => els.map(el => el.dataset.gameId)") == [ebb, sovereign]
-                  and panel.get_by_role("link", name="Read developer source (new tab)", exact=True).count() == 2
+                  and panel.get_by_role("link", name="Read Esoteric Ebb developer source (new tab)", exact=True).count() == 1
+                  and panel.get_by_role("link", name="Read Sovereign Syndicate developer source (new tab)", exact=True).get_attribute("href") == "https://www.crimsonherring.com/sovereign-syndicate-dev-update-jun-2023-discussing-new-hope-and-despair-systems/"
                   and panel.get_by_role("link", name="View Esoteric Ebb on Steam", exact=True).get_attribute("href") == "https://store.steampowered.com/app/2057760"
                   and panel.get_by_role("link", name="View Sovereign Syndicate on Steam", exact=True).get_attribute("href") == "https://store.steampowered.com/app/1674920")
-            source = panel.get_by_role("link", name="Read developer source (new tab)", exact=True).first
+            relation_page.screenshot(path=str(ARTIFACTS / f"http-{engine}-{label}-documented-first-screen.png"),
+                                     animations="disabled")
+            source = panel.get_by_role("link", name="Read Esoteric Ebb developer source (new tab)", exact=True)
             source.focus()
             check(case, "documented source is keyboard reachable and safe",
                   source.evaluate("el => el === document.activeElement")
