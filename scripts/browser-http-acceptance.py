@@ -1725,6 +1725,83 @@ def exercise(browser, base_url, engine, label, width, height):
               and not sparse.locator("#coop").is_checked()
               and sparse.locator("#results > li").count() > 0
               and sparse.evaluate("document.activeElement.id") == "recommendations")
+        # Direct developer evidence is a separate recovery path, never ranked.
+        if expected_count >= 129:
+            relation_page = context.new_page()
+            disco = "wikidata:q127164835"
+            ebb = "wikidata:q131438861"
+            sovereign = "wikidata:q119711007"
+            other = "wikidata:q106960062"
+
+            relation_cases = 0
+
+            def relation_basket(ids, platform="any", coop=False, excluded=None):
+                nonlocal relation_cases
+                relation_cases += 1
+                payload = {"v": saved["v"], "catalog": catalog_id, "method": saved["method"],
+                           "mode": "intersection", "seeds": [{"id": game, "weight": 1} for game in ids],
+                           "platform": platform, "coopOnly": coop, "lambda": 0.3,
+                           "excluded": excluded or []}
+                fragment = "#basket=" + quote(json.dumps(payload, separators=(",", ":")), safe="")
+                # A fresh document for each share avoids same-fragment navigation races.
+                relation_page.goto(base_url + "/?relation-case=" + str(relation_cases) + fragment, wait_until="load")
+                relation_page.wait_for_function(
+                    "n => document.querySelectorAll('#seeds > li').length === n", arg=len(ids))
+                check(case, "relation recovery leaves the exact shared basket intact",
+                      relation_page.evaluate("location.hash") == fragment
+                      and relation_page.locator("#error").is_hidden()
+                      and relation_page.locator("#results > li").count() == 0)
+                return fragment
+
+            relation_basket([disco])
+            panel = relation_page.locator("#documented-connections")
+            check(case, "unrankable Disco basket exposes exactly two separate documented connections",
+                  panel.is_visible()
+                  and "not ranked" in panel.inner_text()
+                  and "remain uncertain" in panel.inner_text()
+                  and panel.locator("li[data-game-id]").evaluate_all("els => els.map(el => el.dataset.gameId)") == [ebb, sovereign]
+                  and panel.get_by_role("link", name="Read Esoteric Ebb developer source (new tab)", exact=True).count() == 1
+                  and panel.get_by_role("link", name="Read Sovereign Syndicate developer source (new tab)", exact=True).get_attribute("href") == "https://www.crimsonherring.com/sovereign-syndicate-dev-update-jun-2023-discussing-new-hope-and-despair-systems/"
+                  and panel.get_by_role("link", name="View Esoteric Ebb on Steam", exact=True).get_attribute("href") == "https://store.steampowered.com/app/2057760"
+                  and panel.get_by_role("link", name="View Sovereign Syndicate on Steam", exact=True).get_attribute("href") == "https://store.steampowered.com/app/1674920")
+            relation_page.screenshot(path=str(ARTIFACTS / f"http-{engine}-{label}-documented-first-screen.png"),
+                                     animations="disabled")
+            source = panel.get_by_role("link", name="Read Esoteric Ebb developer source (new tab)", exact=True)
+            source.focus()
+            check(case, "documented source is keyboard reachable and safe",
+                  source.evaluate("el => el === document.activeElement")
+                  and source.get_attribute("href") == "https://steamcommunity.com/app/2057760/discussions/0/759556695324210776/"
+                  and source.get_attribute("target") == "_blank"
+                  and source.get_attribute("rel") == "noopener noreferrer"
+                  and relation_page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            relation_page.screenshot(path=str(ARTIFACTS / f"http-{engine}-{label}-documented-connections.png"),
+                                     animations="disabled")
+            relation_basket([ebb])
+            check(case, "reverse traversal preserves authored direction and does not infer a second hop",
+                  panel.locator("li[data-game-id]").evaluate_all("els => els.map(el => el.dataset.gameId)") == [disco]
+                  and "Esoteric Ebb's developer" in panel.inner_text())
+            relation_basket([disco], excluded=[ebb])
+            check(case, "explicit exclusion cannot reappear in documented connections",
+                  panel.locator("li[data-game-id]").evaluate_all("els => els.map(el => el.dataset.gameId)") == [sovereign])
+            relation_basket([disco], platform="linux")
+            check(case, "strict platform requirement suppresses connections instead of relaxing filters",
+                  panel.count() == 0 and relation_page.locator("#platform").input_value() == "linux")
+            relation_basket([disco], coop=True)
+            check(case, "strict co-op requirement suppresses connections",
+                  panel.count() == 0 and relation_page.locator("#coop").is_checked())
+            no_relation_hash = relation_basket([other])
+            browse = relation_page.locator("#empty").get_by_role("button", name="Browse available games", exact=True)
+            check(case, "unrankable unrelated game offers browsing rather than invented links",
+                  panel.count() == 0 and browse.is_visible())
+            browse.focus()
+            browse.press("Enter")
+            check(case, "unrelated empty recovery preserves basket and exposes games",
+                  relation_page.evaluate("location.hash") == no_relation_hash
+                  and relation_page.locator("#search-results li").count() > 0)
+            relation_page.locator("#intro-sample").click()
+            check(case, "ranked sample never displays fallback connections",
+                  relation_page.locator("#results > li").count() > 0 and panel.count() == 0)
+            relation_page.close()
         # CDP page scale exercises the actual Chromium visual viewport under
         # pinch-like magnification. It is *not* browser-menu zoom or a screen
         # reader test; those independent issue #14 gates remain open.
