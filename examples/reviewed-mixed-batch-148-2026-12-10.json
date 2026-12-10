@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-148-2026-12-10",
+  "reviewedAt": "2026-12-10",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q120914665",
+        "reference": "https://www.wikidata.org/wiki/Q120914665",
+        "redirectQids": []
+      },
+      "name": "Lakeburg Legacies",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1584940",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1584940",
+          "url": "https://store.steampowered.com/app/1584940"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q122376793",
+        "reference": "https://www.wikidata.org/wiki/Q122376793",
+        "redirectQids": []
+      },
+      "name": "BAD END THEATER",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1764390",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.nomnomnami.badendtheater",
+          "url": "https://play.google.com/store/apps/details?id=com.nomnomnami.badendtheater"
+        },
+        {
+          "store": "itch",
+          "id": "nomnomnami.itch.io/bad-end-theater",
+          "url": "https://nomnomnami.itch.io/bad-end-theater"
+        },
+        {
+          "store": "steam",
+          "id": "1764390",
+          "url": "https://store.steampowered.com/app/1764390"
+        }
+      ]
+    }
+  ]
+}
