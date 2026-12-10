@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-151-2026-12-10",
+  "reviewedAt": "2026-12-10",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q107010339",
+        "reference": "https://www.wikidata.org/wiki/Q107010339",
+        "redirectQids": []
+      },
+      "name": "Vagrus - The Riven Realms",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/909660",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "909660",
+          "url": "https://store.steampowered.com/app/909660"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Vagrus: The Riven Realms",
+          "reference": "https://www.wikidata.org/wiki/Q107010339"
+        }
+      ]
+    }
+  ]
+}
