@@ -39,7 +39,7 @@ The first screen offers
 **Browse games** (preserving favorites), **Try the sample basket**, or **Start empty**
 (clearing starter favorites without silently changing hard filters). With no
 favorites selected, the empty recommendations pane also offers **Browse available
-games**; browsing preserves hard filters and share state. No account, paid inference,
+games**; browsing preserves hard filters and share state. With a nonempty unrestricted basket and no ranked results, documented developer influences may appear separately from ranking; otherwise browsing is offered. These direct links do not establish similarity scores, compatibility or a whole-basket match. No account, paid inference,
 tracking, remote assets or runtime API requests are needed. Broad catalog searches
 show eight matches at a time, with an explicit **Show more matches** action that
 keeps keyboard focus and does not change the shared basket. Already-selected title or alias matches are disclosed even when the search still offers other games; this does not add duplicates or change the shared basket. In the real catalog,

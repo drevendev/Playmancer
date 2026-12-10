@@ -963,6 +963,70 @@ function drawSearch() {
   $("store-scope-label").textContent = store === "all" ? "" : `Searching: ${storeNames[store]}`;
   $("store-scope-reset").hidden = filteredRecovery;
 }
+// BEGIN DOCUMENTED CONNECTIONS
+// Curated, directed design evidence; not a score, graph expansion or eligibility rule.
+// The target card is the available Final Cut edition, but the influences are on the
+// original Disco Elysium design. Keep the authored direction in either traversal.
+const documentedInfluences = [
+  {from: "wikidata:q131438861", to: "wikidata:q127164835",
+    explanation: "Esoteric Ebb's developer describes incorporating aspects of the original Disco Elysium into its existing design.",
+    url: "https://steamcommunity.com/app/2057760/discussions/0/759556695324210776/"},
+  {from: "wikidata:q119711007", to: "wikidata:q127164835",
+    explanation: "Sovereign Syndicate's developers cite the original Disco Elysium's health and morale as one starting point for their Hope and Despair system.",
+    url: "https://www.crimsonherring.com/sovereign-syndicate-dev-update-jun-2023-discussing-new-hope-and-despair-systems/"}
+];
+function documentedConnections(basket, result, games, synthetic) {
+  const groups = new Map();
+  // Do not suggest filter-unknown games as a workaround for hard constraints.
+  // Limit this pilot to the unrestricted empty-ranked state, never Bridge.
+  if (synthetic || result.ranked.length || !basket.seeds.length ||
+      basket.platform !== "any" || basket.coopOnly) return groups;
+  const seeds = new Set(basket.seeds.map(seed => seed.id));
+  const excluded = new Set(basket.excluded);
+  const uncertain = new Set(result.uncertain.filter(item => item.reason === "missing-seed-affinity").map(item => item.id));
+  for (const edge of documentedInfluences) {
+    if (!games.has(edge.from) || !games.has(edge.to) ||
+        seeds.has(edge.from) === seeds.has(edge.to)) continue;
+    const candidate = seeds.has(edge.from) ? edge.to : edge.from;
+    if (excluded.has(candidate) || !uncertain.has(candidate) ||
+        !games.get(candidate).storeLinks?.length) continue;
+    if (!groups.has(candidate)) groups.set(candidate, []);
+    groups.get(candidate).push(edge);
+  }
+  return groups;
+}
+function renderDocumentedConnections(result) {
+  const groups = documentedConnections(state, result, BY_ID, syntheticCatalog);
+  if (!groups.size) return null;
+  const section = element("section", undefined, "documented-connections");
+  section.id = "documented-connections";
+  section.setAttribute("aria-labelledby", "documented-connections-heading");
+  const heading = element("h3", "Documented connections — not ranked");
+  heading.id = "documented-connections-heading";
+  section.append(heading, element("p",
+    "Explore developer-confirmed design influences. These games remain uncertain; this is not a similarity score or a whole-basket match."));
+  const list = element("ul");
+  for (const [id, edges] of groups) {
+    const game = BY_ID.get(id);
+    const row = element("li");
+    row.dataset.gameId = id;
+    row.append(element("strong", game.name));
+    for (const edge of edges) {
+      row.append(element("p", edge.explanation));
+      const source = element("a", "Read developer source (new tab)", "fact-compare-link");
+      source.href = edge.url;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      row.append(source);
+    }
+    const stores = renderStoreLinks(game);
+    if (stores) row.append(stores);
+    list.append(row);
+  }
+  section.append(list);
+  return section;
+}
+// END DOCUMENTED CONNECTIONS
 function drawEmptyRecovery(result) {
   const empty = $("empty");
   empty.replaceChildren();
@@ -978,6 +1042,18 @@ function drawEmptyRecovery(result) {
 
   // Abstentions are not denied platform support.
   empty.append(element("p", "No rankable recommendations for this basket. Hard filters and hidden results have not been relaxed."));
+  // BEGIN REAL EMPTY DISCOVERY
+  if (!syntheticCatalog) {
+    const connections = renderDocumentedConnections(result);
+    if (connections) empty.append(connections);
+    else if (state.platform === "any" && !state.coopOnly) {
+      const browse = element("button", "Browse available games");
+      browse.type = "button";
+      browse.onclick = () => $("intro-browse").click();
+      empty.append(browse);
+    }
+  }
+  // END REAL EMPTY DISCOVERY
   const list = element("ul", undefined, "empty-reasons");
   const hidden = result.excluded.filter((item) => state.excluded.includes(item.id));
   const failed = result.excluded.filter((item) => item.reason === "hard-constraint-fail" && !state.excluded.includes(item.id));

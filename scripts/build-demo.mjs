@@ -86,6 +86,17 @@ for (const [index, path] of modules.entries()) {
   // observation explorer. Omit the real-only deep-link implementation from
   // their strict <95 kB self-contained bundle, keeping an inert call site.
   if (path === "src/demo-ui.js" && effectiveSnapshot.kind === "synthetic") {
+    // The curated real-only discovery path is absent from fictional builds.
+    for (const [begin, end] of [
+      ["// BEGIN DOCUMENTED CONNECTIONS", "// END DOCUMENTED CONNECTIONS"],
+      ["  // BEGIN REAL EMPTY DISCOVERY", "  // END REAL EMPTY DISCOVERY"]
+    ]) {
+      if (source.split(begin).length !== 2 || source.split(end).length !== 2)
+        throw new Error("Unexpected documented connections specialization boundary");
+      const from = source.indexOf(begin), to = source.indexOf(end);
+      if (to <= from) throw new Error("Invalid documented connections specialization order");
+      source = source.slice(0, from) + source.slice(to + end.length + 1);
+    }
     // The real-only quick path is not emitted into the fixed-size fictional build.
     const mobileStartMarker = "// Narrow screens show a single selection count/action above results. Move the";
     const quickStart = source.indexOf(mobileStartMarker);
