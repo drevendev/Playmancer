@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-155-2026-12-11",
+  "reviewedAt": "2026-12-11",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q24860679",
+        "reference": "https://www.wikidata.org/wiki/Q24860679",
+        "redirectQids": []
+      },
+      "name": "Grand Ages: Medieval",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/310470",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "310470",
+          "url": "https://store.steampowered.com/app/310470"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q29888270",
+        "reference": "https://www.wikidata.org/wiki/Q29888270",
+        "redirectQids": []
+      },
+      "name": "Urban Empire",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/352550",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "352550",
+          "url": "https://store.steampowered.com/app/352550"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q55080149",
+        "reference": "https://www.wikidata.org/wiki/Q55080149",
+        "redirectQids": []
+      },
+      "name": "The Universim",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/352720",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "352720",
+          "url": "https://store.steampowered.com/app/352720"
+        }
+      ]
+    }
+  ]
+}
