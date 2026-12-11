@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-152-2026-12-11",
+  "reviewedAt": "2026-12-11",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q53776357",
+        "reference": "https://www.wikidata.org/wiki/Q53776357",
+        "redirectQids": [
+          "Q130721024"
+        ]
+      },
+      "name": "Imperator: Rome",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/859580",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "859580",
+          "url": "https://store.steampowered.com/app/859580"
+        }
+      ]
+    }
+  ]
+}
