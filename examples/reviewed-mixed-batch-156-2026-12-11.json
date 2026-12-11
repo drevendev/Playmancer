@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-156-2026-12-11",
+  "reviewedAt": "2026-12-11",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q57341332",
+        "reference": "https://www.wikidata.org/wiki/Q57341332",
+        "redirectQids": []
+      },
+      "name": "Dead in Vinland",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/573120",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "573120",
+          "url": "https://store.steampowered.com/app/573120"
+        }
+      ]
+    }
+  ]
+}
