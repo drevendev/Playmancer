@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-161-2026-12-12",
+  "reviewedAt": "2026-12-12",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q580794",
+        "reference": "https://www.wikidata.org/wiki/Q580794",
+        "redirectQids": []
+      },
+      "name": "Brutal Legend",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/225260",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "225260",
+          "url": "https://store.steampowered.com/app/225260"
+        },
+        {
+          "store": "itch",
+          "id": "doublefine.itch.io/brutal-legend",
+          "url": "https://doublefine.itch.io/brutal-legend"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Brütal Legend",
+          "reference": "https://doublefine.itch.io/brutal-legend"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q120732099",
+        "reference": "https://www.wikidata.org/wiki/Q120732099",
+        "redirectQids": []
+      },
+      "name": "Pan'orama",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1730250",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1730250",
+          "url": "https://store.steampowered.com/app/1730250"
+        }
+      ]
+    }
+  ]
+}
