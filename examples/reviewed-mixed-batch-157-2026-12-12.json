@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-157-2026-12-12",
+  "reviewedAt": "2026-12-12",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q39059386",
+        "reference": "https://www.wikidata.org/wiki/Q39059386",
+        "redirectQids": []
+      },
+      "name": "Pathfinder: Kingmaker",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/640820",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "640820",
+          "url": "https://store.steampowered.com/app/640820"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Pathfinder: Kingmaker — Enhanced Plus Edition",
+          "reference": "https://store.steampowered.com/app/640820"
+        }
+      ]
+    }
+  ]
+}
