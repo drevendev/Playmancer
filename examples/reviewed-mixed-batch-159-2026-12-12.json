@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-159-2026-12-12",
+  "reviewedAt": "2026-12-12",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q122823101",
+        "reference": "https://www.wikidata.org/wiki/Q122823101",
+        "redirectQids": []
+      },
+      "name": "Evil Democracy: 1932",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1219950",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1219950",
+          "url": "https://store.steampowered.com/app/1219950"
+        }
+      ]
+    }
+  ]
+}
