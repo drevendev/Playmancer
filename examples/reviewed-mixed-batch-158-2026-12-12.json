@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-158-2026-12-12",
+  "reviewedAt": "2026-12-12",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q2666353",
+        "reference": "https://www.wikidata.org/wiki/Q2666353",
+        "redirectQids": []
+      },
+      "name": "Mount & Blade: Warband",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/48700",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "48700",
+          "url": "https://store.steampowered.com/app/48700"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Mount and Blade: Warband",
+          "reference": "https://store.steampowered.com/app/48700"
+        }
+      ]
+    }
+  ]
+}
