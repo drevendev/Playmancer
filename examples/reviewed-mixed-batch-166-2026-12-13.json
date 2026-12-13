@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-166-2026-12-13",
+  "reviewedAt": "2026-12-13",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q19824691",
+        "reference": "https://www.wikidata.org/wiki/Q19824691",
+        "redirectQids": []
+      },
+      "name": "Hand of Fate",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/266510",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "266510",
+          "url": "https://store.steampowered.com/app/266510"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q52521135",
+        "reference": "https://www.wikidata.org/wiki/Q52521135",
+        "redirectQids": []
+      },
+      "name": "Tropico 6",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/492720",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "492720",
+          "url": "https://store.steampowered.com/app/492720"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q71457380",
+        "reference": "https://www.wikidata.org/wiki/Q71457380",
+        "redirectQids": []
+      },
+      "name": "Thea: The Awakening",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/378720",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "378720",
+          "url": "https://store.steampowered.com/app/378720"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q839088",
+        "reference": "https://www.wikidata.org/wiki/Q839088",
+        "redirectQids": []
+      },
+      "name": "Empire: Total War",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/10500",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "10500",
+          "url": "https://store.steampowered.com/app/10500"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Total War: EMPIRE – Definitive Edition",
+          "reference": "https://store.steampowered.com/app/10500"
+        }
+      ]
+    }
+  ]
+}
