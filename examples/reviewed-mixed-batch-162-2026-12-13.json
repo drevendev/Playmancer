@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-162-2026-12-13",
+  "reviewedAt": "2026-12-13",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q122379202",
+        "reference": "https://www.wikidata.org/wiki/Q122379202",
+        "redirectQids": []
+      },
+      "name": "Swords and Sandals Immortals",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1707650",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1707650",
+          "url": "https://store.steampowered.com/app/1707650"
+        }
+      ]
+    }
+  ]
+}
