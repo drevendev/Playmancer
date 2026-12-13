@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-168-2026-12-13",
+  "reviewedAt": "2026-12-13",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q26791591",
+        "reference": "https://www.wikidata.org/wiki/Q26791591",
+        "redirectQids": []
+      },
+      "name": "Project Highrise",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/423580",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "423580",
+          "url": "https://store.steampowered.com/app/423580"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q110439513",
+        "reference": "https://www.wikidata.org/wiki/Q110439513",
+        "redirectQids": []
+      },
+      "name": "Sands of Salzaar",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1094520",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1094520",
+          "url": "https://store.steampowered.com/app/1094520"
+        }
+      ]
+    }
+  ]
+}
