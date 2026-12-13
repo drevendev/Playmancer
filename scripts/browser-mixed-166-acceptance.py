@@ -119,19 +119,20 @@ with tempfile.TemporaryDirectory(prefix="playmancer-next-mixed-") as directory:
                 prev = explore.locator("#observation-prev")
                 nxt = explore.locator("#observation-next")
                 pages = []
-                for index, size in enumerate((24, 24, 24, 24, 24, 24, 18)):
+                page_sizes = [min(24, len(expected_ids) - start) for start in range(0, len(expected_ids), 24)]
+                for index, size in enumerate(page_sizes):
                     ids = explore.locator(".game-card").evaluate_all("(cards)=>cards.map(c=>c.dataset.gameId)")
                     assert len(ids) == size and len(set(ids)) == size, (width, index, ids)
                     assert prev.is_disabled() == (index == 0)
-                    assert nxt.is_disabled() == (index == 6)
+                    assert nxt.is_disabled() == (index == len(page_sizes) - 1)
                     assert f"Showing {index * 24 + 1}–{index * 24 + size}" in explore.locator("#search-status").inner_text()
                     pages.append(ids)
-                    if index < 6:
+                    if index < len(page_sizes) - 1:
                         nxt.focus()
                         nxt.press("Enter")
                 flattened = [game_id for batch in pages for game_id in batch]
                 assert len(set(flattened)) == 166 and set(flattened) == expected_ids
-                for index in (5, 4, 3, 2, 1, 0):
+                for index in range(len(page_sizes) - 2, -1, -1):
                     prev.focus()
                     prev.press("Enter")
                     assert explore.locator(".game-card").evaluate_all("(cards)=>cards.map(c=>c.dataset.gameId)") == pages[index]
