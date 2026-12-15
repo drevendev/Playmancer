@@ -32,7 +32,7 @@ jobs:
       - name: Test offline indexed catalog discovery
         run: |
           node scripts/validate-catalog.mjs examples/catalog.multistore-142.real.json --publishable
-          python3 -m unittest discover -s test -p 'test_catalog_discovery_index.py' -v
+          python3 -m unittest discover -s test -p 'test_catalog_discovery_*.py' -v
       - run: npm run validate:catalog
       - name: Verify reproducible five-method benchmark
         run: |
