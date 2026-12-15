@@ -3,7 +3,9 @@
 import argparse
 import hashlib
 import json
+import os
 import sqlite3
+import stat
 import unicodedata
 from contextlib import closing
 from pathlib import Path
@@ -125,11 +127,27 @@ def ordered_text_rows(db, q, store, after, count, version=2):
 def build(source, destination):
     # The existing publishable Node validator must be run before this offline tool.
     # A new output path only: on failure remove the partial index, never overwrite.
-    with Path(source).open("rb") as stream:
-        raw = stream.read(MAX_SOURCE_BYTES + 1)
+    # Open non-blocking so a FIFO cannot stall before the regular-file check.
+    # Inspect the opened descriptor (not a separate path stat) and still bound
+    # the read in case the regular file grows after fstat.
+    with open(source, "rb", buffering=0, opener=lambda path, flags: os.open(
+            path, flags | getattr(os, "O_NONBLOCK", 0))) as stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode):
+            raise ValueError("Catalog must be a regular file")
+        if info.st_size > MAX_SOURCE_BYTES:
+            raise ValueError("Catalog exceeds offline input budget")
+        raw = bytearray()
+        while len(raw) <= MAX_SOURCE_BYTES:
+            chunk = stream.read(min(64 * 1024, MAX_SOURCE_BYTES + 1 - len(raw)))
+            if not chunk:
+                break
+            raw.extend(chunk)
     if len(raw) > MAX_SOURCE_BYTES:
         raise ValueError("Catalog exceeds offline input budget")
-    snapshot = json.loads(raw)
+    # Require strict UTF-8 JSON; unlike Node's permissive UTF-8 decoding,
+    # malformed bytes inside JSON strings must not become replacement characters.
+    snapshot = json.loads(raw.decode("utf-8"))
     if snapshot["kind"] != "real" or snapshot["schemaVersion"] != 1:
         raise ValueError("Expected a validated real catalog snapshot")
     dest = Path(destination)
