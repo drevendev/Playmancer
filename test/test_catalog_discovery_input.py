@@ -39,7 +39,8 @@ class DiscoveryInputTests(unittest.TestCase):
 
     def test_rejects_non_utf8_and_bom_without_output(self):
         for raw in (RAW.decode("utf-8").encode("utf-16"), RAW.decode("utf-8").encode("utf-32"),
-                    b"\xef\xbb\xbf" + RAW, b"\xff" + RAW):
+                    b"\xef\xbb\xbf" + RAW, b"\xff" + RAW,
+                    RAW.replace(b"Test game", b"Test\xffgame", 1)):
             with self.subTest(prefix=raw[:4]), tempfile.TemporaryDirectory() as tmp:
                 source, dest = Path(tmp)/"catalog.json", Path(tmp)/"index.sqlite"
                 source.write_bytes(raw)

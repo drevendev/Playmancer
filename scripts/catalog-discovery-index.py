@@ -145,7 +145,8 @@ def build(source, destination):
             raw.extend(chunk)
     if len(raw) > MAX_SOURCE_BYTES:
         raise ValueError("Catalog exceeds offline input budget")
-    # Match the Node intake contract: UTF-8 JSON, not UTF-16/32 or a BOM.
+    # Require strict UTF-8 JSON; unlike Node's permissive UTF-8 decoding,
+    # malformed bytes inside JSON strings must not become replacement characters.
     snapshot = json.loads(raw.decode("utf-8"))
     if snapshot["kind"] != "real" or snapshot["schemaVersion"] != 1:
         raise ValueError("Expected a validated real catalog snapshot")
