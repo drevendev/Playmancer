@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Offline projection of reviewed factual identifiers and links, not a scraper.
 // The original Steam importer and historical snapshots remain unchanged.
-import { readFile, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
+import { readBoundedJson } from "./read-bounded-json.mjs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { validateCatalogSnapshot } from "../src/catalog.js";
@@ -144,8 +145,12 @@ async function main() {
   const paths = process.argv.slice(2);
   if (paths.length !== 3 || paths.some(path => path.startsWith("-")))
     throw new Error("Usage: node scripts/import-reviewed-mixed.mjs BASE.json BATCH.json NEW.json");
-  const [base, batch] = await Promise.all(paths.slice(0, 2).map(async path =>
-    JSON.parse(await readFile(path, "utf8"))));
+  // Unlike the diagnostic screener, the importer permits larger reviewed batches.
+  const maxInputBytes = 8 * 1024 * 1024;
+  const [base, batch] = await Promise.all([
+    readBoundedJson(paths[0], maxInputBytes, "Base snapshot"),
+    readBoundedJson(paths[1], maxInputBytes, "Reviewed batch")
+  ]);
   const result = appendReviewedMixedStore(base, batch);
   await writeFile(paths[2], JSON.stringify(result, null, 2) + "\n", { flag: "wx" });
   console.log(JSON.stringify({snapshotId: result.snapshotId, added: batch.games.length,
