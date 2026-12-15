@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-171-2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q112171143",
+        "reference": "https://www.wikidata.org/wiki/Q112171143",
+        "redirectQids": []
+      },
+      "name": "Amazing Cultivation Simulator",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/955900",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "955900",
+          "url": "https://store.steampowered.com/app/955900"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q113842806",
+        "reference": "https://www.wikidata.org/wiki/Q113842806",
+        "redirectQids": []
+      },
+      "name": "Potionomics",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1874490",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1874490",
+          "url": "https://store.steampowered.com/app/1874490"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q22947371",
+        "reference": "https://www.wikidata.org/wiki/Q22947371",
+        "redirectQids": []
+      },
+      "name": "Punch Club",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/394310",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "394310",
+          "url": "https://store.steampowered.com/app/394310"
+        }
+      ]
+    }
+  ]
+}
