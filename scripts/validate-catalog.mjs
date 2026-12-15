@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
+import { TextDecoder } from "node:util";
 import { validateCatalogSnapshot, catalogCoverage } from "../src/catalog.js";
 import { DEMO_SNAPSHOT } from "../src/demo.js";
 try {
@@ -10,7 +11,8 @@ try {
     throw new Error("Usage: node scripts/validate-catalog.mjs [catalog.json] [--publishable]");
   }
   const file = files[0];
-  const snapshot = file ? JSON.parse(readFileSync(file, "utf8")) : DEMO_SNAPSHOT;
+  // Reject malformed UTF-8 before schema validation; preserve BOM rejection.
+  const snapshot = file ? JSON.parse(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(readFileSync(file))) : DEMO_SNAPSHOT;
   const requirePublishable = publishable || !file;
   const valid = validateCatalogSnapshot(snapshot, { requirePublishable });
   console.log(JSON.stringify({ status: "PASS", snapshot_id: valid.snapshotId, kind: valid.kind,

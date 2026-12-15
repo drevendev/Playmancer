@@ -207,3 +207,38 @@ test('explicit null-prototype source rights and game records retain publication 
   input.games[0] = Object.assign(Object.create(null), input.games[0]);
   assert.deepEqual(validateCatalogSnapshot(input, { requirePublishable: true }), expected);
 });
+
+
+test('catalog CLI rejects malformed UTF-8 before schema validation but accepts valid Unicode', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'playmancer-catalog-utf8-'));
+  try {
+    const file = join(dir, 'catalog.json');
+    const cli = new URL('../scripts/validate-catalog.mjs', import.meta.url).pathname;
+    const input = fixture();
+    input.games[0].name = 'UNICODE_WITNESS';
+    const raw = JSON.stringify(input);
+    const [prefix, suffix] = raw.split('UNICODE_WITNESS');
+    assert.equal(raw.split('UNICODE_WITNESS').length, 2);
+    const run = bytes => {
+      writeFileSync(file, bytes);
+      return spawnSync(process.execPath, [cli, file, '--publishable'], { encoding: 'utf8' });
+    };
+    const encode = bytes => Buffer.concat([Buffer.from(prefix), bytes, Buffer.from(suffix)]);
+    const valid = encode(Buffer.from('Тестовая игра \uFFFD'));
+    const good = run(valid);
+    assert.equal(good.status, 0, good.stderr);
+    assert.equal(JSON.parse(good.stdout).game_count, input.games.length);
+    for (const sequence of [[0xff], [0xc0, 0xaf], [0xed, 0xa0, 0x80], [0xe2, 0x82]]) {
+      const bad = run(encode(Buffer.from(sequence)));
+      assert.equal(bad.status, 1, bad.stdout);
+      assert.equal(bad.stdout, '');
+      assert.match(bad.stderr, /utf-8/i);
+    }
+    for (const bytes of [Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), valid]),
+      Buffer.from(raw, 'utf16le')]) {
+      const bad = run(bytes);
+      assert.equal(bad.status, 1, bad.stdout);
+      assert.equal(bad.stdout, '');
+    }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
