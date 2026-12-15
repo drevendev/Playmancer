@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-174-2026-12-15",
+  "reviewedAt": "2026-12-15",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q109301883",
+        "reference": "https://www.wikidata.org/wiki/Q109301883",
+        "redirectQids": []
+      },
+      "name": "Legion TD 2",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/469600",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "469600",
+          "url": "https://store.steampowered.com/app/469600"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q16672675",
+        "reference": "https://www.wikidata.org/wiki/Q16672675",
+        "redirectQids": []
+      },
+      "name": "Reus",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/222730",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "222730",
+          "url": "https://store.steampowered.com/app/222730"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q29580179",
+        "reference": "https://www.wikidata.org/wiki/Q29580179",
+        "redirectQids": [
+          "Q37796568"
+        ]
+      },
+      "name": "Expeditions: Viking",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/445190",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "445190",
+          "url": "https://store.steampowered.com/app/445190"
+        }
+      ]
+    }
+  ]
+}
