@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-175-2026-12-16",
+  "reviewedAt": "2026-12-16",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q60676089",
+        "reference": "https://www.wikidata.org/wiki/Q60676089",
+        "redirectQids": [
+          "Q130721073"
+        ]
+      },
+      "name": "Age of Wonders: Planetfall",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/718850",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "718850",
+          "url": "https://store.steampowered.com/app/718850"
+        }
+      ]
+    }
+  ]
+}
