@@ -1,0 +1,52 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { appendReviewedMixedStore } from "../scripts/import-reviewed-mixed.mjs";
+import { screenReviewedBatch } from "../scripts/screen-reviewed-batch.mjs";
+import { validateCatalogSnapshot, resolveCatalogIdentity } from "../src/catalog.js";
+const read = name => readFileSync(new URL("../examples/" + name, import.meta.url), "utf8");
+
+test("177 candidate appends two standalone releases without changing historical records", () => {
+  const base = JSON.parse(read("catalog.multistore-175.real.json"));
+  const batch = JSON.parse(read("reviewed-mixed-batch-177-2026-12-16.json"));
+  const before = JSON.stringify(base);
+  const next = appendReviewedMixedStore(base, batch);
+  const report = screenReviewedBatch(base, batch);
+  assert.deepEqual(report.readyIndices, [0, 1]);
+  assert.equal(report.proposedCount, 177);
+  assert.equal(JSON.stringify(base), before);
+  assert.equal(JSON.stringify(next, null, 2) + "\n", read("catalog.multistore-177.real.json"));
+  assert.deepEqual(validateCatalogSnapshot(next, {requirePublishable:true}), next);
+  assert.deepEqual(next.games.slice(0,175), base.games);
+  assert.deepEqual(next.sources.slice(0,132), base.sources);
+  assert.equal(next.sources.length,134);
+  assert.equal(next.games.length,177);
+  assert.equal(new Set(next.games.map(g=>g.id)).size,177);
+  assert.equal(next.games.filter(g=>g.kind==="game" && g.storeLinks.length).length,176);
+  const links=next.games.flatMap(g=>g.storeLinks);
+  assert.equal(links.length,225);
+  assert.equal(new Set(links.map(s=>s.url)).size,225);
+  assert.deepEqual(Object.fromEntries(["steam","googleplay","itch"].map(store=>[store,links.filter(s=>s.store===store).length])),{steam:169,googleplay:30,itch:26});
+  const expected=[["Q100389254","Yes, Your Grace","1115690"],["Q108301581","Dice Legacy","1229460"]];
+  for (const [index,[qid,name,app]] of expected.entries()) {
+    const game=next.games[175+index];
+    assert.equal(game.id,"wikidata:"+qid.toLowerCase());
+    assert.equal(resolveCatalogIdentity(base,game.id),null);
+    assert.equal(resolveCatalogIdentity(next,game.id),game.id);
+    assert.equal(game.name,name);
+    assert.equal(game.kind,"game");
+    assert.equal(game.parentId,null);
+    assert.deepEqual(game.aliases,[]);
+    assert.deepEqual(game.externalIds,[{provider:"wikidata",id:qid},{provider:"steam",id:app}]);
+    assert.deepEqual(game.storeLinks,[{store:"steam",url:"https://store.steampowered.com/app/"+app}]);
+    for(const field of ["description","mechanics","themes","platforms","coop"]) assert.equal(game[field],null);
+  }
+  assert.deepEqual(appendReviewedMixedStore(base,{...batch,games:[...batch.games].reverse()}),next);
+  assert.throws(()=>appendReviewedMixedStore(next,{...batch,snapshotId:"duplicate-candidate-177"}));
+  const conflict={...batch,games:[batch.games[0],batch.games[0]]};
+  assert.throws(()=>appendReviewedMixedStore(base,conflict));
+  assert.deepEqual(screenReviewedBatch(base,conflict).readyIndices,[]);
+  const bundle=JSON.parse(JSON.stringify(batch));
+  bundle.games[0].stores[0].url="https://store.steampowered.com/bundle/12345/";
+  assert.throws(()=>appendReviewedMixedStore(base,bundle));
+});

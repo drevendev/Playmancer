@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-177-2026-12-16",
+  "reviewedAt": "2026-12-16",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q100389254",
+        "reference": "https://www.wikidata.org/wiki/Q100389254",
+        "redirectQids": []
+      },
+      "name": "Yes, Your Grace",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1115690",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1115690",
+          "url": "https://store.steampowered.com/app/1115690"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q108301581",
+        "reference": "https://www.wikidata.org/wiki/Q108301581",
+        "redirectQids": []
+      },
+      "name": "Dice Legacy",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1229460",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1229460",
+          "url": "https://store.steampowered.com/app/1229460"
+        }
+      ]
+    }
+  ]
+}
