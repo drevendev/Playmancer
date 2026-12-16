@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-178-2026-12-16",
+  "reviewedAt": "2026-12-16",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q111127243",
+        "reference": "https://www.wikidata.org/wiki/Q111127243",
+        "redirectQids": []
+      },
+      "name": "Choice of Life: Middle Ages",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1337890",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1337890",
+          "url": "https://store.steampowered.com/app/1337890"
+        }
+      ]
+    }
+  ]
+}
