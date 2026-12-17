@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-181-2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q105683340",
+        "reference": "https://www.wikidata.org/wiki/Q105683340",
+        "redirectQids": []
+      },
+      "name": "Loop Hero",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1282730",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.playdigious.loophero",
+          "url": "https://play.google.com/store/apps/details?id=com.playdigious.loophero"
+        },
+        {
+          "store": "steam",
+          "id": "1282730",
+          "url": "https://store.steampowered.com/app/1282730"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q122234668",
+        "reference": "https://www.wikidata.org/wiki/Q122234668",
+        "redirectQids": []
+      },
+      "name": "Chants of Sennaar",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1931770",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.playdigious.chantsofsennaar",
+          "url": "https://play.google.com/store/apps/details?id=com.playdigious.chantsofsennaar"
+        },
+        {
+          "store": "steam",
+          "id": "1931770",
+          "url": "https://store.steampowered.com/app/1931770"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q21152203",
+        "reference": "https://www.wikidata.org/wiki/Q21152203",
+        "redirectQids": []
+      },
+      "name": "Besiege",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/346010",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.playdigious.besiege",
+          "url": "https://play.google.com/store/apps/details?id=com.playdigious.besiege"
+        },
+        {
+          "store": "steam",
+          "id": "346010",
+          "url": "https://store.steampowered.com/app/346010"
+        }
+      ]
+    }
+  ]
+}
