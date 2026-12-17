@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-183-2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q30894439",
+        "reference": "https://www.wikidata.org/wiki/Q30894439",
+        "redirectQids": []
+      },
+      "name": "Hand of Fate 2",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/456670",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "456670",
+          "url": "https://store.steampowered.com/app/456670"
+        }
+      ]
+    }
+  ]
+}
