@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-182-2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q56162146",
+        "reference": "https://www.wikidata.org/wiki/Q56162146",
+        "redirectQids": []
+      },
+      "name": "Shattered Pixel Dungeon",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1769170",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.shatteredpixel.shatteredpixeldungeon",
+          "url": "https://play.google.com/store/apps/details?id=com.shatteredpixel.shatteredpixeldungeon"
+        },
+        {
+          "store": "itch",
+          "id": "shattered-pixel.itch.io/shattered-pixel-dungeon",
+          "url": "https://shattered-pixel.itch.io/shattered-pixel-dungeon"
+        },
+        {
+          "store": "steam",
+          "id": "1769170",
+          "url": "https://store.steampowered.com/app/1769170"
+        }
+      ]
+    }
+  ]
+}
