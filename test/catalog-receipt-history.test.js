@@ -196,8 +196,8 @@ const historicalLinks = [
   ["185-game expansion receipts","docs/REVIEWED_MIXED_185.md"],
   ["Two additional reviewed Steam receipts","examples/reviewed-mixed-batch-185-2026-12-18.json"],
   ["186-game expansion receipts","docs/REVIEWED_MIXED_186.md"],
-  ["187-game expansion receipts","docs/REVIEWED_MIXED_187.md"],
   ["One additional reviewed Steam receipt","examples/reviewed-mixed-batch-186-2026-12-18.json"],
+  ["187-game expansion receipts","docs/REVIEWED_MIXED_187.md"],
   ["One additional reviewed mixed-store receipt","examples/reviewed-mixed-batch-187-2026-12-18.json"],
   ["Dreven Games storefronts","docs/STOREFRONTS.md"],
 ];
