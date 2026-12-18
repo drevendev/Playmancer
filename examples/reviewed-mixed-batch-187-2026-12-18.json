@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-187-2026-12-18",
+  "reviewedAt": "2026-12-18",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q111536196",
+        "reference": "https://www.wikidata.org/wiki/Q111536196",
+        "redirectQids": []
+      },
+      "name": "Stacklands",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1948280",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "sokpop.itch.io/stacklands",
+          "url": "https://sokpop.itch.io/stacklands"
+        },
+        {
+          "store": "steam",
+          "id": "1948280",
+          "url": "https://store.steampowered.com/app/1948280"
+        }
+      ]
+    }
+  ]
+}
