@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-185-2026-12-18",
+  "reviewedAt": "2026-12-18",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q106315921",
+        "reference": "https://www.wikidata.org/wiki/Q106315921",
+        "redirectQids": []
+      },
+      "name": "Cozy Grove",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1458100",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1458100",
+          "url": "https://store.steampowered.com/app/1458100"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q97482452",
+        "reference": "https://www.wikidata.org/wiki/Q97482452",
+        "redirectQids": []
+      },
+      "name": "Democracy 4",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1410710",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1410710",
+          "url": "https://store.steampowered.com/app/1410710"
+        }
+      ]
+    }
+  ]
+}
