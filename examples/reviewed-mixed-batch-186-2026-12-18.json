@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-186-2026-12-18",
+  "reviewedAt": "2026-12-18",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q118370017",
+        "reference": "https://www.wikidata.org/wiki/Q118370017",
+        "redirectQids": []
+      },
+      "name": "Reus 2",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1875060",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1875060",
+          "url": "https://store.steampowered.com/app/1875060"
+        }
+      ]
+    }
+  ]
+}
