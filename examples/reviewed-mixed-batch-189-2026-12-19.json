@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-189-2026-12-19",
+  "reviewedAt": "2026-12-19",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q125506046",
+        "reference": "https://www.wikidata.org/wiki/Q125506046",
+        "redirectQids": []
+      },
+      "name": "Duck Detective: The Secret Salami",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/2637990",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.snapbreak.duckdetective",
+          "url": "https://play.google.com/store/apps/details?id=com.snapbreak.duckdetective"
+        },
+        {
+          "store": "steam",
+          "id": "2637990",
+          "url": "https://store.steampowered.com/app/2637990"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q130731830",
+        "reference": "https://www.wikidata.org/wiki/Q130731830",
+        "redirectQids": []
+      },
+      "name": "Tiny Kingdom",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/2438260",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "2438260",
+          "url": "https://store.steampowered.com/app/2438260"
+        }
+      ]
+    }
+  ]
+}
