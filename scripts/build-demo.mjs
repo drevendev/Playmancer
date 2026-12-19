@@ -270,6 +270,10 @@ for (const [index, path] of modules.entries()) {
     if (urlLookupStart < 0 || urlLookupEnd <= urlLookupStart)
       throw new Error("Unexpected real-only storefront recovery lookup boundary");
     source = source.slice(0, urlLookupStart) + source.slice(urlLookupEnd);
+    const storefrontPredicate = " ||\n        storeUrlMatches.includes(game)";
+    if (source.split(storefrontPredicate).length !== 2)
+      throw new Error("Unexpected real-only storefront match predicate");
+    source = source.replace(storefrontPredicate, "");
     const urlStatusStart = source.indexOf("  const selectedStoreUrl = recordedStoreUrlGame");
     const urlStatusEnd = source.indexOf('  $("search-hint").textContent', urlStatusStart);
     if (urlStatusStart < 0 || urlStatusEnd <= urlStatusStart)
