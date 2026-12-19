@@ -67,6 +67,14 @@ export function matchesRecordedStorefrontUrl(game, query) {
     game.storeLinks.some(link => storefrontLookupKey(link.url) === key);
 }
 
+// Parse the query once, not once per candidate on every search keystroke.
+// Keep catalog order and all matches, including ambiguous legacy links.
+export function recordedStorefrontMatches(catalog, query) {
+  const key = storefrontLookupKey(query);
+  return key === null ? [] : catalog.filter(game =>
+    Array.isArray(game?.storeLinks) && game.storeLinks.some(link => storefrontLookupKey(link.url) === key));
+}
+
 export const BY_ID = new Map(CATALOG.map((game) => [game.id, game]));
 
 export function initialState() {
