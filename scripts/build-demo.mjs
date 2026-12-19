@@ -37,7 +37,7 @@ const expectedImports = [
   "import { findBridgeRoute } from './bridge.js';\n",
   'import { blendCandidates, rankCandidates } from "./ranking.js";\nimport { validateCatalogSnapshot } from "./catalog.js";\nimport { BRIDGE_ROUTE_METHOD_VERSION, reviewedPilot } from "./bridge-preview.js";\n',
   'import { buildBridgePreview, BRIDGE_ROUTE_METHOD_VERSION } from "./bridge-preview.js";\nimport { BY_ID, CATALOG, CATALOG_VERSION, BRIDGE_STATE_VERSION } from "./demo.js";\n',
-  'import { BY_ID, CATALOG, CATALOG_VERSION, METHOD_VERSION, DEMO_SNAPSHOT, PLATFORMS, decodeState, encodeState, initialState, observedGenreMass, recommend, validateState, matchesRecordedStorefrontUrl } from "./demo.js";\nimport { bindBridgeControls, renderBridge } from "./bridge-ui.js";\n'
+  'import { BY_ID, CATALOG, CATALOG_VERSION, METHOD_VERSION, DEMO_SNAPSHOT, PLATFORMS, decodeState, encodeState, initialState, observedGenreMass, recommend, validateState, recordedStorefrontMatches } from "./demo.js";\nimport { bindBridgeControls, renderBridge } from "./bridge-ui.js";\n'
 ];
 const defaultDemo = await import(new URL("../src/demo.js", import.meta.url));
 const effectiveSnapshot = selectedSnapshot ?? defaultDemo.DEMO_SNAPSHOT;
@@ -270,6 +270,10 @@ for (const [index, path] of modules.entries()) {
     if (urlLookupStart < 0 || urlLookupEnd <= urlLookupStart)
       throw new Error("Unexpected real-only storefront recovery lookup boundary");
     source = source.slice(0, urlLookupStart) + source.slice(urlLookupEnd);
+    const storefrontPredicate = " ||\n        storeUrlMatches.includes(game)";
+    if (source.split(storefrontPredicate).length !== 2)
+      throw new Error("Unexpected real-only storefront match predicate");
+    source = source.replace(storefrontPredicate, "");
     const urlStatusStart = source.indexOf("  const selectedStoreUrl = recordedStoreUrlGame");
     const urlStatusEnd = source.indexOf('  $("search-hint").textContent', urlStatusStart);
     if (urlStatusStart < 0 || urlStatusEnd <= urlStatusStart)
@@ -387,7 +391,7 @@ for (const [index, path] of modules.entries()) {
       const end = source.indexOf("export const BY_ID =", start);
       if (start < 0 || end <= start) throw new Error("Unexpected storefront lookup boundary");
       source = source.slice(0, start) +
-        "function matchesRecordedStorefrontUrl() { return false; }\n" +
+        "function recordedStorefrontMatches() { return []; }\n" +
         source.slice(end);
     }
     const slot = "const BUILD_CATALOG_SNAPSHOT = null;";

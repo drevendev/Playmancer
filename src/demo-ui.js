@@ -1,4 +1,4 @@
-import { BY_ID, CATALOG, CATALOG_VERSION, METHOD_VERSION, DEMO_SNAPSHOT, PLATFORMS, decodeState, encodeState, initialState, observedGenreMass, recommend, validateState, matchesRecordedStorefrontUrl } from "./demo.js";
+import { BY_ID, CATALOG, CATALOG_VERSION, METHOD_VERSION, DEMO_SNAPSHOT, PLATFORMS, decodeState, encodeState, initialState, observedGenreMass, recommend, validateState, recordedStorefrontMatches } from "./demo.js";
 import { bindBridgeControls, renderBridge } from "./bridge-ui.js";
 const $ = (id) => document.getElementById(id);
 const element = (tag, text, className) => {
@@ -812,9 +812,8 @@ function drawSearch() {
       game.id.normalize("NFC").toLowerCase().includes(query))) : [];
   // A pasted link can point to a game hidden by the store filter or already
   // selected. Explain those cases instead of falsely saying the URL is unknown.
-  const recordedStoreUrlGame = !syntheticCatalog && query
-    ? CATALOG.find(game => matchesRecordedStorefrontUrl(game, entered))
-    : null;
+  const storeUrlMatches = recordedStorefrontMatches(CATALOG, entered);
+  const recordedStoreUrlGame = !syntheticCatalog && storeUrlMatches[0];
   $("search-results").replaceChildren();
   $("catalog-browse").setAttribute("aria-expanded", String(browseAll && !query));
   // Explicit catalog genre labels improve discovery without inventing a
@@ -826,7 +825,7 @@ function drawSearch() {
       const direct = nameMatch ||
         [game.id, ...(game.sourceId === "dreven-owned" ? ["Dreven Games"] : [])]
           .some(value => value.normalize("NFC").toLowerCase().includes(query)) ||
-        matchesRecordedStorefrontUrl(game, entered);
+        storeUrlMatches.includes(game);
       const tags = syntheticCatalog
         ? [...(game.mechanics ?? []), ...(game.themes ?? [])] : (game.themes ?? []);
       const matchedTag = direct ? null
