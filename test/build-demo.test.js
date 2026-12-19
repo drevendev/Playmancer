@@ -28,8 +28,17 @@ test("static build is self-contained and byte-identical on repeat", async () => 
       "fictional preview must not ship real-only evidence-gap labels");
     assert.ok(html.includes('<link rel="stylesheet" href="./player.css">'));
     assert.doesNotMatch(html, /<style>/);
-    assert.doesNotMatch(html, /recordedStoreUrlGame|selectedStoreUrl|filteredStoreUrl|unknownStoreUrl/,
-      "fictional bundle must omit unreachable recorded-storefront recovery code");
+    assert.doesNotMatch(html, /recordedStoreUrlGame|selectedStoreUrl|filteredStoreUrl|unknownStoreUrl|storeUrlMatches/,
+      "fictional bundle must omit unreachable recorded-storefront recovery and match references");
+    // Run the emitted identity predicate without real-store state in scope.
+    // A non-title hit must fall through to feature matching, not throw.
+    const directMatch = html.match(/const direct = nameMatch \|\|[\s\S]*?(?=const tags = syntheticCatalog)/);
+    assert.ok(directMatch, "emitted fictional search retains its identity predicate");
+    const direct = new Function("nameMatch", "game", "query", directMatch[0] + "return direct;");
+    const game = { id: "demo:ember", sourceId: "authored-demo" };
+    assert.equal(direct(true, game, "ember"), true);
+    assert.equal(direct(false, game, "demo:ember"), true);
+    assert.equal(direct(false, game, "combat"), false);
     assert.match(html, /function renderStoreLinks\(\) \{ return null; \}/,
       "fictional bundle omits the real-catalog store-link renderer");
     assert.doesNotMatch(html, /selectedNameMatches|Already in basket:/,
