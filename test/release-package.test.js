@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { linkObservationExplorer } from '../scripts/build-observations.mjs';
-import { prepareObservations, OBSERVATIONS_187_SHA } from '../src/observations.js';
+import { prepareObservations, OBSERVATIONS_189_SHA } from '../src/observations.js';
 import { addBasketLibrary, BASKET_LIBRARY_CSS } from '../scripts/build-basket-library.mjs';
 import { appendToSealedStylesheet } from '../scripts/stylesheet-integrity.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -15,7 +15,7 @@ test('production adds explicit tools without changing player scoring/worker byte
   t.after(() => rm(dir, { recursive:true, force:true }));
   const base = join(dir,'base'), release = join(dir,'release');
   const run = args => execFileSync(process.execPath,args,{cwd:root,stdio:'pipe'});
-  run(['scripts/build-demo.mjs',base,'--catalog','examples/catalog.multistore-187.real.json']);
+  run(['scripts/build-demo.mjs',base,'--catalog','examples/catalog.multistore-189.real.json']);
   run(['scripts/build-release.mjs',release]);
   assert.deepEqual((await readdir(release)).sort(), ['.nojekyll','bridge-worker.js','index.html','observations.html','player.css']);
   for (const file of ['.nojekyll','bridge-worker.js'])
@@ -27,9 +27,9 @@ test('production adds explicit tools without changing player scoring/worker byte
     appendToSealedStylesheet(baseCss, BASKET_LIBRARY_CSS));
   assert.throws(() => appendToSealedStylesheet(baseCss.slice(0,150), BASKET_LIBRARY_CSS),
     /Missing or corrupt stylesheet seal/);
-  const catalog = JSON.parse(await readFile(join(root,'examples/catalog.multistore-187.real.json'),'utf8'));
-  const observations = JSON.parse(await readFile(join(root,'examples/semantic-tags-reviewed-30.catalog187.v1.json'),'utf8'));
-  const pinnedPositiveFacts = prepareObservations(catalog, observations, OBSERVATIONS_187_SHA);
+  const catalog = JSON.parse(await readFile(join(root,'examples/catalog.multistore-189.real.json'),'utf8'));
+  const observations = JSON.parse(await readFile(join(root,'examples/semantic-tags-reviewed-30.catalog189.v1.json'),'utf8'));
+  const pinnedPositiveFacts = prepareObservations(catalog, observations, OBSERVATIONS_189_SHA);
   assert.equal(await readFile(join(release,'index.html'),'utf8'),
     await addBasketLibrary(root, linkObservationExplorer(baseIndex, pinnedPositiveFacts)));
   const files = ['.nojekyll','bridge-worker.js','index.html','observations.html','player.css'];
@@ -38,11 +38,11 @@ test('production adds explicit tools without changing player scoring/worker byte
   for (const [i, file] of files.entries())
     assert.deepEqual(await readFile(join(release,file)), firstBuild[i],
       `${file} must rebuild deterministically`);
-  // The public default must match the explicitly pinned 187 release byte-for-byte.
-  const explicit = join(dir,'explicit187');
-  run(['scripts/build-release.mjs',explicit,'--candidate-187']);
+  // The public default must match the explicitly pinned 189 release byte-for-byte.
+  const explicit = join(dir,'explicit189');
+  run(['scripts/build-release.mjs',explicit,'--candidate-189']);
   for (const file of files) assert.deepEqual(await readFile(join(release,file)), await readFile(join(explicit,file)), file);
-  for (const count of [54,58,62,66,70,74,78,84,87,90,95,101,104,107,110,112,115,116,119,121,122,125,127,'127-cyrillic',129,131,133,134,135,137,138,140,142,144,146,148,150,151,152,155,156,157,158,159,161,162,166,168,171,174,175,177,178,181,182,183,185,186]) {
+  for (const count of [54,58,62,66,70,74,78,84,87,90,95,101,104,107,110,112,115,116,119,121,122,125,127,'127-cyrillic',129,131,133,134,135,137,138,140,142,144,146,148,150,151,152,155,156,157,158,159,161,162,166,168,171,174,175,177,178,181,182,183,185,186,187]) {
     const historical = join(dir,`historical${count}`), flag = `--candidate-${count}`;
     run(['scripts/build-release.mjs',historical,flag]);
     const old = spawnSync('python3',['scripts/release-preflight.py',historical,flag],{cwd:root,encoding:'utf8'});
