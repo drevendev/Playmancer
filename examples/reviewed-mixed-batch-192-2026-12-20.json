@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-192-2026-12-20",
+  "reviewedAt": "2026-12-20",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q108433275",
+        "reference": "https://www.wikidata.org/wiki/Q108433275",
+        "redirectQids": []
+      },
+      "name": "Lake",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1118240",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1118240",
+          "url": "https://store.steampowered.com/app/1118240"
+        }
+      ]
+    }
+  ]
+}
