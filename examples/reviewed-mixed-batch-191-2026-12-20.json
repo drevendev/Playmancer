@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-191-2026-12-20",
+  "reviewedAt": "2026-12-20",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q19866959",
+        "reference": "https://www.wikidata.org/wiki/Q19866959",
+        "redirectQids": []
+      },
+      "name": "Road Not Taken",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/293740",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "293740",
+          "url": "https://store.steampowered.com/app/293740"
+        }
+      ]
+    }
+  ]
+}
