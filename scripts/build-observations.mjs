@@ -223,7 +223,20 @@ export async function buildObservationPage(root, catalog, catalogBytes, revision
   const importLine = "import { compareObservations, searchObservations, encodeObservationState, decodeObservationState } from './observations.js';\n";
   if (ui.split(importLine).length !== 2 || ui.split('const OBSERVATION_DATA = null;').length !== 2)
     throw new Error('Unexpected observation UI module shape');
-  core = core.replace(/^export /gm, '');
+  // The model is already validated against both pinned blobs above. Do not ship
+  // the growing historical binding table or its build-only validation helpers.
+  const buildOnlyStart = 'export const REVIEWED_OBSERVATIONS_SHA = ';
+  const browserStart = 'export function compareObservations(';
+  if (core.split(buildOnlyStart).length !== 2 || core.split(browserStart).length !== 2 ||
+      core.indexOf(buildOnlyStart) >= core.indexOf(browserStart))
+    throw new Error('Unexpected observation core module shape');
+  const buildOnly = core.slice(core.indexOf(buildOnlyStart), core.indexOf(browserStart));
+  const browserCore = core.slice(0, core.indexOf(buildOnlyStart)) + core.slice(core.indexOf(browserStart));
+  const buildOnlyNames = [...buildOnly.matchAll(/^(?:export )?(?:const|function) (\w+)/gm)].map(match => match[1]);
+  if (!buildOnlyNames.includes('prepareObservations') || buildOnlyNames.some(name =>
+    new RegExp('\\b' + name + '\\b').test(browserCore + '\n' + ui)))
+    throw new Error('Observation runtime references build-only declarations');
+  core = browserCore.replace(/^export /gm, '');
   ui = ui.replace(importLine, '').replace('const OBSERVATION_DATA = null;', () => 'const OBSERVATION_DATA = ' + observationJSON(model) + ';');
   const script = core + '\n' + ui;
   if (/^\s*(?:import|export)\s/m.test(script) || /<\/script/i.test(script)) throw new Error('Unsafe observation bundle');
