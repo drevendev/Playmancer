@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-190-2026-12-20",
+  "reviewedAt": "2026-12-20",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q124357469",
+        "reference": "https://www.wikidata.org/wiki/Q124357469",
+        "redirectQids": []
+      },
+      "name": "Balatro",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/2379780",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.playstack.balatro.android",
+          "url": "https://play.google.com/store/apps/details?id=com.playstack.balatro.android"
+        },
+        {
+          "store": "steam",
+          "id": "2379780",
+          "url": "https://store.steampowered.com/app/2379780"
+        }
+      ]
+    }
+  ]
+}
