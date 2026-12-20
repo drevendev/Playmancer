@@ -65,7 +65,8 @@ import { prepareObservations, REVIEWED_OBSERVATIONS_SHA, REVIEWED_CATALOG_SHA, O
   CATALOG_185_ID, CATALOG_185_SHA, OBSERVATIONS_185_SHA,
   CATALOG_186_ID, CATALOG_186_SHA, OBSERVATIONS_186_SHA,
   CATALOG_187_ID, CATALOG_187_SHA, OBSERVATIONS_187_SHA,
-  CATALOG_189_ID, CATALOG_189_SHA, OBSERVATIONS_189_SHA } from '../src/observations.js';
+  CATALOG_189_ID, CATALOG_189_SHA, OBSERVATIONS_189_SHA,
+  CATALOG_190_ID, CATALOG_190_SHA, OBSERVATIONS_190_SHA } from '../src/observations.js';
 
 export const OBSERVATION_CATALOG_ID = 'multi-store-genre-pilot-30-2026-10-28';
 // Exact bindings; the candidate never aliases the live snapshot.
@@ -198,6 +199,8 @@ const bindings = new Map([
     file: 'examples/semantic-tags-reviewed-30.catalog187.v1.json' }],
   [CATALOG_189_ID, { catalogSha: CATALOG_189_SHA, evidence: OBSERVATIONS_189_SHA,
     file: 'examples/semantic-tags-reviewed-30.catalog189.v1.json' }],
+  [CATALOG_190_ID, { catalogSha: CATALOG_190_SHA, evidence: OBSERVATIONS_190_SHA,
+    file: 'examples/semantic-tags-reviewed-30.catalog190.v1.json' }],
 ]);
 export const gitObservationBlob = bytes => createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
 const observationJSON = value => JSON.stringify(value).replace(/[<>&\u2028\u2029]/g,
@@ -220,7 +223,20 @@ export async function buildObservationPage(root, catalog, catalogBytes, revision
   const importLine = "import { compareObservations, searchObservations, encodeObservationState, decodeObservationState } from './observations.js';\n";
   if (ui.split(importLine).length !== 2 || ui.split('const OBSERVATION_DATA = null;').length !== 2)
     throw new Error('Unexpected observation UI module shape');
-  core = core.replace(/^export /gm, '');
+  // The model is already validated against both pinned blobs above. Do not ship
+  // the growing historical binding table or its build-only validation helpers.
+  const buildOnlyStart = 'export const REVIEWED_OBSERVATIONS_SHA = ';
+  const browserStart = 'export function compareObservations(';
+  if (core.split(buildOnlyStart).length !== 2 || core.split(browserStart).length !== 2 ||
+      core.indexOf(buildOnlyStart) >= core.indexOf(browserStart))
+    throw new Error('Unexpected observation core module shape');
+  const buildOnly = core.slice(core.indexOf(buildOnlyStart), core.indexOf(browserStart));
+  const browserCore = core.slice(0, core.indexOf(buildOnlyStart)) + core.slice(core.indexOf(browserStart));
+  const buildOnlyNames = [...buildOnly.matchAll(/^(?:export )?(?:const|function) (\w+)/gm)].map(match => match[1]);
+  if (!buildOnlyNames.includes('prepareObservations') || buildOnlyNames.some(name =>
+    new RegExp('\\b' + name + '\\b').test(browserCore + '\n' + ui)))
+    throw new Error('Observation runtime references build-only declarations');
+  core = browserCore.replace(/^export /gm, '');
   ui = ui.replace(importLine, '').replace('const OBSERVATION_DATA = null;', () => 'const OBSERVATION_DATA = ' + observationJSON(model) + ';');
   const script = core + '\n' + ui;
   if (/^\s*(?:import|export)\s/m.test(script) || /<\/script/i.test(script)) throw new Error('Unsafe observation bundle');

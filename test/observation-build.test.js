@@ -4,8 +4,10 @@ import { readFile, writeFile, mkdtemp, mkdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildObservationPage, linkObservationExplorer, gitObservationBlob } from '../scripts/build-observations.mjs';
-import { REVIEWED_CATALOG_SHA, REVIEWED_OBSERVATIONS_SHA, prepareObservations } from '../src/observations.js';
+import { runInNewContext } from 'node:vm';
+import { buildObservationPage, linkObservationExplorer, gitObservationBlob, readReleaseObservations } from '../scripts/build-observations.mjs';
+import { REVIEWED_CATALOG_SHA, REVIEWED_OBSERVATIONS_SHA, prepareObservations,
+  compareObservations, searchObservations, encodeObservationState, decodeObservationState } from '../src/observations.js';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const raw = await readFile(join(root, 'examples/catalog.multistore-30.real.json'));
 const catalog = JSON.parse(raw);
@@ -74,4 +76,41 @@ test('main entry is explicit, isolated and does not replace basket share state',
   assert.ok(linked.includes(marker));
   assert.throws(() => linkObservationExplorer('missing'));
   assert.throws(() => linkObservationExplorer(marker+marker));
+});
+
+test('189 and 190 release explorers omit build-only bindings and keep the exact runtime model and link semantics', async () => {
+  for (const count of [189, 190]) {
+    const bytes = await readFile(join(root, `examples/catalog.multistore-${count}.real.json`));
+    const input = JSON.parse(bytes);
+    const model = await readReleaseObservations(root, input, bytes);
+    const page = await buildObservationPage(root, input, bytes, revision);
+    assert.ok(Buffer.byteLength(page) < 100000);
+    assert.equal(page, await buildObservationPage(root, input, bytes, revision));
+    assert.doesNotMatch(page, /\b(?:prepareObservations|REVIEWED_CATALOG_SHA|CATALOG_190_SHA)\b/);
+    const embedded = JSON.parse(page.match(/^const OBSERVATION_DATA = (.+);$/m)[1]);
+    assert.deepEqual(embedded, model);
+    assert.equal(embedded.games.length, count);
+    assert.equal(embedded.observedGames, 30);
+    assert.equal(embedded.factCount, 122);
+    const core = page.match(/<script type="module">\n([\s\S]*?)\nconst OBSERVATION_DATA = /)[1];
+    const runtime = runInNewContext(core + '\n({ compareObservations, searchObservations, encodeObservationState, decodeObservationState })');
+    const late = count === 190 ? model.games.find(game => game.name === 'Balatro') :
+      model.games.findLast(game => game.coverage === 'unknown');
+    assert.ok(late && late.coverage === 'unknown');
+    const observed = model.games.find(game => game.coverage === 'partial');
+    const state = { version: model.version, catalog: model.catalog, evidence: model.evidence,
+      pair: [observed.id, late.id], query: late.name, tag: '' };
+    const hash = encodeObservationState(model, state);
+    assert.equal(runtime.encodeObservationState(embedded, state), hash);
+    assert.equal(JSON.stringify(runtime.decodeObservationState(embedded, hash)),
+      JSON.stringify(decodeObservationState(model, hash)));
+    assert.throws(() => runtime.decodeObservationState(embedded,
+      '#facts=' + encodeURIComponent(JSON.stringify({ ...state, evidence: '0'.repeat(40) }))),
+      /Incompatible observation link version/);
+    assert.equal(JSON.stringify(runtime.compareObservations(embedded, ...state.pair)),
+      JSON.stringify(compareObservations(model, ...state.pair)));
+    for (const game of model.games)
+      assert.equal(JSON.stringify(runtime.searchObservations(embedded, game.name)),
+        JSON.stringify(searchObservations(model, game.name)));
+  }
 });
