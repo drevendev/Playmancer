@@ -707,7 +707,7 @@ def exercise(browser, base_url, engine, label, width, height):
                           *([("Stacklands", 1948280)] if expected_count in (187, 189, 190, 191, 192, 194) else []),
                           *([("Duck Detective: The Secret Salami", 2637990), ("Tiny Kingdom", 2438260)] if expected_count in (189, 190, 191, 192, 194) else []),
                           *([("Balatro", 2379780)] if expected_count in (190, 191, 192, 194) else []),
-                          *([("Road Not Taken", 293740)] if expected_count in (191, 192) else []),
+                          *([("Road Not Taken", 293740)] if expected_count in (191, 192, 194) else []),
                           *([("Lake", 1118240)] if expected_count in (192, 194) else []),
                           *([("Cozy Grove: Camp Spirit", 2021960), ("Spirit Crossing", 2321960)] if expected_count == 194 else [])):
             url = f"https://store.steampowered.com/app/{app}"
