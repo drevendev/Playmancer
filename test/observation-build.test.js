@@ -78,15 +78,15 @@ test('main entry is explicit, isolated and does not replace basket share state',
   assert.throws(() => linkObservationExplorer(marker+marker));
 });
 
-test('189, 190 and 191 release explorers omit build-only bindings and keep the exact runtime model and link semantics', async () => {
-  for (const count of [189, 190, 191]) {
+test('189, 190, 191 and 192 release explorers omit build-only bindings and keep the exact runtime model and link semantics', async () => {
+  for (const count of [189, 190, 191, 192]) {
     const bytes = await readFile(join(root, `examples/catalog.multistore-${count}.real.json`));
     const input = JSON.parse(bytes);
     const model = await readReleaseObservations(root, input, bytes);
     const page = await buildObservationPage(root, input, bytes, revision);
     assert.ok(Buffer.byteLength(page) < 100000);
     assert.equal(page, await buildObservationPage(root, input, bytes, revision));
-    assert.doesNotMatch(page, /\b(?:prepareObservations|REVIEWED_CATALOG_SHA|CATALOG_190_SHA|CATALOG_191_SHA)\b/);
+    assert.doesNotMatch(page, /\b(?:prepareObservations|REVIEWED_CATALOG_SHA|CATALOG_190_SHA|CATALOG_191_SHA|CATALOG_192_SHA)\b/);
     const embedded = JSON.parse(page.match(/^const OBSERVATION_DATA = (.+);$/m)[1]);
     assert.deepEqual(embedded, model);
     assert.equal(embedded.games.length, count);
@@ -94,7 +94,7 @@ test('189, 190 and 191 release explorers omit build-only bindings and keep the e
     assert.equal(embedded.factCount, 122);
     const core = page.match(/<script type="module">\n([\s\S]*?)\nconst OBSERVATION_DATA = /)[1];
     const runtime = runInNewContext(core + '\n({ compareObservations, searchObservations, encodeObservationState, decodeObservationState })');
-    const late = count === 191 ? model.games.find(game => game.name === 'Road Not Taken') : count === 190 ? model.games.find(game => game.name === 'Balatro') :
+    const late = count === 192 ? model.games.find(game => game.name === 'Lake') : count === 191 ? model.games.find(game => game.name === 'Road Not Taken') : count === 190 ? model.games.find(game => game.name === 'Balatro') :
       model.games.findLast(game => game.coverage === 'unknown');
     assert.ok(late && late.coverage === 'unknown');
     const observed = model.games.find(game => game.coverage === 'partial');
