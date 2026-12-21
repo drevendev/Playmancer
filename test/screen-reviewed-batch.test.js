@@ -155,3 +155,50 @@ test("CLI distinguishes ready, mixed and invalid bounded inputs", t => {
   assert.match(result.stderr,/Base snapshot exceeds .* byte limit/);
   assert.equal(result.stdout,"");
 });
+
+test("mixed 50-row screening retains cross-group conflicts and exact blocked reasons", () => {
+  const latest = read("catalog.multistore-194.real.json");
+  const games = Array.from({length:MAX_SCREEN_ROWS}, (_,i) => {
+    const n = 9000000049-i, qid = "Q"+n, url = "https://store.steampowered.com/app/"+n;
+    return {
+      identity:{provider:"wikidata",id:qid,reference:"https://www.wikidata.org/wiki/"+qid,redirectQids:[]},
+      name:"Fictional group test "+n, reviewedBaseGame:true, releaseEvidence:url,
+      stores:[{store:"steam",id:String(n),url}]
+    };
+  });
+  const mixed = games.map((g,i) => i===2 ? {...g,reviewedBaseGame:false}
+    : i===30 ? games[0] : i===41 ? {...g,reviewedAliases:[{
+      name:"WIKIDATA:"+games[9].identity.id,reference:g.identity.reference
+    }]} : g);
+  for (const order of [mixed,[...mixed].reverse()]) {
+    const input = {...batch,snapshotId:"group-screen-fixture",games:order};
+    const before = JSON.stringify([latest,input]);
+    const report = screenReviewedBatch(latest,input);
+    const position = i => order===mixed ? i : 49-i;
+    const excluded = new Set([0,2,9,30,41].map(position));
+    const expectedReady = order.map((_,i)=>i).filter(i=>!excluded.has(i));
+    assert.deepEqual(report.rows.map(row=>row.index),order.map((_,i)=>i));
+    assert.deepEqual(report.readyIndices,expectedReady);
+    assert.equal(report.proposedCount,239);
+    assert.equal(report.rows[position(2)].status,"blocked");
+    assert.equal(report.rows[position(2)].reason,"Unreviewed or invalid base game");
+    for (const [a,b] of [[0,30],[30,0],[9,41],[41,9]]) {
+      const row = report.rows[position(a)];
+      assert.equal(row.status,"conflict");
+      assert.ok(row.conflicts.some(c=>c.key[0]==="identity-token" && c.with.includes(position(b))));
+    }
+    for (const i of expectedReady) {
+      assert.deepEqual(report.rows[i],{index:i,status:"structurally-ready",
+        id:"wikidata:"+order[i].identity.id.toLowerCase(),conflicts:[]});
+    }
+    const combined = appendReviewedMixedStore(latest,{...input,games:expectedReady.map(i=>order[i])});
+    assert.equal(combined.games.length,239);
+    assert.deepEqual(combined.games.slice(0,194),latest.games);
+    assert.equal(JSON.stringify([latest,input]),before);
+  }
+  const rejected = screenReviewedBatch(latest,{...batch,snapshotId:"group-screen-fixture",
+    games:games.map(g=>({...g,reviewedBaseGame:false}))});
+  assert.equal(rejected.proposedCount,194);
+  assert.deepEqual(rejected.readyIndices,[]);
+  assert.ok(rejected.rows.every(row=>row.status==="blocked" && row.reason==="Unreviewed or invalid base game"));
+});
