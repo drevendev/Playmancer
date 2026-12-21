@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-194-2026-12-21",
+  "reviewedAt": "2026-12-21",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q142316257",
+        "reference": "https://www.wikidata.org/wiki/Q142316257",
+        "redirectQids": []
+      },
+      "name": "Cozy Grove: Camp Spirit",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/2021960",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "2021960",
+          "url": "https://store.steampowered.com/app/2021960"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q133425215",
+        "reference": "https://www.wikidata.org/wiki/Q133425215",
+        "redirectQids": []
+      },
+      "name": "Spirit Crossing",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/2321960",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "2321960",
+          "url": "https://store.steampowered.com/app/2321960"
+        }
+      ]
+    }
+  ]
+}
