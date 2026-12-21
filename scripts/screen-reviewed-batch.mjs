@@ -16,6 +16,8 @@ const titleKey = name => name.normalize("NFKC").trim().replace(/\s+/gu, " ").toL
 function keys(game) {
   return [
     ["canonical-id", game.id],
+    // The catalog resolver shares one case-insensitive NFC namespace for IDs and aliases.
+    ...[game.id, ...game.aliases].map(token => ["identity-token", token.normalize("NFC").toLowerCase()]),
     ...[game.name, ...game.aliases].map(name => ["title", titleKey(name)]),
     ...game.externalIds.map(({provider,id}) => ["external-id", provider, id]),
     ...game.storeLinks.map(({url}) => ["store-url", url])
