@@ -24,6 +24,46 @@ function keys(game) {
   ].map(parts => JSON.stringify(parts));
 }
 
+// Most reviewed batches are clean. Validate them together once, retaining the
+// existing per-row diagnostic path for any rejected batch or key ambiguity.
+function screenAllReady(original, batch) {
+  let candidate;
+  try {
+    candidate = appendReviewedMixedStore(original, batch);
+  } catch {
+    return null;
+  }
+  const additions = candidate.games.slice(original.games.length);
+  const identityKey = ({provider,id}) => JSON.stringify([provider,id]);
+  const byIdentity = new Map(additions.map(game => [identityKey(game.externalIds[0]), game]));
+  if (additions.length !== batch.games.length || byIdentity.size !== additions.length) return null;
+  const seen = new Set(), rows = [];
+  for (const [index, receipt] of batch.games.entries()) {
+    const game = byIdentity.get(identityKey(receipt.identity));
+    if (!game) return null;
+    // Keep the diagnostic's key policy authoritative even if the importer
+    // and validator evolve independently. Fall back on any shared key.
+    for (const key of new Set(keys(game))) {
+      if (seen.has(key)) return null;
+      seen.add(key);
+    }
+    rows.push({index, status:"structurally-ready", id:game.id, conflicts:[]});
+  }
+  return {rows, candidate};
+}
+
+function screenReport(original, batch, rows, candidate) {
+  return {
+    scope:"OFFLINE_STRUCTURAL_SCREEN_NOT_SOURCE_OR_RELEASE_VERIFICATION",
+    baseSnapshotId:original.snapshotId,
+    proposedSnapshotId:batch.snapshotId,
+    baseCount:original.games.length,
+    proposedCount:candidate?.games.length ?? original.games.length,
+    readyIndices:rows.filter(row => row.status === "structurally-ready").map(row => row.index),
+    rows
+  };
+}
+
 export function screenReviewedBatch(base, batch) {
   const original = validateCatalogSnapshot(base, { requirePublishable: true });
   if (original.kind !== "real") throw new Error("Expected a real base snapshot");
@@ -42,6 +82,8 @@ export function screenReviewedBatch(base, batch) {
       !Array.isArray(batch.games) || !batch.games.length ||
       batch.games.length > MAX_SCREEN_ROWS)
     throw new Error("Invalid screening envelope, snapshot, rights, date or row limit");
+  const allReady = screenAllReady(original, batch);
+  if (allReady) return screenReport(original, batch, allReady.rows, allReady.candidate);
   const rows = [];
   const owners = new Map();
   for (const [index, receipt] of batch.games.entries()) {
@@ -72,15 +114,7 @@ export function screenReviewedBatch(base, batch) {
   const candidate = readyIndices.length ? appendReviewedMixedStore(original, {
     ...batch, games:readyIndices.map(index => batch.games[index])
   }) : null;
-  return {
-    scope:"OFFLINE_STRUCTURAL_SCREEN_NOT_SOURCE_OR_RELEASE_VERIFICATION",
-    baseSnapshotId:original.snapshotId,
-    proposedSnapshotId:batch.snapshotId,
-    baseCount:original.games.length,
-    proposedCount:candidate?.games.length ?? original.games.length,
-    readyIndices,
-    rows
-  };
+  return screenReport(original, batch, rows, candidate);
 }
 
 async function main() {
