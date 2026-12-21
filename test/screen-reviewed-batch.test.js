@@ -77,6 +77,42 @@ test("block malformed rows independently and never treat replay as growth", () =
   assert.throws(()=>screenReviewedBatch(published,batch));
 });
 
+test("clean 50-row screening retains receipt order and strict combined output", () => {
+  // Fictional test receipts only; never catalog admissions or source evidence.
+  const games = Array.from({length:MAX_SCREEN_ROWS}, (_,i) => {
+    const n = 9000000000 + MAX_SCREEN_ROWS - 1 - i;
+    const qid = "Q" + n, url = "https://store.steampowered.com/app/" + n;
+    return {
+      identity:{provider:"wikidata",id:qid,reference:"https://www.wikidata.org/wiki/"+qid,redirectQids:[]},
+      name:"Fictional scale test "+n, reviewedBaseGame:true, releaseEvidence:url,
+      stores:[{store:"steam",id:String(n),url}]
+    };
+  });
+  const latest = read("catalog.multistore-194.real.json");
+  for (const ordered of [games,[...games].reverse()]) {
+    const input = {...batch,snapshotId:"screen-scale-fixture",games:ordered};
+    const before = JSON.stringify([latest,input]);
+    const combined = appendReviewedMixedStore(latest,input);
+    const report = screenReviewedBatch(latest,input);
+    const ids = ordered.map(row => "wikidata:"+row.identity.id.toLowerCase());
+    assert.deepEqual(report.rows,ids.map((id,index)=>({index,status:"structurally-ready",id,conflicts:[]})));
+    assert.deepEqual(report.readyIndices,ordered.map((_,i)=>i));
+    assert.equal(report.baseCount,194);
+    assert.equal(report.proposedCount,244);
+    assert.deepEqual(combined.games.slice(194).map(g=>g.id),[...ids].sort());
+    assert.deepEqual(combined.games.slice(0,194),latest.games);
+    assert.equal(JSON.stringify([latest,input]),before);
+  }
+  const mixed = {...batch,snapshotId:"screen-scale-fixture",games:[
+    games[0],games[0],{...games[2],reviewedBaseGame:false},...games.slice(3)
+  ]};
+  const report = screenReviewedBatch(latest,mixed);
+  assert.deepEqual(report.rows.slice(0,3).map(row=>row.status),["conflict","conflict","blocked"]);
+  assert.deepEqual(report.readyIndices,Array.from({length:47},(_,i)=>i+3));
+  assert.equal(report.proposedCount,241);
+  assert.equal(appendReviewedMixedStore(latest,{...mixed,games:games.slice(3)}).games.length,241);
+});
+
 test("envelope and bounded screening fail closed", () => {
   for (const bad of [
     {...batch,games:[]},
