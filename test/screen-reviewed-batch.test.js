@@ -42,6 +42,26 @@ test("quarantine both sides of title, redirect and storefront collisions", () =>
   }
 });
 
+test("quarantine aliases that shadow another incoming canonical ID", () => {
+  const collision = {...rocksmith, reviewedAliases:[{
+    name:"WIKIDATA:" + coral.identity.id,
+    reference:rocksmith.identity.reference
+  }]};
+  for (const games of [[coral,collision,tycoon],[collision,coral,tycoon]]) {
+    const input = {...batch,games};
+    assert.throws(() => appendReviewedMixedStore(base,input), /Ambiguous alias/);
+    const report = screenReviewedBatch(base,input);
+    assert.deepEqual(report.rows.map(row=>row.status),["conflict","conflict","structurally-ready"]);
+    assert.deepEqual(report.readyIndices,[2]);
+    assert.equal(report.proposedCount,75);
+    for (const [index,other] of [[0,1],[1,0]]) {
+      assert.ok(report.rows[index].conflicts.some(conflict =>
+        conflict.key[0] === "identity-token" && conflict.with.includes(other)));
+    }
+    assert.equal(appendReviewedMixedStore(base,{...batch,games:[tycoon]}).games.length,75);
+  }
+});
+
 test("block malformed rows independently and never treat replay as growth", () => {
   const report = screenReviewedBatch(base,{...batch,games:[
     {...coral,reviewedBaseGame:false}, {...rocksmith,privateNote:"not a receipt field"},
