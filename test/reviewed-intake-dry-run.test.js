@@ -110,3 +110,46 @@ test('latest CLI screens the current numbered intake without publishing', async 
   assert.equal(summary.readyIndices.length, pair.proposedCount - pair.baseCount);
   assert.ok(summary.rows.every(row => Object.keys(row).sort().join(',') === 'index,status'));
 });
+
+test('workflow dispatch defaults to latest; explicit historical pair is opt-in and partial pairs fail', async t => {
+  const repo = fileURLToPath(new URL('../', import.meta.url)).replace(/\/$/, '');
+  const pair = await selectLatestIntakePair(repo);
+  const workflow = readFileSync(new URL('../.github/workflows/reviewed-intake-dry-run.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /base:\n[^\n]*description:[^\n]*\n\s*required: false\n\s*default: ''/);
+  assert.match(workflow, /batch:\n[^\n]*description:[^\n]*\n\s*required: false\n\s*default: ''/);
+  assert.ok(workflow.includes("inputs.base || ''") && workflow.includes("inputs.batch || ''"));
+  const marker = '      - name: Capture structural report and preserve exit semantics\n';
+  assert.equal(workflow.split(marker).length, 2);
+  const step = workflow.split(marker)[1].split('      - uses: actions/upload-artifact@v4')[0];
+  const shell = step.split('        run: |\n')[1].trimEnd().split('\n').map(line => line.slice(10)).join('\n');
+  const root = mkdtempSync(join(tmpdir(), 'playmancer-dispatch-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  const historicalBase = 'examples/catalog.multistore-74.real.json';
+  const historicalBatch = 'examples/reviewed-mixed-batch-2026-11-29.json';
+  for (const [event, base, batch, expected] of [
+    ['workflow_dispatch', '', '', pair.proposedCount],
+    ['workflow_dispatch', historicalBase, historicalBatch, 78],
+    ['workflow_dispatch', historicalBase, '', null],
+    ['workflow_dispatch', '', historicalBatch, null],
+    ['schedule', historicalBase, historicalBatch, pair.proposedCount],
+    ['pull_request', '', '', pair.proposedCount]
+  ]) {
+    const dir = mkdtempSync(join(root, 'case-'));
+    const output = join(dir, 'reviewed-intake-report.json');
+    const run = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', shell], {
+      cwd: repo, encoding: 'utf8', timeout: 35000,
+      env: {...process.env, EVENT_NAME: event, BASE: base, BATCH: batch,
+        RUNNER_TEMP: dir, GITHUB_STEP_SUMMARY: join(dir, 'summary.md')}
+    });
+    if (expected === null) {
+      assert.equal(run.status, 1, run.stderr);
+      assert.throws(() => readFileSync(output), {code: 'ENOENT'});
+    } else {
+      assert.equal(run.status, 0, run.stderr);
+      const summary = JSON.parse(readFileSync(output, 'utf8'));
+      assert.equal(summary.proposedCount, expected);
+      assert.equal(summary.exitCode, 0);
+      assert.ok(summary.rows.every(row => Object.keys(row).sort().join(',') === 'index,status'));
+    }
+  }
+});
