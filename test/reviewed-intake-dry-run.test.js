@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, symlinkSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, copyFileSync, symlinkSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { summarizeScreen, checkedInput } from '../scripts/reviewed-intake-dry-run.mjs';
+import { summarizeScreen, checkedInput, selectLatestIntakePair } from '../scripts/reviewed-intake-dry-run.mjs';
 const scope = 'OFFLINE_STRUCTURAL_SCREEN_NOT_SOURCE_OR_RELEASE_VERIFICATION';
 const report = { scope, baseCount: 74, proposedCount: 75, readyIndices: [0], rows: [
   { index: 0, status: 'structurally-ready', id: 'private-marker' },
@@ -62,4 +62,51 @@ test('real CLI preserves ready, replay and invalid exit status without raw input
   const invalid = run('examples/catalog.multistore-78.real.json');
   assert.equal(invalid.status, 1);
   assert.equal(invalid.stdout, '');
+});
+
+test('latest intake proves a unique predecessor and never falls back to older data', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'playmancer-latest-intake-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  mkdirSync(join(root, 'examples'));
+  const files = ['catalog.multistore-194.real.json', 'catalog.multistore-195.real.json',
+    'reviewed-mixed-batch-195-2026-12-22.json'];
+  for (const name of files)
+    copyFileSync(new URL('../examples/' + name, import.meta.url), join(root, 'examples', name));
+  const pair = {base: 'examples/' + files[0], batch: 'examples/' + files[2],
+    baseCount: 194, proposedCount: 195};
+  writeFileSync(join(root, 'examples/reviewed-mixed-batch-2026-11-29.json'), '{}');
+  assert.deepEqual(await selectLatestIntakePair(root), pair);
+  const target = join(root, 'examples', files[1]);
+  const original = readFileSync(target, 'utf8');
+  const changed = JSON.parse(original);
+  changed.games[0].name += ' altered';
+  writeFileSync(target, JSON.stringify(changed));
+  await assert.rejects(selectLatestIntakePair(root), /unique reproducible predecessor/);
+  writeFileSync(target, original);
+  const extraBase = join(root, 'examples/catalog.multistore-194-copy.real.json');
+  copyFileSync(join(root, 'examples', files[0]), extraBase);
+  await assert.rejects(selectLatestIntakePair(root), /unique reproducible predecessor/);
+  rmSync(extraBase);
+  const duplicate = join(root, 'examples/reviewed-mixed-batch-195-2026-12-23.json');
+  copyFileSync(join(root, 'examples', files[2]), duplicate);
+  await assert.rejects(selectLatestIntakePair(root), /Ambiguous/);
+  rmSync(duplicate);
+  const newer = join(root, 'examples/reviewed-mixed-batch-196-2026-12-23.json');
+  writeFileSync(newer, '{}');
+  await assert.rejects(selectLatestIntakePair(root));
+  rmSync(newer);
+  assert.deepEqual(await selectLatestIntakePair(root), pair);
+});
+
+test('latest CLI screens the current numbered intake without publishing', async () => {
+  const repo = fileURLToPath(new URL('../', import.meta.url)).replace(/\/$/, '');
+  const pair = await selectLatestIntakePair(repo);
+  const cli = fileURLToPath(new URL('../scripts/reviewed-intake-dry-run.mjs', import.meta.url));
+  const run = spawnSync(process.execPath, [cli, '--latest'], {encoding: 'utf8', timeout: 35000});
+  assert.equal(run.status, 0, run.stderr);
+  const summary = JSON.parse(run.stdout);
+  assert.equal(summary.baseCount, pair.baseCount);
+  assert.equal(summary.proposedCount, pair.proposedCount);
+  assert.equal(summary.readyIndices.length, pair.proposedCount - pair.baseCount);
+  assert.ok(summary.rows.every(row => Object.keys(row).sort().join(',') === 'index,status'));
 });
