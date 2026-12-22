@@ -24,6 +24,8 @@ on:
       - 'scripts/import-reviewed-mixed.mjs'
       - 'src/catalog.js'
       - 'test/reviewed-intake-dry-run.test.js'
+      - 'examples/reviewed-mixed-batch-*.json'
+      - 'examples/catalog.multistore-*.real.json'
 
 permissions:
   contents: read
