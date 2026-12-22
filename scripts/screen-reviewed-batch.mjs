@@ -86,18 +86,35 @@ export function screenReviewedBatch(base, batch) {
   if (allReady) return screenReport(original, batch, allReady.rows, allReady.candidate);
   const rows = [];
   const owners = new Map();
-  for (const [index, receipt] of batch.games.entries()) {
-    try {
-      const single = appendReviewedMixedStore(original, {...batch, games:[receipt]});
-      const game = single.games.at(-1);
-      const row = {index, status:"structurally-ready", id:game.id, conflicts:[]};
-      rows.push(row);
-      for (const key of new Set(keys(game))) {
-        if (!owners.has(key)) owners.set(key, []);
-        owners.get(key).push(index);
+  function register(row, game) {
+    rows.push(row);
+    for (const key of new Set(keys(game))) {
+      if (!owners.has(key)) owners.set(key, []);
+      owners.get(key).push(row.index);
+    }
+  }
+  // Recover clean groups in mixed batches without repeating the full base
+  // validation for every valid receipt. All groups use the same original base;
+  // the global ownership index still quarantines collisions across groups.
+  const groupSize = 8;
+  for (let offset = 0; offset < batch.games.length; offset += groupSize) {
+    const games = batch.games.slice(offset, offset + groupSize);
+    const group = batch.games.length > groupSize && games.length > 1
+      ? screenAllReady(original, {...batch, games}) : null;
+    if (group) {
+      const byId = new Map(group.candidate.games.slice(original.games.length).map(game => [game.id, game]));
+      for (const row of group.rows) register({...row, index:offset + row.index}, byId.get(row.id));
+      continue;
+    }
+    for (const [localIndex, receipt] of games.entries()) {
+      const index = offset + localIndex;
+      try {
+        const single = appendReviewedMixedStore(original, {...batch, games:[receipt]});
+        const game = single.games.at(-1);
+        register({index, status:"structurally-ready", id:game.id, conflicts:[]}, game);
+      } catch (error) {
+        rows.push({index, status:"blocked", reason:error.message});
       }
-    } catch (error) {
-      rows.push({index, status:"blocked", reason:error.message});
     }
   }
   // Do not let input order decide which conflicting identity wins.
