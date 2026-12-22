@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-195-2026-12-22",
+  "reviewedAt": "2026-12-22",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q3539503",
+        "reference": "https://www.wikidata.org/wiki/Q3539503",
+        "redirectQids": []
+      },
+      "name": "Triple Town",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/209950",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.spryfox.tripletown",
+          "url": "https://play.google.com/store/apps/details?id=com.spryfox.tripletown"
+        },
+        {
+          "store": "steam",
+          "id": "209950",
+          "url": "https://store.steampowered.com/app/209950"
+        }
+      ]
+    }
+  ]
+}
