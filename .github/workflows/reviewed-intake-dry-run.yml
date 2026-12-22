@@ -6,14 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       base:
-        description: Checked-in real catalog JSON path
-        required: true
-        default: examples/catalog.multistore-74.real.json
+        description: Optional checked-in real catalog JSON path (both inputs or neither)
+        required: false
+        default: ''
         type: string
       batch:
-        description: Checked-in reviewed receipt JSON path
-        required: true
-        default: examples/reviewed-mixed-batch-2026-11-29.json
+        description: Optional checked-in reviewed receipt JSON path (both inputs or neither)
+        required: false
+        default: ''
         type: string
   pull_request:
     paths:
@@ -51,13 +51,13 @@ jobs:
       - name: Capture structural report and preserve exit semantics
         env:
           EVENT_NAME: ${{ github.event_name }}
-          BASE: ${{ inputs.base || 'examples/catalog.multistore-74.real.json' }}
-          BATCH: ${{ inputs.batch || 'examples/reviewed-mixed-batch-2026-11-29.json' }}
+          BASE: ${{ inputs.base || '' }}
+          BATCH: ${{ inputs.batch || '' }}
         shell: bash
         run: |
           report="$RUNNER_TEMP/reviewed-intake-report.json"
           set +e
-          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+          if [[ "$EVENT_NAME" == "workflow_dispatch" && ( -n "$BASE" || -n "$BATCH" ) ]]; then
             node scripts/reviewed-intake-dry-run.mjs "$BASE" "$BATCH" > "$report"
           else
             node scripts/reviewed-intake-dry-run.mjs --latest > "$report"
