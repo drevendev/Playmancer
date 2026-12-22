@@ -10,9 +10,17 @@ export async function readBoundedJson(path, maxBytes, label) {
     if (!info.isFile()) throw new Error(`${label} must be a regular file`);
     const tooLarge = () => new Error(`${label} exceeds ${maxBytes} byte limit`);
     if (info.size > maxBytes) throw tooLarge();
-    const bytes = Buffer.alloc(maxBytes + 1);
+    // Stable small inputs need only their actual size plus an overflow probe.
+    // Grow on demand if the opened file changes, never beyond the original cap.
+    const limit = maxBytes + 1;
+    let bytes = Buffer.alloc(info.size + 1);
     let used = 0;
-    while (used < bytes.length) {
+    while (used < limit) {
+      if (used === bytes.length) {
+        const expanded = Buffer.alloc(Math.min(limit, Math.max(bytes.length * 2, 4096)));
+        bytes.copy(expanded, 0, 0, used);
+        bytes = expanded;
+      }
       const { bytesRead } = await handle.read(bytes, used, bytes.length - used, null);
       if (!bytesRead) break;
       used += bytesRead;
