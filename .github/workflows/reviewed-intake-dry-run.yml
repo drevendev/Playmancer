@@ -48,13 +48,18 @@ jobs:
         run: node --test test/reviewed-intake-dry-run.test.js
       - name: Capture structural report and preserve exit semantics
         env:
+          EVENT_NAME: ${{ github.event_name }}
           BASE: ${{ inputs.base || 'examples/catalog.multistore-74.real.json' }}
           BATCH: ${{ inputs.batch || 'examples/reviewed-mixed-batch-2026-11-29.json' }}
         shell: bash
         run: |
           report="$RUNNER_TEMP/reviewed-intake-report.json"
           set +e
-          node scripts/reviewed-intake-dry-run.mjs "$BASE" "$BATCH" > "$report"
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            node scripts/reviewed-intake-dry-run.mjs "$BASE" "$BATCH" > "$report"
+          else
+            node scripts/reviewed-intake-dry-run.mjs --latest > "$report"
+          fi
           status=$?
           set -e
           case "$status" in
