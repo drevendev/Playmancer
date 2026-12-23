@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-200-2026-12-23",
+  "reviewedAt": "2026-12-23",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q214142",
+        "reference": "https://www.wikidata.org/wiki/Q214142",
+        "redirectQids": [
+          "Q130723246",
+          "Q16423518"
+        ]
+      },
+      "name": "The Battle for Wesnoth",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/599390",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "599390",
+          "url": "https://store.steampowered.com/app/599390"
+        },
+        {
+          "store": "itch",
+          "id": "wesnoth.itch.io/battle-for-wesnoth",
+          "url": "https://wesnoth.itch.io/battle-for-wesnoth"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Battle for Wesnoth",
+          "reference": "https://store.steampowered.com/app/599390"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q89181739",
+        "reference": "https://www.wikidata.org/wiki/Q89181739",
+        "redirectQids": []
+      },
+      "name": "Endless Sky",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/404410",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "404410",
+          "url": "https://store.steampowered.com/app/404410"
+        }
+      ]
+    }
+  ]
+}
