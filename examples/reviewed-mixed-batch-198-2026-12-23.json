@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-198-2026-12-23",
+  "reviewedAt": "2026-12-23",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q16539492",
+        "reference": "https://www.wikidata.org/wiki/Q16539492",
+        "redirectQids": []
+      },
+      "name": "Democracy 3",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/245470",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "245470",
+          "url": "https://store.steampowered.com/app/245470"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q60616813",
+        "reference": "https://www.wikidata.org/wiki/Q60616813",
+        "redirectQids": []
+      },
+      "name": "Democracy 3: Africa",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/427470",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "427470",
+          "url": "https://store.steampowered.com/app/427470"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Democracy 3 Africa",
+          "reference": "https://store.steampowered.com/app/427470"
+        }
+      ]
+    }
+  ]
+}
