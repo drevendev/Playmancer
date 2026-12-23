@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-196-2026-12-23",
+  "reviewedAt": "2026-12-23",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q116153620",
+        "reference": "https://www.wikidata.org/wiki/Q116153620",
+        "redirectQids": []
+      },
+      "name": "Luck be a Landlord",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1404850",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.trampolinetales.lbal",
+          "url": "https://play.google.com/store/apps/details?id=com.trampolinetales.lbal"
+        },
+        {
+          "store": "itch",
+          "id": "trampolinetales.itch.io/luck-be-a-landlord",
+          "url": "https://trampolinetales.itch.io/luck-be-a-landlord"
+        },
+        {
+          "store": "steam",
+          "id": "1404850",
+          "url": "https://store.steampowered.com/app/1404850"
+        }
+      ]
+    }
+  ]
+}
