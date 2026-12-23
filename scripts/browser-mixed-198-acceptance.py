@@ -11,7 +11,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-BATCH = ROOT / "examples/reviewed-mixed-batch-196-2026-12-23.json"
+BATCH = ROOT / "examples/reviewed-mixed-batch-198-2026-12-23.json"
 CYRILLIC = ROOT / "examples/reviewed-alias-enrichment-127-cyrillic-2026-12-05.json"
 ALIAS = ROOT / "examples/reviewed-alias-enrichment-2026-12-05.json"
 ENRICHMENT = ROOT / "examples/reviewed-store-enrichment-2026-12-04.json"
