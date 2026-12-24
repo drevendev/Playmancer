@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-203-2026-12-24",
+  "reviewedAt": "2026-12-24",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q28232693",
+        "reference": "https://www.wikidata.org/wiki/Q28232693",
+        "redirectQids": [
+          "Q130720591"
+        ]
+      },
+      "name": "Oxygen Not Included",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/457140",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "457140",
+          "url": "https://store.steampowered.com/app/457140"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q3208174",
+        "reference": "https://www.wikidata.org/wiki/Q3208174",
+        "redirectQids": [
+          "Q55704302"
+        ]
+      },
+      "name": "Don't Starve",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/219740",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "219740",
+          "url": "https://store.steampowered.com/app/219740"
+        }
+      ]
+    }
+  ]
+}
