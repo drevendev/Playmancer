@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      - name: Verify historical browser shard partition and receipts
+        run: python3 -m unittest discover -s test -p 'test_historical_browser_shards.py' -v
       - name: Reject noncanonical hosted URLs and redirected workers
         run: python3 -m unittest discover -s test -p 'test_hosted_validation.py' -v
       - name: Test public Pages diagnostic probe and bounded retry
@@ -64,8 +66,8 @@ jobs:
           cmp /tmp/bridge-frozen-before.json /tmp/bridge-frozen-after.json
           sha256sum /tmp/bridge-frozen-before.json /tmp/bridge-frozen-after.json
 
-  browser:
-    name: Chromium product flow
+  browser_core:
+    name: Chromium current product flow
     runs-on: ubuntu-latest
     # Official Playwright image retains a browser-supported Noble runtime when
     # GitHub's ubuntu-latest host advances beyond Playwright 1.55 support.
@@ -91,609 +93,6 @@ jobs:
         run: python scripts/browser-itch-identity-acceptance.py
       - name: Exercise reviewed mixed-store candidate on real local HTTP
         run: python scripts/browser-mixed-candidate-acceptance.py
-      - name: Exercise next reviewed mixed-store release candidate and historical recovery
-        run: python scripts/browser-mixed-58-acceptance.py
-      - name: Exercise additive 62-game candidate and historical replay
-        run: python scripts/browser-mixed-62-acceptance.py
-      - name: Exercise additive 66-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-66-acceptance.py
-      - name: Exercise additive 70-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-70-acceptance.py
-      - name: Exercise additive 74-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-74-acceptance.py
-      - name: Exercise additive 78-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-78-acceptance.py
-      - name: Exercise additive 84-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-84-acceptance.py
-      - name: Exercise additive 87-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-87-acceptance.py
-      - name: Exercise additive 90-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-90-acceptance.py
-      - name: Exercise additive 95-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-95-acceptance.py
-      - name: Exercise additive 101-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-101-acceptance.py
-      - name: Exercise additive 104-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-104-acceptance.py
-      - name: Exercise additive 107-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-107-acceptance.py
-      - name: Exercise additive 110-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-110-acceptance.py
-      - name: Exercise additive 112-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-112-acceptance.py
-      - name: Exercise additive 115-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-115-acceptance.py
-      - name: Exercise additive 116-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-116-acceptance.py
-      - name: Exercise additive 119-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-119-acceptance.py
-      - name: Exercise additive 121-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-121-acceptance.py
-      - name: Exercise additive 122-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-122-acceptance.py
-      - name: Exercise additive 125-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-125-acceptance.py
-      - name: Exercise additive 127-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-127-acceptance.py
-      - name: Exercise exact Cyrillic alias candidate and historical replay
-        run: python scripts/browser-127-cyrillic-acceptance.py
-      - name: Exercise additive 129-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-129-acceptance.py
-      - name: Exercise additive 131-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-131-acceptance.py
-      - name: Exercise additive 133-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-133-acceptance.py
-      - name: Exercise additive 134-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-134-acceptance.py
-      - name: Exercise additive 135-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-135-acceptance.py
-      - name: Exercise additive 137-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-137-acceptance.py
-      - name: Exercise additive 138-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-138-acceptance.py
-      - name: Exercise additive 140-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-140-acceptance.py
-      - name: Exercise additive 142-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-142-acceptance.py
-      - name: Exercise additive 144-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-144-acceptance.py
-      - name: Exercise additive 146-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-146-acceptance.py
-      - name: Exercise additive 148-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-148-acceptance.py
-      - name: Exercise additive 150-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-150-acceptance.py
-      - name: Exercise additive 151-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-151-acceptance.py
-      - name: Exercise additive 152-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-152-acceptance.py
-      - name: Exercise additive 155-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-155-acceptance.py
-      - name: Exercise additive 156-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-156-acceptance.py
-      - name: Exercise additive 157-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-157-acceptance.py
-      - name: Exercise additive 158-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-158-acceptance.py
-      - name: Exercise additive 159-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-159-acceptance.py
-      - name: Exercise additive 161-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-161-acceptance.py
-      - name: Exercise additive 162-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-162-acceptance.py
-      - name: Exercise additive 166-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-166-acceptance.py
-      - name: Exercise additive 168-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-168-acceptance.py
-      - name: Exercise additive 171-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-171-acceptance.py
-      - name: Exercise additive 174-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-174-acceptance.py
-      - name: Exercise additive 175-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-175-acceptance.py
-      - name: Exercise additive 177-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-177-acceptance.py
-      - name: Exercise additive 178-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-178-acceptance.py
-      - name: Exercise additive 181-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-181-acceptance.py
-      - name: Exercise additive 182-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-182-acceptance.py
-      - name: Exercise additive 183-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-183-acceptance.py
-      - name: Exercise additive 185-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-185-acceptance.py
-      - name: Exercise additive 186-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-186-acceptance.py
-      - name: Exercise additive 187-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-187-acceptance.py
-      - name: Exercise additive 189-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-189-acceptance.py
-      - name: Exercise additive 190-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-190-acceptance.py
-      - name: Exercise additive 191-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-191-acceptance.py
-      - name: Exercise additive 192-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-192-acceptance.py
-      - name: Exercise additive 194-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-194-acceptance.py
-      - name: Exercise additive 195-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-195-acceptance.py
-      - name: Exercise additive 196-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-196-acceptance.py
-      - name: Exercise additive 198-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-198-acceptance.py
-      - name: Exercise additive 200-game catalog candidate and historical replay
-        run: python scripts/browser-mixed-200-acceptance.py
-      - name: Exercise Gameplay Facts on the exact 58-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "58"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release58 --candidate-58
-          python scripts/release-preflight.py /tmp/playmancer-release58 --candidate-58
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release58
-      - name: Exercise Gameplay Facts on the exact 62-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "62"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release62 --candidate-62
-          python scripts/release-preflight.py /tmp/playmancer-release62 --candidate-62
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release62
-      - name: Exercise Gameplay Facts on the exact 66-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "66"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release66 --candidate-66
-          python scripts/release-preflight.py /tmp/playmancer-release66 --candidate-66
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release66
-      - name: Exercise Gameplay Facts on the exact 70-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "70"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release70 --candidate-70
-          python scripts/release-preflight.py /tmp/playmancer-release70 --candidate-70
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release70
-      - name: Exercise Gameplay Facts on the exact 74-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "74"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release74 --candidate-74
-          python scripts/release-preflight.py /tmp/playmancer-release74 --candidate-74
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release74
-      - name: Exercise Gameplay Facts on the exact 78-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "78"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release78 --candidate-78
-          python scripts/release-preflight.py /tmp/playmancer-release78 --candidate-78
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release78
-      - name: Exercise Gameplay Facts on the exact 84-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "84"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release84 --candidate-84
-          python scripts/release-preflight.py /tmp/playmancer-release84 --candidate-84
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release84
-      - name: Exercise Gameplay Facts on the exact 87-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "87"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release87 --candidate-87
-          python scripts/release-preflight.py /tmp/playmancer-release87 --candidate-87
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release87
-      - name: Exercise Gameplay Facts on the exact 90-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "90"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release90 --candidate-90
-          python scripts/release-preflight.py /tmp/playmancer-release90 --candidate-90
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release90
-      - name: Exercise Gameplay Facts on the exact 95-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "95"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release95 --candidate-95
-          python scripts/release-preflight.py /tmp/playmancer-release95 --candidate-95
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release95
-      - name: Exercise Gameplay Facts on the exact 101-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "101"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release101 --candidate-101
-          python scripts/release-preflight.py /tmp/playmancer-release101 --candidate-101
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release101
-      - name: Exercise Gameplay Facts on the exact 104-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "104"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release104 --candidate-104
-          python scripts/release-preflight.py /tmp/playmancer-release104 --candidate-104
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release104
-      - name: Exercise Gameplay Facts on the exact 107-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "107"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release107 --candidate-107
-          python scripts/release-preflight.py /tmp/playmancer-release107 --candidate-107
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release107
-      - name: Exercise Gameplay Facts on the exact 110-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "110"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release110 --candidate-110
-          python scripts/release-preflight.py /tmp/playmancer-release110 --candidate-110
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release110
-      - name: Exercise Gameplay Facts on the exact 112-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "112"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release112 --candidate-112
-          python scripts/release-preflight.py /tmp/playmancer-release112 --candidate-112
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release112
-      - name: Exercise Gameplay Facts on the exact 115-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "115"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release115 --candidate-115
-          python scripts/release-preflight.py /tmp/playmancer-release115 --candidate-115
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release115
-      - name: Exercise Gameplay Facts on the exact 116-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "116"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release116 --candidate-116
-          python scripts/release-preflight.py /tmp/playmancer-release116 --candidate-116
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release116
-      - name: Exercise Gameplay Facts on the exact 119-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "119"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release119 --candidate-119
-          python scripts/release-preflight.py /tmp/playmancer-release119 --candidate-119
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release119
-      - name: Exercise Gameplay Facts on the exact 121-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "121"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release121 --candidate-121
-          python scripts/release-preflight.py /tmp/playmancer-release121 --candidate-121
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release121
-      - name: Exercise Gameplay Facts on the exact 122-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "122"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release122 --candidate-122
-          python scripts/release-preflight.py /tmp/playmancer-release122 --candidate-122
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release122
-      - name: Exercise Gameplay Facts on the exact 125-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "125"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release125 --candidate-125
-          python scripts/release-preflight.py /tmp/playmancer-release125 --candidate-125
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release125
-      - name: Exercise Gameplay Facts on the exact 127-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "127"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release127 --candidate-127
-          python scripts/release-preflight.py /tmp/playmancer-release127 --candidate-127
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release127
-      - name: Exercise Gameplay Facts on the exact Cyrillic alias candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "127"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release127-cyrillic --candidate-127-cyrillic
-          python scripts/release-preflight.py /tmp/playmancer-release127-cyrillic --candidate-127-cyrillic
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release127-cyrillic
-      - name: Exercise Gameplay Facts on the exact 129-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "129"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release129 --candidate-129
-          python scripts/release-preflight.py /tmp/playmancer-release129 --candidate-129
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release129
-      - name: Exercise Gameplay Facts on the exact 131-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "131"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release131 --candidate-131
-          python scripts/release-preflight.py /tmp/playmancer-release131 --candidate-131
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release131
-      - name: Exercise Gameplay Facts on the exact 133-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "133"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release133 --candidate-133
-          python scripts/release-preflight.py /tmp/playmancer-release133 --candidate-133
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release133
-      - name: Exercise Gameplay Facts on the exact 134-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "134"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release134 --candidate-134
-          python scripts/release-preflight.py /tmp/playmancer-release134 --candidate-134
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release134
-      - name: Exercise Gameplay Facts on the exact 135-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "135"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release135 --candidate-135
-          python scripts/release-preflight.py /tmp/playmancer-release135 --candidate-135
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release135
-      - name: Exercise Gameplay Facts on the exact 137-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "137"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release137 --candidate-137
-          python scripts/release-preflight.py /tmp/playmancer-release137 --candidate-137
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release137
-      - name: Exercise Gameplay Facts on the exact 138-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "138"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release138 --candidate-138
-          python scripts/release-preflight.py /tmp/playmancer-release138 --candidate-138
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release138
-      - name: Exercise Gameplay Facts on the exact 140-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "140"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release140 --candidate-140
-          python scripts/release-preflight.py /tmp/playmancer-release140 --candidate-140
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release140
-      - name: Exercise Gameplay Facts on the exact 142-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "142"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release142 --candidate-142
-          python scripts/release-preflight.py /tmp/playmancer-release142 --candidate-142
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release142
-      - name: Exercise Gameplay Facts on the exact 144-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "144"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release144 --candidate-144
-          python scripts/release-preflight.py /tmp/playmancer-release144 --candidate-144
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release144
-      - name: Exercise Gameplay Facts on the exact 146-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "146"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release146 --candidate-146
-          python scripts/release-preflight.py /tmp/playmancer-release146 --candidate-146
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release146
-      - name: Exercise Gameplay Facts on the exact 148-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "148"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release148 --candidate-148
-          python scripts/release-preflight.py /tmp/playmancer-release148 --candidate-148
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release148
-      - name: Exercise Gameplay Facts on the exact 150-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "150"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release150 --candidate-150
-          python scripts/release-preflight.py /tmp/playmancer-release150 --candidate-150
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release150
-      - name: Exercise Gameplay Facts on the exact 151-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "151"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release151 --candidate-151
-          python scripts/release-preflight.py /tmp/playmancer-release151 --candidate-151
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release151
-      - name: Exercise Gameplay Facts on the exact 152-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "152"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release152 --candidate-152
-          python scripts/release-preflight.py /tmp/playmancer-release152 --candidate-152
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release152
-      - name: Exercise Gameplay Facts on the exact 155-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "155"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release155 --candidate-155
-          python scripts/release-preflight.py /tmp/playmancer-release155 --candidate-155
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release155
-      - name: Exercise Gameplay Facts on the exact 156-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "156"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release156 --candidate-156
-          python scripts/release-preflight.py /tmp/playmancer-release156 --candidate-156
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release156
-      - name: Exercise Gameplay Facts on the exact 157-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "157"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release157 --candidate-157
-          python scripts/release-preflight.py /tmp/playmancer-release157 --candidate-157
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release157
-      - name: Exercise Gameplay Facts on the exact 158-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "158"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release158 --candidate-158
-          python scripts/release-preflight.py /tmp/playmancer-release158 --candidate-158
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release158
-      - name: Exercise Gameplay Facts on the exact 159-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "159"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release159 --candidate-159
-          python scripts/release-preflight.py /tmp/playmancer-release159 --candidate-159
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release159
-      - name: Exercise Gameplay Facts on the exact 161-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "161"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release161 --candidate-161
-          python scripts/release-preflight.py /tmp/playmancer-release161 --candidate-161
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release161
-      - name: Exercise Gameplay Facts on the exact 162-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "162"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release162 --candidate-162
-          python scripts/release-preflight.py /tmp/playmancer-release162 --candidate-162
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release162
-      - name: Exercise Gameplay Facts on the exact 166-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "166"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release166 --candidate-166
-          python scripts/release-preflight.py /tmp/playmancer-release166 --candidate-166
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release166
-      - name: Exercise Gameplay Facts on the exact 168-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "168"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release168 --candidate-168
-          python scripts/release-preflight.py /tmp/playmancer-release168 --candidate-168
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release168
-      - name: Exercise Gameplay Facts on the exact 171-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "171"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release171 --candidate-171
-          python scripts/release-preflight.py /tmp/playmancer-release171 --candidate-171
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release171
-      - name: Exercise Gameplay Facts on the exact 174-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "174"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release174 --candidate-174
-          python scripts/release-preflight.py /tmp/playmancer-release174 --candidate-174
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release174
-      - name: Exercise Gameplay Facts on the exact 175-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "175"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release175 --candidate-175
-          python scripts/release-preflight.py /tmp/playmancer-release175 --candidate-175
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release175
-      - name: Exercise Gameplay Facts on the exact 177-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "177"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release177 --candidate-177
-          python scripts/release-preflight.py /tmp/playmancer-release177 --candidate-177
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release177
-      - name: Exercise Gameplay Facts on the exact 178-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "178"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release178 --candidate-178
-          python scripts/release-preflight.py /tmp/playmancer-release178 --candidate-178
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release178
-      - name: Exercise Gameplay Facts on the exact 181-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "181"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release181 --candidate-181
-          python scripts/release-preflight.py /tmp/playmancer-release181 --candidate-181
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release181
-      - name: Exercise Gameplay Facts on the exact 182-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "182"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release182 --candidate-182
-          python scripts/release-preflight.py /tmp/playmancer-release182 --candidate-182
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release182
-      - name: Exercise Gameplay Facts on the exact 183-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "183"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release183 --candidate-183
-          python scripts/release-preflight.py /tmp/playmancer-release183 --candidate-183
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release183
-      - name: Exercise Gameplay Facts on the exact 185-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "185"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release185 --candidate-185
-          python scripts/release-preflight.py /tmp/playmancer-release185 --candidate-185
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release185
-      - name: Exercise Gameplay Facts on the exact 186-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "186"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release186 --candidate-186
-          python scripts/release-preflight.py /tmp/playmancer-release186 --candidate-186
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release186
-      - name: Exercise Gameplay Facts on the exact 187-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "187"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release187 --candidate-187
-          python scripts/release-preflight.py /tmp/playmancer-release187 --candidate-187
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release187
-      - name: Exercise Gameplay Facts on the exact 189-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "189"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release189 --candidate-189
-          python scripts/release-preflight.py /tmp/playmancer-release189 --candidate-189
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release189
-      - name: Exercise Gameplay Facts on the exact 190-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "190"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release190 --candidate-190
-          python scripts/release-preflight.py /tmp/playmancer-release190 --candidate-190
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release190
-      - name: Exercise Gameplay Facts on the exact 191-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "191"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release191 --candidate-191
-          python scripts/release-preflight.py /tmp/playmancer-release191 --candidate-191
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release191
-      - name: Exercise Gameplay Facts on the exact 192-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "192"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release192 --candidate-192
-          python scripts/release-preflight.py /tmp/playmancer-release192 --candidate-192
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release192
-      - name: Exercise Gameplay Facts on the exact 194-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "194"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release194 --candidate-194
-          python scripts/release-preflight.py /tmp/playmancer-release194 --candidate-194
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release194
-      - name: Exercise Gameplay Facts on the exact 195-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "195"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release195 --candidate-195
-          python scripts/release-preflight.py /tmp/playmancer-release195 --candidate-195
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release195
-      - name: Exercise Gameplay Facts on the exact 196-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "196"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release196 --candidate-196
-          python scripts/release-preflight.py /tmp/playmancer-release196 --candidate-196
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release196
-      - name: Exercise Gameplay Facts on the exact 198-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "198"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release198 --candidate-198
-          python scripts/release-preflight.py /tmp/playmancer-release198 --candidate-198
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release198
-      - name: Exercise Gameplay Facts on the exact 200-game release candidate
-        env:
-          PLAYMANCER_EXPECTED_CATALOG_COUNT: "200"
-        run: |
-          node scripts/build-release.mjs /tmp/playmancer-release200 --candidate-200
-          python scripts/release-preflight.py /tmp/playmancer-release200 --candidate-200
-          python scripts/browser-observations-acceptance.py --site /tmp/playmancer-release200
       - name: Exercise 1,000-profile synthetic catalog discovery and share restoration
         run: python scripts/browser-large-catalog-acceptance.py
       - name: Exercise bounded Gameplay Facts on the validated sparse release fixture
@@ -715,6 +114,62 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+
+  browser_history:
+    name: Historical Chromium shard ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.55.0-noble
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python -m pip install --disable-pip-version-check playwright==1.55.0
+      # Append new exact historical catalog and Gameplay Facts cases to the
+      # ordered manifest, keeping commands and environment explicit.
+      - name: Run assigned historical Chromium cases
+        run: python scripts/historical_browser_shards.py run ${{ matrix.shard }} historical-results
+      - name: Retain historical case evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-history-${{ github.sha }}-${{ matrix.shard }}
+          path: historical-results/evidence
+          include-hidden-files: true
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 14
+      - name: Retain exact-run shard receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-history-receipt-${{ github.sha }}-${{ matrix.shard }}
+          path: historical-results/receipt.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+
+  browser:
+    name: Chromium product flow
+    runs-on: ubuntu-latest
+    needs: [browser_core, browser_history]
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download historical shard receipts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: browser-history-receipt-${{ github.sha }}-*
+          path: historical-receipts
+      - name: Require all core and historical cases at the exact tested revision
+        if: always()
+        run: python3 scripts/historical_browser_shards.py gate historical-receipts ${{ needs.browser_core.result }} ${{ needs.browser_history.result }}
 
   cross_browser_http:
     name: Local HTTP multi-engine player journey

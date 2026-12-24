@@ -1,0 +1,7 @@
+# Historical browser acceptance
+
+Refs #525 and #268. The historical Chromium cases formerly executed serially in Verify now live in `scripts/historical-browser-cases.json` in original order. Each object preserves the step name, shell command and step-local environment. Add future additive catalog and exact Gameplay Facts cases here, not as serial steps in the core job. Keep current product smoke, sparse scale, Node, multi-engine, Basket and Pages gates unchanged.
+
+Four independent jobs take manifest indices modulo four. Each uses the existing Playwright image, Node and pip versions and the container's default `sh -e` semantics. A failed case stops that shard; fail-fast is disabled for the other shards. Per-case evidence is isolated under the shard artifact. The original Chromium product flow check now gates on both the core job and every exact-SHA, run-ID and manifest-digest receipt. Missing, duplicate, unexpected, incomplete or failed receipts are rejected. Successful shards from a failed-job retry can retain receipts from the same run and tested SHA; replacement artifacts use the same shard-specific name.
+
+The initial inventory was round-tripped byte-for-byte against the historical steps of master `8e03521d410c65d2fa213c586c38d32842e0f8db`: 134 cases, partitions 34/34/33/33. This is a coverage-preserving scheduling change, not measured CI latency improvement. Compare exact-head hosted critical path and runner-minutes against the serial baseline before accepting #525. Keep failure evidence and no catalog or ranking changes.
