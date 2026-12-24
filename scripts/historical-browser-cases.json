@@ -1,0 +1,806 @@
+[
+  {
+    "name": "Exercise next reviewed mixed-store release candidate and historical recovery",
+    "run": "python scripts/browser-mixed-58-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 62-game candidate and historical replay",
+    "run": "python scripts/browser-mixed-62-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 66-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-66-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 70-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-70-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 74-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-74-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 78-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-78-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 84-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-84-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 87-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-87-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 90-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-90-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 95-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-95-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 101-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-101-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 104-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-104-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 107-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-107-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 110-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-110-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 112-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-112-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 115-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-115-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 116-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-116-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 119-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-119-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 121-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-121-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 122-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-122-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 125-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-125-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 127-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-127-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise exact Cyrillic alias candidate and historical replay",
+    "run": "python scripts/browser-127-cyrillic-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 129-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-129-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 131-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-131-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 133-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-133-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 134-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-134-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 135-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-135-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 137-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-137-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 138-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-138-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 140-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-140-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 142-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-142-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 144-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-144-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 146-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-146-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 148-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-148-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 150-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-150-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 151-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-151-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 152-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-152-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 155-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-155-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 156-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-156-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 157-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-157-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 158-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-158-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 159-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-159-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 161-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-161-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 162-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-162-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 166-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-166-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 168-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-168-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 171-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-171-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 174-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-174-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 175-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-175-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 177-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-177-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 178-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-178-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 181-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-181-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 182-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-182-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 183-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-183-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 185-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-185-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 186-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-186-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 187-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-187-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 189-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-189-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 190-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-190-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 191-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-191-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 192-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-192-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 194-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-194-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 195-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-195-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 196-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-196-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 198-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-198-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise additive 200-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-200-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 58-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release58 --candidate-58\npython scripts/release-preflight.py /tmp/playmancer-release58 --candidate-58\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release58\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "58"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 62-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release62 --candidate-62\npython scripts/release-preflight.py /tmp/playmancer-release62 --candidate-62\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release62\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "62"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 66-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release66 --candidate-66\npython scripts/release-preflight.py /tmp/playmancer-release66 --candidate-66\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release66\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "66"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 70-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release70 --candidate-70\npython scripts/release-preflight.py /tmp/playmancer-release70 --candidate-70\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release70\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "70"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 74-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release74 --candidate-74\npython scripts/release-preflight.py /tmp/playmancer-release74 --candidate-74\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release74\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "74"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 78-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release78 --candidate-78\npython scripts/release-preflight.py /tmp/playmancer-release78 --candidate-78\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release78\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "78"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 84-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release84 --candidate-84\npython scripts/release-preflight.py /tmp/playmancer-release84 --candidate-84\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release84\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "84"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 87-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release87 --candidate-87\npython scripts/release-preflight.py /tmp/playmancer-release87 --candidate-87\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release87\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "87"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 90-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release90 --candidate-90\npython scripts/release-preflight.py /tmp/playmancer-release90 --candidate-90\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release90\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "90"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 95-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release95 --candidate-95\npython scripts/release-preflight.py /tmp/playmancer-release95 --candidate-95\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release95\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "95"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 101-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release101 --candidate-101\npython scripts/release-preflight.py /tmp/playmancer-release101 --candidate-101\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release101\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "101"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 104-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release104 --candidate-104\npython scripts/release-preflight.py /tmp/playmancer-release104 --candidate-104\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release104\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "104"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 107-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release107 --candidate-107\npython scripts/release-preflight.py /tmp/playmancer-release107 --candidate-107\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release107\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "107"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 110-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release110 --candidate-110\npython scripts/release-preflight.py /tmp/playmancer-release110 --candidate-110\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release110\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "110"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 112-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release112 --candidate-112\npython scripts/release-preflight.py /tmp/playmancer-release112 --candidate-112\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release112\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "112"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 115-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release115 --candidate-115\npython scripts/release-preflight.py /tmp/playmancer-release115 --candidate-115\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release115\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "115"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 116-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release116 --candidate-116\npython scripts/release-preflight.py /tmp/playmancer-release116 --candidate-116\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release116\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "116"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 119-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release119 --candidate-119\npython scripts/release-preflight.py /tmp/playmancer-release119 --candidate-119\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release119\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "119"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 121-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release121 --candidate-121\npython scripts/release-preflight.py /tmp/playmancer-release121 --candidate-121\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release121\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "121"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 122-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release122 --candidate-122\npython scripts/release-preflight.py /tmp/playmancer-release122 --candidate-122\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release122\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "122"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 125-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release125 --candidate-125\npython scripts/release-preflight.py /tmp/playmancer-release125 --candidate-125\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release125\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "125"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 127-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release127 --candidate-127\npython scripts/release-preflight.py /tmp/playmancer-release127 --candidate-127\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release127\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "127"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact Cyrillic alias candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release127-cyrillic --candidate-127-cyrillic\npython scripts/release-preflight.py /tmp/playmancer-release127-cyrillic --candidate-127-cyrillic\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release127-cyrillic\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "127"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 129-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release129 --candidate-129\npython scripts/release-preflight.py /tmp/playmancer-release129 --candidate-129\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release129\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "129"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 131-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release131 --candidate-131\npython scripts/release-preflight.py /tmp/playmancer-release131 --candidate-131\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release131\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "131"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 133-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release133 --candidate-133\npython scripts/release-preflight.py /tmp/playmancer-release133 --candidate-133\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release133\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "133"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 134-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release134 --candidate-134\npython scripts/release-preflight.py /tmp/playmancer-release134 --candidate-134\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release134\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "134"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 135-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release135 --candidate-135\npython scripts/release-preflight.py /tmp/playmancer-release135 --candidate-135\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release135\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "135"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 137-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release137 --candidate-137\npython scripts/release-preflight.py /tmp/playmancer-release137 --candidate-137\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release137\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "137"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 138-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release138 --candidate-138\npython scripts/release-preflight.py /tmp/playmancer-release138 --candidate-138\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release138\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "138"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 140-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release140 --candidate-140\npython scripts/release-preflight.py /tmp/playmancer-release140 --candidate-140\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release140\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "140"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 142-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release142 --candidate-142\npython scripts/release-preflight.py /tmp/playmancer-release142 --candidate-142\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release142\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "142"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 144-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release144 --candidate-144\npython scripts/release-preflight.py /tmp/playmancer-release144 --candidate-144\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release144\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "144"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 146-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release146 --candidate-146\npython scripts/release-preflight.py /tmp/playmancer-release146 --candidate-146\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release146\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "146"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 148-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release148 --candidate-148\npython scripts/release-preflight.py /tmp/playmancer-release148 --candidate-148\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release148\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "148"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 150-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release150 --candidate-150\npython scripts/release-preflight.py /tmp/playmancer-release150 --candidate-150\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release150\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "150"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 151-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release151 --candidate-151\npython scripts/release-preflight.py /tmp/playmancer-release151 --candidate-151\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release151\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "151"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 152-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release152 --candidate-152\npython scripts/release-preflight.py /tmp/playmancer-release152 --candidate-152\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release152\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "152"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 155-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release155 --candidate-155\npython scripts/release-preflight.py /tmp/playmancer-release155 --candidate-155\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release155\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "155"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 156-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release156 --candidate-156\npython scripts/release-preflight.py /tmp/playmancer-release156 --candidate-156\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release156\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "156"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 157-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release157 --candidate-157\npython scripts/release-preflight.py /tmp/playmancer-release157 --candidate-157\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release157\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "157"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 158-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release158 --candidate-158\npython scripts/release-preflight.py /tmp/playmancer-release158 --candidate-158\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release158\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "158"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 159-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release159 --candidate-159\npython scripts/release-preflight.py /tmp/playmancer-release159 --candidate-159\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release159\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "159"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 161-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release161 --candidate-161\npython scripts/release-preflight.py /tmp/playmancer-release161 --candidate-161\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release161\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "161"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 162-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release162 --candidate-162\npython scripts/release-preflight.py /tmp/playmancer-release162 --candidate-162\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release162\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "162"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 166-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release166 --candidate-166\npython scripts/release-preflight.py /tmp/playmancer-release166 --candidate-166\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release166\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "166"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 168-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release168 --candidate-168\npython scripts/release-preflight.py /tmp/playmancer-release168 --candidate-168\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release168\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "168"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 171-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release171 --candidate-171\npython scripts/release-preflight.py /tmp/playmancer-release171 --candidate-171\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release171\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "171"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 174-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release174 --candidate-174\npython scripts/release-preflight.py /tmp/playmancer-release174 --candidate-174\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release174\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "174"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 175-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release175 --candidate-175\npython scripts/release-preflight.py /tmp/playmancer-release175 --candidate-175\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release175\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "175"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 177-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release177 --candidate-177\npython scripts/release-preflight.py /tmp/playmancer-release177 --candidate-177\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release177\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "177"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 178-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release178 --candidate-178\npython scripts/release-preflight.py /tmp/playmancer-release178 --candidate-178\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release178\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "178"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 181-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release181 --candidate-181\npython scripts/release-preflight.py /tmp/playmancer-release181 --candidate-181\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release181\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "181"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 182-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release182 --candidate-182\npython scripts/release-preflight.py /tmp/playmancer-release182 --candidate-182\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release182\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "182"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 183-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release183 --candidate-183\npython scripts/release-preflight.py /tmp/playmancer-release183 --candidate-183\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release183\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "183"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 185-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release185 --candidate-185\npython scripts/release-preflight.py /tmp/playmancer-release185 --candidate-185\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release185\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "185"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 186-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release186 --candidate-186\npython scripts/release-preflight.py /tmp/playmancer-release186 --candidate-186\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release186\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "186"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 187-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release187 --candidate-187\npython scripts/release-preflight.py /tmp/playmancer-release187 --candidate-187\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release187\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "187"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 189-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release189 --candidate-189\npython scripts/release-preflight.py /tmp/playmancer-release189 --candidate-189\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release189\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "189"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 190-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release190 --candidate-190\npython scripts/release-preflight.py /tmp/playmancer-release190 --candidate-190\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release190\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "190"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 191-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release191 --candidate-191\npython scripts/release-preflight.py /tmp/playmancer-release191 --candidate-191\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release191\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "191"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 192-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release192 --candidate-192\npython scripts/release-preflight.py /tmp/playmancer-release192 --candidate-192\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release192\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "192"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 194-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release194 --candidate-194\npython scripts/release-preflight.py /tmp/playmancer-release194 --candidate-194\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release194\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "194"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 195-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release195 --candidate-195\npython scripts/release-preflight.py /tmp/playmancer-release195 --candidate-195\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release195\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "195"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 196-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release196 --candidate-196\npython scripts/release-preflight.py /tmp/playmancer-release196 --candidate-196\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release196\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "196"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 198-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release198 --candidate-198\npython scripts/release-preflight.py /tmp/playmancer-release198 --candidate-198\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release198\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "198"
+    }
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 200-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release200 --candidate-200\npython scripts/release-preflight.py /tmp/playmancer-release200 --candidate-200\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release200\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "200"
+    }
+  }
+]
