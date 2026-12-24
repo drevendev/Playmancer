@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-201-2026-12-24",
+  "reviewedAt": "2026-12-24",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q5766",
+        "reference": "https://www.wikidata.org/wiki/Q5766",
+        "redirectQids": [
+          "Q130720448",
+          "Q130731809"
+        ]
+      },
+      "name": "VVVVVV",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/70300",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "70300",
+          "url": "https://store.steampowered.com/app/70300"
+        },
+        {
+          "store": "itch",
+          "id": "terrycavanagh.itch.io/vvvvvv",
+          "url": "https://terrycavanagh.itch.io/vvvvvv"
+        }
+      ]
+    }
+  ]
+}
