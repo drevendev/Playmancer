@@ -78,15 +78,15 @@ test('main entry is explicit, isolated and does not replace basket share state',
   assert.throws(() => linkObservationExplorer(marker+marker));
 });
 
-test('189, 190, 191, 192, 194, 195, 196, 198, 200 and 201 release explorers omit build-only bindings and keep the exact runtime model and link semantics', async () => {
-  for (const count of [189, 190, 191, 192, 194, 195, 196, 198, 200, 201]) {
+test('189, 190, 191, 192, 194, 195, 196, 198, 200, 201 and 203 release explorers omit build-only bindings and keep the exact runtime model and link semantics', async () => {
+  for (const count of [189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203]) {
     const bytes = await readFile(join(root, `examples/catalog.multistore-${count}.real.json`));
     const input = JSON.parse(bytes);
     const model = await readReleaseObservations(root, input, bytes);
     const page = await buildObservationPage(root, input, bytes, revision);
     assert.ok(Buffer.byteLength(page) < 100000);
     assert.equal(page, await buildObservationPage(root, input, bytes, revision));
-    assert.doesNotMatch(page, /\b(?:prepareObservations|REVIEWED_CATALOG_SHA|CATALOG_190_SHA|CATALOG_191_SHA|CATALOG_192_SHA|CATALOG_194_SHA|CATALOG_195_SHA|CATALOG_196_SHA|CATALOG_198_SHA|CATALOG_200_SHA|CATALOG_201_SHA)\b/);
+    assert.doesNotMatch(page, /\b(?:prepareObservations|REVIEWED_CATALOG_SHA|CATALOG_190_SHA|CATALOG_191_SHA|CATALOG_192_SHA|CATALOG_194_SHA|CATALOG_195_SHA|CATALOG_196_SHA|CATALOG_198_SHA|CATALOG_200_SHA|CATALOG_201_SHA|CATALOG_203_SHA)\b/);
     const embedded = JSON.parse(page.match(/^const OBSERVATION_DATA = (.+);$/m)[1]);
     assert.deepEqual(embedded, model);
     assert.equal(embedded.games.length, count);
@@ -94,7 +94,7 @@ test('189, 190, 191, 192, 194, 195, 196, 198, 200 and 201 release explorers omit
     assert.equal(embedded.factCount, 122);
     const core = page.match(/<script type="module">\n([\s\S]*?)\nconst OBSERVATION_DATA = /)[1];
     const runtime = runInNewContext(core + '\n({ compareObservations, searchObservations, encodeObservationState, decodeObservationState })');
-    const late = count === 201 ? model.games.find(game => game.name === 'VVVVVV') : count === 200 ? model.games.find(game => game.name === 'Endless Sky') : count === 198 ? model.games.find(game => game.name === 'Democracy 3: Africa') : count === 196 ? model.games.find(game => game.name === 'Luck be a Landlord') : count === 195 ? model.games.find(game => game.name === 'Triple Town') : count === 194 ? model.games.find(game => game.name === 'Spirit Crossing') : count === 192 ? model.games.find(game => game.name === 'Lake') : count === 191 ? model.games.find(game => game.name === 'Road Not Taken') : count === 190 ? model.games.find(game => game.name === 'Balatro') :
+    const late = count === 203 ? model.games.find(game => game.name === 'Oxygen Not Included') : count === 201 ? model.games.find(game => game.name === 'VVVVVV') : count === 200 ? model.games.find(game => game.name === 'Endless Sky') : count === 198 ? model.games.find(game => game.name === 'Democracy 3: Africa') : count === 196 ? model.games.find(game => game.name === 'Luck be a Landlord') : count === 195 ? model.games.find(game => game.name === 'Triple Town') : count === 194 ? model.games.find(game => game.name === 'Spirit Crossing') : count === 192 ? model.games.find(game => game.name === 'Lake') : count === 191 ? model.games.find(game => game.name === 'Road Not Taken') : count === 190 ? model.games.find(game => game.name === 'Balatro') :
       model.games.findLast(game => game.coverage === 'unknown');
     assert.ok(late && late.coverage === 'unknown');
     const observed = model.games.find(game => game.coverage === 'partial');
