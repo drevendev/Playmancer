@@ -850,5 +850,17 @@
     "env": {
       "PLAYMANCER_EXPECTED_CATALOG_COUNT": "206"
     }
+  },
+  {
+    "name": "Exercise additive 207-game catalog candidate and historical replay",
+    "run": "python scripts/browser-mixed-207-acceptance.py",
+    "env": {}
+  },
+  {
+    "name": "Exercise Gameplay Facts on the exact 207-game release candidate",
+    "run": "node scripts/build-release.mjs /tmp/playmancer-release207 --candidate-207\npython scripts/release-preflight.py /tmp/playmancer-release207 --candidate-207\npython scripts/browser-observations-acceptance.py --site /tmp/playmancer-release207\n",
+    "env": {
+      "PLAYMANCER_EXPECTED_CATALOG_COUNT": "207"
+    }
   }
 ]
