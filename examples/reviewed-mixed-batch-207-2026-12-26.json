@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-207-2026-12-26",
+  "reviewedAt": "2026-12-26",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q23947160",
+        "reference": "https://www.wikidata.org/wiki/Q23947160",
+        "redirectQids": []
+      },
+      "name": "Pyre",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/462770",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "supergiant-games.itch.io/pyre",
+          "url": "https://supergiant-games.itch.io/pyre"
+        },
+        {
+          "store": "steam",
+          "id": "462770",
+          "url": "https://store.steampowered.com/app/462770"
+        }
+      ]
+    }
+  ]
+}
