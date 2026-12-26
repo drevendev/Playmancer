@@ -177,6 +177,7 @@ test("fixed fictional inline pilot policy preserves source, worker and explicit 
       "multi-store-identity-candidate-200-2026-12-23", "multi-store-identity-candidate-200-2026-12-23-future",
       "multi-store-identity-candidate-201-2026-12-24", "multi-store-identity-candidate-201-2026-12-24-future",
       "multi-store-identity-candidate-203-2026-12-24", "multi-store-identity-candidate-203-2026-12-24-future",
+      "multi-store-identity-candidate-204-2026-12-26", "multi-store-identity-candidate-204-2026-12-26-future",
       "multi-store-identity-candidate-111-2026-12-02", "unreviewed-custom",
     ]) {
       assert.equal(explicit(id), reviewedPilot(id), id);
@@ -285,6 +286,8 @@ test("fixed fictional inline pilot policy preserves source, worker and explicit 
     assert.equal(workerPolicy("multi-store-identity-candidate-201-2026-12-24-future"), false);
     assert.equal(workerPolicy("multi-store-identity-candidate-203-2026-12-24"), true);
     assert.equal(workerPolicy("multi-store-identity-candidate-203-2026-12-24-future"), false);
+    assert.equal(workerPolicy("multi-store-identity-candidate-204-2026-12-26"), true);
+    assert.equal(workerPolicy("multi-store-identity-candidate-204-2026-12-26-future"), false);
     assert.equal(workerPolicy("multi-store-identity-alias-enrichment-127-2026-12-05-future"), false);
     assert.equal(workerPolicy("multi-store-identity-candidate-117-2026-12-03"), false);
     assert.equal(workerPolicy("multi-store-identity-candidate-114-2026-12-03"), false);
