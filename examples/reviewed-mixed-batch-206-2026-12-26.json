@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-206-2026-12-26",
+  "reviewedAt": "2026-12-26",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q810662",
+        "reference": "https://www.wikidata.org/wiki/Q810662",
+        "redirectQids": []
+      },
+      "name": "Bastion",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/107100",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "supergiant-games.itch.io/bastion",
+          "url": "https://supergiant-games.itch.io/bastion"
+        },
+        {
+          "store": "steam",
+          "id": "107100",
+          "url": "https://store.steampowered.com/app/107100"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q13417084",
+        "reference": "https://www.wikidata.org/wiki/Q13417084",
+        "redirectQids": []
+      },
+      "name": "Transistor",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/237930",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "supergiant-games.itch.io/transistor",
+          "url": "https://supergiant-games.itch.io/transistor"
+        },
+        {
+          "store": "steam",
+          "id": "237930",
+          "url": "https://store.steampowered.com/app/237930"
+        }
+      ]
+    }
+  ]
+}
