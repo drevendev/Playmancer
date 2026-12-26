@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-204-2026-12-26",
+  "reviewedAt": "2026-12-26",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q16267847",
+        "reference": "https://www.wikidata.org/wiki/Q16267847",
+        "redirectQids": []
+      },
+      "name": "Invisible, Inc.",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/243970",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "243970",
+          "url": "https://store.steampowered.com/app/243970"
+        }
+      ]
+    }
+  ]
+}
