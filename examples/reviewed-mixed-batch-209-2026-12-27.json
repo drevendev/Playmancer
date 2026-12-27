@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-209-2026-12-27",
+  "reviewedAt": "2026-12-27",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q122383997",
+        "reference": "https://www.wikidata.org/wiki/Q122383997",
+        "redirectQids": []
+      },
+      "name": "Knights of Honor II: Sovereign",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/736820",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "736820",
+          "url": "https://store.steampowered.com/app/736820"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Knights of Honor 2: Sovereign",
+          "reference": "https://www.wikidata.org/wiki/Q122383997"
+        }
+      ]
+    }
+  ]
+}
