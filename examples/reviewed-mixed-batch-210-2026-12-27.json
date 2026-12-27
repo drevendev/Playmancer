@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-210-2026-12-27",
+  "reviewedAt": "2026-12-27",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q258530",
+        "reference": "https://www.wikidata.org/wiki/Q258530",
+        "redirectQids": []
+      },
+      "name": "Knights of Honor",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/25830",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "25830",
+          "url": "https://store.steampowered.com/app/25830"
+        }
+      ]
+    }
+  ]
+}
