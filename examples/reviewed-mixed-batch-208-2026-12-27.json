@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-208-2026-12-27",
+  "reviewedAt": "2026-12-27",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q2377",
+        "reference": "https://www.wikidata.org/wiki/Q2377",
+        "redirectQids": [
+          "Q116770418"
+        ]
+      },
+      "name": "Sid Meier's Civilization IV",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/3900",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "3900",
+          "url": "https://store.steampowered.com/app/3900"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Civilization IV",
+          "reference": "https://www.wikidata.org/wiki/Q2377"
+        }
+      ]
+    }
+  ]
+}
