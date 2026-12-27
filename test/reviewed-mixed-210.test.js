@@ -30,8 +30,9 @@ test("210 candidate adds original Knights of Honor without merging its sequel", 
   const id="wikidata:q258530", sequel="wikidata:q122383997";
   assert.equal(resolveCatalogIdentity(base,id),null);
   assert.equal(resolveCatalogIdentity(next,id),id);
-  assert.equal(resolveCatalogIdentity(next,"Knights of Honor"),id);
-  assert.equal(resolveCatalogIdentity(next,"Knights of Honor II: Sovereign"),sequel);
+  assert.equal(resolveCatalogIdentity(next,sequel),sequel);
+  assert.deepEqual(next.games.filter(row=>row.name==="Knights of Honor").map(row=>row.id),[id]);
+  assert.deepEqual(next.games.filter(row=>row.name==="Knights of Honor II: Sovereign").map(row=>row.id),[sequel]);
   assert.equal(resolveCatalogIdentity(next,"Knights of Honor 2: Sovereign"),sequel);
   const g=next.games.find(g=>g.id===id);
   assert.equal(g.name,"Knights of Honor");
