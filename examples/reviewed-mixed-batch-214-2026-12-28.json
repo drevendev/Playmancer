@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-214-2026-12-28",
+  "reviewedAt": "2026-12-28",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q63464105",
+        "reference": "https://www.wikidata.org/wiki/Q63464105",
+        "redirectQids": []
+      },
+      "name": "Age of Empires III: Definitive Edition",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/933110",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "933110",
+          "url": "https://store.steampowered.com/app/933110"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Age of Empires 3: Definitive Edition",
+          "reference": "https://www.wikidata.org/wiki/Q63464105"
+        },
+        {
+          "name": "AoE3DE",
+          "reference": "https://www.wikidata.org/wiki/Q63464105"
+        }
+      ]
+    }
+  ]
+}
