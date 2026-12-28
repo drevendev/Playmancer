@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-213-2026-12-28",
+  "reviewedAt": "2026-12-28",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q63463133",
+        "reference": "https://www.wikidata.org/wiki/Q63463133",
+        "redirectQids": []
+      },
+      "name": "Age of Empires II: Definitive Edition",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/813780",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "813780",
+          "url": "https://store.steampowered.com/app/813780"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Age of Empires 2: Definitive Edition",
+          "reference": "https://www.wikidata.org/wiki/Q63463133"
+        },
+        {
+          "name": "AoE2DE",
+          "reference": "https://www.wikidata.org/wiki/Q63463133"
+        }
+      ]
+    }
+  ]
+}
