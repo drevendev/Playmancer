@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-212-2026-12-28",
+  "reviewedAt": "2026-12-28",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q2374",
+        "reference": "https://www.wikidata.org/wiki/Q2374",
+        "redirectQids": []
+      },
+      "name": "Sid Meier's Civilization III",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/3910",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "3910",
+          "url": "https://store.steampowered.com/app/3910"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Civilization III",
+          "reference": "https://www.wikidata.org/wiki/Q2374"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q279744",
+        "reference": "https://www.wikidata.org/wiki/Q279744",
+        "redirectQids": []
+      },
+      "name": "Half-Life",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/70",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "70",
+          "url": "https://store.steampowered.com/app/70"
+        }
+      ]
+    }
+  ]
+}
