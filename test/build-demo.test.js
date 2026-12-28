@@ -185,6 +185,7 @@ test("fixed fictional inline pilot policy preserves source, worker and explicit 
       "multi-store-identity-candidate-210-2026-12-27", "multi-store-identity-candidate-210-2026-12-27-future",
       "multi-store-identity-candidate-212-2026-12-28", "multi-store-identity-candidate-212-2026-12-28-future",
       "multi-store-identity-candidate-213-2026-12-28", "multi-store-identity-candidate-213-2026-12-28-future",
+      "multi-store-identity-candidate-214-2026-12-28", "multi-store-identity-candidate-214-2026-12-28-future",
       "multi-store-identity-candidate-111-2026-12-02", "unreviewed-custom",
     ]) {
       assert.equal(explicit(id), reviewedPilot(id), id);
@@ -301,6 +302,7 @@ test("fixed fictional inline pilot policy preserves source, worker and explicit 
     assert.equal(workerPolicy("multi-store-identity-candidate-210-2026-12-27"), true);
     assert.equal(workerPolicy("multi-store-identity-candidate-212-2026-12-28"), true);
     assert.equal(workerPolicy("multi-store-identity-candidate-213-2026-12-28"), true);
+    assert.equal(workerPolicy("multi-store-identity-candidate-214-2026-12-28"), true);
     assert.equal(workerPolicy("multi-store-identity-candidate-204-2026-12-26-future"), false);
     assert.equal(workerPolicy("multi-store-identity-candidate-206-2026-12-26-future"), false);
     assert.equal(workerPolicy("multi-store-identity-candidate-207-2026-12-26-future"), false);
@@ -309,6 +311,7 @@ test("fixed fictional inline pilot policy preserves source, worker and explicit 
     assert.equal(workerPolicy("multi-store-identity-candidate-210-2026-12-27-future"), false);
     assert.equal(workerPolicy("multi-store-identity-candidate-212-2026-12-28-future"), false);
     assert.equal(workerPolicy("multi-store-identity-candidate-213-2026-12-28-future"), false);
+    assert.equal(workerPolicy("multi-store-identity-candidate-214-2026-12-28-future"), false);
     assert.equal(workerPolicy("multi-store-identity-alias-enrichment-127-2026-12-05-future"), false);
     assert.equal(workerPolicy("multi-store-identity-candidate-117-2026-12-03"), false);
     assert.equal(workerPolicy("multi-store-identity-candidate-114-2026-12-03"), false);
