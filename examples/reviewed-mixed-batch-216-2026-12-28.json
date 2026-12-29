@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-216-2026-12-28",
+  "reviewedAt": "2026-12-28",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q55154676",
+        "reference": "https://www.wikidata.org/wiki/Q55154676",
+        "redirectQids": []
+      },
+      "name": "Age of Empires IV",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1466860",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1466860",
+          "url": "https://store.steampowered.com/app/1466860"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Age of Empires 4",
+          "reference": "https://www.wikidata.org/wiki/Q55154676"
+        },
+        {
+          "name": "AoE 4",
+          "reference": "https://www.wikidata.org/wiki/Q55154676"
+        },
+        {
+          "name": "Age of Empires IV: Anniversary Edition",
+          "reference": "https://store.steampowered.com/app/1466860"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q114858023",
+        "reference": "https://www.wikidata.org/wiki/Q114858023",
+        "redirectQids": []
+      },
+      "name": "Age of Mythology: Retold",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1934680",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1934680",
+          "url": "https://store.steampowered.com/app/1934680"
+        }
+      ],
+      "reviewedAliases": [
+        {
+          "name": "Age of Mythology Retold",
+          "reference": "https://www.wikidata.org/wiki/Q114858023"
+        },
+        {
+          "name": "AoMR",
+          "reference": "https://www.wikidata.org/wiki/Q114858023"
+        }
+      ]
+    }
+  ]
+}
