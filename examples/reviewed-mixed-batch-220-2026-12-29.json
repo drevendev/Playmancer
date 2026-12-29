@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-220-2026-12-29",
+  "reviewedAt": "2026-12-29",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "github",
+        "id": "cleverraven/cataclysm-dda",
+        "reference": "https://github.com/CleverRaven/Cataclysm-DDA",
+        "redirectQids": []
+      },
+      "name": "Cataclysm: Dark Days Ahead",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/2330750",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "2330750",
+          "url": "https://store.steampowered.com/app/2330750"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "github",
+        "id": "vittorioromeo/ssvopenhexagon",
+        "reference": "https://github.com/vittorioromeo/SSVOpenHexagon",
+        "redirectQids": []
+      },
+      "name": "Open Hexagon",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1358090",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1358090",
+          "url": "https://store.steampowered.com/app/1358090"
+        },
+        {
+          "store": "itch",
+          "id": "vittorioromeo.itch.io/open-hexagon",
+          "url": "https://vittorioromeo.itch.io/open-hexagon"
+        }
+      ]
+    }
+  ]
+}
