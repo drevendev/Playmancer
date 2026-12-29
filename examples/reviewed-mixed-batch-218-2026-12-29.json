@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-218-2026-12-29",
+  "reviewedAt": "2026-12-29",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q16267631",
+        "reference": "https://www.wikidata.org/wiki/Q16267631",
+        "redirectQids": [
+          "Q130720556"
+        ]
+      },
+      "name": "The Binding of Isaac: Rebirth",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/250900",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "250900",
+          "url": "https://store.steampowered.com/app/250900"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q23759338",
+        "reference": "https://www.wikidata.org/wiki/Q23759338",
+        "redirectQids": [
+          "Q23897982"
+        ]
+      },
+      "name": "Enter the Gungeon",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/311690",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "311690",
+          "url": "https://store.steampowered.com/app/311690"
+        }
+      ]
+    }
+  ]
+}
