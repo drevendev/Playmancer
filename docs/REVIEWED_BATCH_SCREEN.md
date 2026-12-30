@@ -1,6 +1,8 @@
 # Offline reviewed-batch screening
 
-Refs #268. Before constructing a new immutable catalog, screen a bounded batch of
+Refs #268. For new idle games, start with [IncrementalDB discovery and release checks](INCREMENTALDB.md).
+
+Before constructing a new immutable catalog, screen a bounded batch of
 already reviewed factual identity/store receipts:
 
 ```sh

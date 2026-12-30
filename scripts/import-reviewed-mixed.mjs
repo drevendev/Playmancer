@@ -44,6 +44,12 @@ function identityOf(identity) {
       identity.reference.toLowerCase() === "https://github.com/" + identity.id &&
       identity.redirectQids.length === 0)
     return "github:" + identity.id.replace("/", ".");
+  // An IncrementalDB page supplies a discovery key, never proof of a release.
+  if (identity.provider === "incrementaldb" && typeof identity.id === "string" &&
+      /^-?[a-z0-9][a-z0-9_-]{0,159}$/.test(identity.id) &&
+      identity.reference === "https://www.incrementaldb.com/game/" + identity.id &&
+      identity.redirectQids.length === 0)
+    return "incrementaldb:game." + identity.id;
   throw new Error("Invalid canonical identity receipt");
 }
 function canonicalStore(entry) {
@@ -88,6 +94,9 @@ export function appendReviewedMixedStore(base, batch) {
     const stores = row.stores.map(canonicalStore).sort((a, b) => compare(a.store, b.store));
     if (new Set(stores.map(store => store.store)).size !== stores.length)
       throw new Error("Duplicate store receipt");
+    const fromIncrementalDB = row.identity.provider === "incrementaldb";
+    if (fromIncrementalDB && !stores.some(store => store.url === release))
+      throw new Error("IncrementalDB requires a reviewed storefront as release evidence");
     // An optional receipt extension leaves all legacy v1 outputs byte-identical.
     // Reviewers must attest the title on a source already tied to this identity.
     let aliases = [];
@@ -95,7 +104,8 @@ export function appendReviewedMixedStore(base, batch) {
       if (!Array.isArray(row.reviewedAliases) || row.reviewedAliases.length < 1 ||
           row.reviewedAliases.length > 8)
         throw new Error("Invalid reviewed alias list");
-      const references = new Set([row.identity.reference, release, ...stores.map(store => store.url)]);
+      const references = new Set([release, ...stores.map(store => store.url)]);
+      if (!fromIncrementalDB) references.add(row.identity.reference);
       aliases = Array.from(row.reviewedAliases, alias => {
         record(alias, ["name", "reference"], "alias receipt");
         if (typeof alias.name !== "string" || !alias.name.trim() ||
@@ -117,7 +127,9 @@ export function appendReviewedMixedStore(base, batch) {
     ];
     const sourceId = "reviewed-mixed-" + batch.snapshotId + "-" + id.replace(":", "-");
     const attribution = [
-      "Identity/title: " + row.identity.reference + (row.identity.provider === "wikidata" ? " (Wikidata CC0)" : " (developer project)"),
+      fromIncrementalDB
+        ? "Discovery: " + row.identity.reference + " (IncrementalDB); identity/title: " + release
+        : "Identity/title: " + row.identity.reference + (row.identity.provider === "wikidata" ? " (Wikidata CC0)" : " (developer project)"),
       ...redirects.map(qid => "Reviewed redirect: https://www.wikidata.org/wiki/" + qid),
       "Base-game release: " + release,
       ...stores.map(store => store.store + " identifier/link: " + store.url),
