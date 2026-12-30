@@ -214,7 +214,8 @@ function renderCatalogReceipts() {
       ["multi-store-identity-candidate-220-2026-12-29",["220-game expansion receipts","docs/REVIEWED_MIXED_220.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-220-2026-12-29.json"]],
       ["multi-store-identity-candidate-221-2026-12-29",["221-game expansion receipts","docs/REVIEWED_MIXED_221.md"],["One additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-221-2026-12-29.json"]],
       ["multi-store-identity-candidate-223-2026-12-30",["223-game expansion receipts","docs/REVIEWED_MIXED_223.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-223-2026-12-30.json"]],
-      ["multi-store-identity-candidate-225-2026-12-30",["225-game expansion receipts","docs/REAL_EXPANSION_225.md"]]
+      ["multi-store-identity-candidate-225-2026-12-30",["225-game expansion receipts","docs/REAL_EXPANSION_225.md"]],
+      ["multi-store-identity-candidate-235-2026-12-30",["235-game expansion receipts","docs/REVIEWED_MIXED_235.md"],["Ten additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-235-2026-12-30.json"]]
     ],
     "suffix": [["Dreven Games storefronts","docs/STOREFRONTS.md"]]
   };
@@ -251,6 +252,16 @@ function renderBasketEvidence(game) {
     ["wikidata-cc0-multi-store-genre-pilot-51-2026-11-25", "examples/reviewed-steam-batch-2026-11-25.json"],
   ]).get(game.sourceId);
   const mixedReceipt = new Map([
+    ["reviewed-mixed-multi-store-identity-candidate-235-2026-12-30-incrementaldb-game.antimatter-dimensions", { identity: "https://www.incrementaldb.com/game/antimatter-dimensions", release: "https://store.steampowered.com/app/1399720", wikidata: false, identityLabel: "Inspect IncrementalDB identity", receipt: "examples/reviewed-mixed-batch-235-2026-12-30.json" }],
+    ["reviewed-mixed-multi-store-identity-candidate-235-2026-12-30-incrementaldb-game.auris-promotion", { identity: "https://www.incrementaldb.com/game/auris-promotion", release: "https://koreanois.itch.io/auris-promotion", wikidata: false, identityLabel: "Inspect IncrementalDB identity", receipt: "examples/reviewed-mixed-batch-235-2026-12-30.json" }],
+    ["reviewed-mixed-multi-store-identity-candidate-235-2026-12-30-incrementaldb-game.cookie-clicker", { identity: "https://www.incrementaldb.com/game/cookie-clicker", release: "https://store.steampowered.com/app/1454400", wikidata: false, identityLabel: "Inspect IncrementalDB identity", receipt: "examples/reviewed-mixed-batch-235-2026-12-30.json" }],
+    ["reviewed-mixed-multi-store-identity-candidate-235-2026-12-30-incrementaldb-game.leaf-blower-revolution", { identity: "https://www.incrementaldb.com/game/leaf-blower-revolution", release: "https://store.steampowered.com/app/1468260", wikidata: false, identityLabel: "Inspect IncrementalDB identity", receipt: "examples/reviewed-mixed-batch-235-2026-12-30.json" }],
+    ["reviewed-mixed-multi-store-identity-candidate-235-2026-12-30-incrementaldb-game.ngu-idle", { identity: "https://www.incrementaldb.com/game/ngu-idle", release: "https://store.steampowered.com/app/1147690", wikidata: false, identityLabel: "Inspect IncrementalDB identity", receipt: "examples/reviewed-mixed-batch-235-2026-12-30.json" }],
+    ["reviewed-mixed-multi-store-identity-candidate-235-2026-12-30-incrementaldb-game.pixelgrab", { identity: "https://www.incrementaldb.com/game/pixelgrab", release: "https://mirakos.itch.io/pixelgrab", wikidata: false, identityLabel: "Inspect IncrementalDB identity", receipt: "examples/reviewed-mixed-batch-235-2026-12-30.json" }],
+    ["reviewed-mixed-multi-store-identity-candidate-235-2026-12-30-incrementaldb-game.purrgatory", { identity: "https://www.incrementaldb.com/game/purrgatory", release: "https://ducktourage.itch.io/purrgatory", wikidata: false, identityLabel: "Inspect IncrementalDB identity", receipt: "examples/reviewed-mixed-batch-235-2026-12-30.json" }],
+    ["reviewed-mixed-multi-store-identity-candidate-235-2026-12-30-incrementaldb-game.stockedup-farm", { identity: "https://www.incrementaldb.com/game/stockedup-farm", release: "https://boxdudestudio.itch.io/stockedup-farm", wikidata: false, identityLabel: "Inspect IncrementalDB identity", receipt: "examples/reviewed-mixed-batch-235-2026-12-30.json" }],
+    ["reviewed-mixed-multi-store-identity-candidate-235-2026-12-30-incrementaldb-game.tiny-idle-reborn", { identity: "https://www.incrementaldb.com/game/tiny-idle-reborn", release: "https://runthemc.itch.io/tiny-idle-reborn", wikidata: false, identityLabel: "Inspect IncrementalDB identity", receipt: "examples/reviewed-mixed-batch-235-2026-12-30.json" }],
+    ["reviewed-mixed-multi-store-identity-candidate-235-2026-12-30-incrementaldb-game.trimps", { identity: "https://www.incrementaldb.com/game/trimps", release: "https://store.steampowered.com/app/1877960", wikidata: false, identityLabel: "Inspect IncrementalDB identity", receipt: "examples/reviewed-mixed-batch-235-2026-12-30.json" }],
     ["reviewed-mixed-multi-store-identity-candidate-134-2026-12-06-wikidata-q6392377", { identity: "https://www.wikidata.org/wiki/Q6392377", release: "https://store.steampowered.com/app/231200", wikidata: true, receipt: "examples/reviewed-mixed-batch-134-2026-12-06.json" }],
     ["reviewed-mixed-multi-store-identity-candidate-135-2026-12-07-wikidata-q64845244", { identity: "https://www.wikidata.org/wiki/Q64845244", release: "https://store.steampowered.com/app/774201", wikidata: true, receipt: "examples/reviewed-mixed-batch-135-2026-12-07.json" }],
     ["reviewed-mixed-multi-store-identity-candidate-137-2026-12-07-wikidata-q66759545", { identity: "https://www.wikidata.org/wiki/Q66759545", release: "https://store.steampowered.com/app/963000", wikidata: true, receipt: "examples/reviewed-mixed-batch-137-2026-12-07.json" }],
@@ -461,7 +472,7 @@ function renderBasketEvidence(game) {
   };
   if (validQid) addSource("Inspect Wikidata item", `https://www.wikidata.org/wiki/${wikidataQid}`);
   if (mixedReceipt) {
-    addSource(mixedReceipt.wikidata ? "Inspect Wikidata item" : "Inspect developer project", mixedReceipt.identity);
+    addSource(mixedReceipt.identityLabel ?? (mixedReceipt.wikidata ? "Inspect Wikidata item" : "Inspect developer project"), mixedReceipt.identity);
     if (mixedReceipt.release !== mixedReceipt.identity) addSource("Inspect release evidence", mixedReceipt.release);
     addSource("Inspect reviewed mixed-store receipts", catalogReceiptBase() + (mixedReceipt.receipt ?? "examples/reviewed-mixed-batch-2026-11-26.json"));
     if (mixedReceipt.priorReceipt) addSource("Inspect original storefront receipt", catalogReceiptBase() + mixedReceipt.priorReceipt);
