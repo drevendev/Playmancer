@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-235-2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "antimatter-dimensions",
+        "reference": "https://www.incrementaldb.com/game/antimatter-dimensions",
+        "redirectQids": []
+      },
+      "name": "Antimatter Dimensions",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1399720",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "kajfosz.antimatterdimensions",
+          "url": "https://play.google.com/store/apps/details?id=kajfosz.antimatterdimensions"
+        },
+        {
+          "store": "steam",
+          "id": "1399720",
+          "url": "https://store.steampowered.com/app/1399720"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "auris-promotion",
+        "reference": "https://www.incrementaldb.com/game/auris-promotion",
+        "redirectQids": []
+      },
+      "name": "Auri's Promotion",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://koreanois.itch.io/auris-promotion",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "koreanois.itch.io/auris-promotion",
+          "url": "https://koreanois.itch.io/auris-promotion"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "cookie-clicker",
+        "reference": "https://www.incrementaldb.com/game/cookie-clicker",
+        "redirectQids": []
+      },
+      "name": "Cookie Clicker",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1454400",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "org.dashnet.cookieclicker",
+          "url": "https://play.google.com/store/apps/details?id=org.dashnet.cookieclicker"
+        },
+        {
+          "store": "steam",
+          "id": "1454400",
+          "url": "https://store.steampowered.com/app/1454400"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "leaf-blower-revolution",
+        "reference": "https://www.incrementaldb.com/game/leaf-blower-revolution",
+        "redirectQids": []
+      },
+      "name": "Leaf Blower Revolution - Idle Game",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1468260",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.ezplugins.leafblowerrevolution",
+          "url": "https://play.google.com/store/apps/details?id=com.ezplugins.leafblowerrevolution"
+        },
+        {
+          "store": "steam",
+          "id": "1468260",
+          "url": "https://store.steampowered.com/app/1468260"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "ngu-idle",
+        "reference": "https://www.incrementaldb.com/game/ngu-idle",
+        "redirectQids": []
+      },
+      "name": "NGU IDLE",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1147690",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1147690",
+          "url": "https://store.steampowered.com/app/1147690"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "pixelgrab",
+        "reference": "https://www.incrementaldb.com/game/pixelgrab",
+        "redirectQids": []
+      },
+      "name": "Pixelgrab",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://mirakos.itch.io/pixelgrab",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "mirakos.itch.io/pixelgrab",
+          "url": "https://mirakos.itch.io/pixelgrab"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "purrgatory",
+        "reference": "https://www.incrementaldb.com/game/purrgatory",
+        "redirectQids": []
+      },
+      "name": "Purrgatory",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://ducktourage.itch.io/purrgatory",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "ducktourage.itch.io/purrgatory",
+          "url": "https://ducktourage.itch.io/purrgatory"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "stockedup-farm",
+        "reference": "https://www.incrementaldb.com/game/stockedup-farm",
+        "redirectQids": []
+      },
+      "name": "StockedUp Farm",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://boxdudestudio.itch.io/stockedup-farm",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "boxdudestudio.itch.io/stockedup-farm",
+          "url": "https://boxdudestudio.itch.io/stockedup-farm"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "tiny-idle-reborn",
+        "reference": "https://www.incrementaldb.com/game/tiny-idle-reborn",
+        "redirectQids": []
+      },
+      "name": "Tiny Idle Reborn",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://runthemc.itch.io/tiny-idle-reborn",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "runthemc.itch.io/tiny-idle-reborn",
+          "url": "https://runthemc.itch.io/tiny-idle-reborn"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "trimps",
+        "reference": "https://www.incrementaldb.com/game/trimps",
+        "redirectQids": []
+      },
+      "name": "Trimps",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1877960",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1877960",
+          "url": "https://store.steampowered.com/app/1877960"
+        }
+      ]
+    }
+  ]
+}
