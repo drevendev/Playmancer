@@ -163,7 +163,7 @@ def exercise(browser, base_url, engine, label, width, height):
                   verified_same_origin_worker(context.request, base_url))
         page.wait_for_function("document.querySelectorAll('#seeds > li').length >= 2")
         catalog_id = page.locator('meta[name="playmancer-catalog"]').get_attribute("content")
-        expected_count = int(os.environ.get("PLAYMANCER_EXPECTED_CATALOG_COUNT", "223"))
+        expected_count = int(os.environ.get("PLAYMANCER_EXPECTED_CATALOG_COUNT", "225"))
         expected_catalog = {35: "multi-store-genre-pilot-35-2026-11-24",
                             51: "multi-store-genre-pilot-51-2026-11-25",
                             54: "multi-store-identity-candidate-54-2026-11-26",
@@ -248,7 +248,8 @@ def exercise(browser, base_url, engine, label, width, height):
                             218: "multi-store-identity-candidate-218-2026-12-29",
                             220: "multi-store-identity-candidate-220-2026-12-29",
                             221: "multi-store-identity-candidate-221-2026-12-29",
-                            223: "multi-store-identity-candidate-223-2026-12-30"}[expected_count]
+                            223: "multi-store-identity-candidate-223-2026-12-30",
+                            225: "multi-store-identity-candidate-225-2026-12-30"}[expected_count]
         if expected_count == 127 and os.environ.get("PLAYMANCER_EXPECTED_CATALOG_ID"):
             expected_catalog = os.environ["PLAYMANCER_EXPECTED_CATALOG_ID"]
             assert expected_catalog in ("multi-store-identity-candidate-127-2026-12-05", "multi-store-identity-alias-enrichment-127-2026-12-05")
@@ -667,89 +668,90 @@ def exercise(browser, base_url, engine, label, width, height):
               "No profiles match" in hint.inner_text()
               and page.locator("#search-results li").count() == 0
               and page.evaluate("document.activeElement.id") == "search")
-        # Verify each appended identity on the same default release, by exact store URL.
+        # The exact snapshot allowlist above rejects unknown counts. Store
+        # additions are cumulative, so only the first release of each is needed.
         late_hash = page.evaluate("location.hash")
         for name, app in (("Half-Life 2", 220), ("Portal", 400), ("Left 4 Dead", 500), ("Left 4 Dead 2", 550),
-                          *([("Hades II", 1145350), ("Deep Rock Galactic", 548430)] if expected_count in (51, 54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Mount & Blade II: Bannerlord", 261550), ("Crusader Kings III", 1158310), ("Stellaris", 281990), ("Thea 2: The Shattering", 606230)] if expected_count in (70, 74, 78, 84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Europa Universalis IV", 236850), ("Victoria II", 42960), ("Victoria 3", 529340), ("The Life and Suffering of Sir Brante", 1272160)] if expected_count in (74, 78, 84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Coral Island", 1158160), ("Rocksmith 2014 Edition Remastered Learn & Play", 221680), ("The Elder Scrolls III: Morrowind", 22320), ("Game Dev Tycoon", 239820)] if expected_count in (78, 84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Age of Wonders 4", 1669000), ("Millennia", 1268590), ("Lords and Villeins", 1287530), ("Minion Masters", 489520), ("Medieval Dynasty", 1129580), ("Spellcaster University", 895620)] if expected_count in (84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("City Tales - Medieval Era", 3265070), ("Griftlands", 601840), ("Chinese Parents", 736190)] if expected_count in (87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Space Rangers HD: A War Apart", 214730), ("Renowned Explorers: International Society", 296970), ("Terraformers", 1244800)] if expected_count in (90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Ropuka's Idle Island", 3416070), ("Sid Meier's Civilization V", 8930), ("Kingdom Come: Deliverance", 379430), ("Anno 1800", 916440), ("Against the Storm", 1336490)] if expected_count in (95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Battle Brothers", 365360), ("Two Point Campus", 1649080), ("My Time at Portia", 666140), ("Pentiment", 1205520), ("while True: learn()", 619150), ("Knights of Pen and Paper 2", 310060)] if expected_count in (101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Swag and Sorcery", 929010), ("Gamedec - Definitive Edition", 917720), ("Godhood", 917150)] if expected_count in (104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Rebuild 3: Gangs of Deadsville", 257170), ("Terra Nil", 1593030), ("Factory Town", 860890)] if expected_count in (107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Game Dev Story", 1847240), ("Mount & Blade", 22100), ("Ara: History Untold Anniversary Edition", 2021880)] if expected_count in (110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Your Big, Cute Monster Farm", 3659410), ("Writer's Rush", 2745800)] if expected_count in (112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Crest - an indirect god sim", 341710), ("Talk to Strangers", 963280), ("HEADLINER", 680980)] if expected_count in (115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Everything is Crab", 3526710)] if expected_count in (116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Hammerting", 760650), ("Secret Government", 946990), ("Randal's Monday", 314810)] if expected_count in (119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Emily is Away", 417860), ("Everlasting Summer", 331470)] if expected_count in (121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Esoteric Ebb", 2057760)] if expected_count in (122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Going Medieval", 1029780), ("UnderRail", 250520), ("Golf Club Nostalgia", 1556870)] if expected_count in (125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Beacon Pines", 1269640), ("Ampu-Tea", 289090)] if expected_count in (127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Sovereign Syndicate", 1674920), ("Scorn", 698670)] if expected_count in (129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Reigns", 474750), ("Goat Simulator", 265930)] if expected_count in (131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Reigns: Her Majesty", 717640), ("Reigns: Game of Thrones", 897820)] if expected_count in (133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Kentucky Route Zero", 231200)] if expected_count in (134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Heaven's Vault", 774201)] if expected_count in (135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Frog Detective 1: The Haunted Island", 963000), ("Frog Detective 2: The Case of the Invisible Wizard", 1047220)] if expected_count in (137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Frog Detective 3: Corruption at Cowboy County", 1171320)] if expected_count in (138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("80 Days", 381780), ("A Highland Song", 1240060)] if expected_count in (140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Overboard!", 1546920), ("Expelled!", 2963890)] if expected_count in (142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Crusader Kings II", 203770), ("Endless Space 2", 392110)] if expected_count in (144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Endless Legend", 289130), ("Dungeon of the Endless", 249050)] if expected_count in (146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Lakeburg Legacies", 1584940), ("BAD END THEATER", 1764390)] if expected_count in (148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Paladins", 444090), ("Old World", 597180)] if expected_count in (150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Vagrus - The Riven Realms", 909660)] if expected_count in (151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Imperator: Rome", 859580)] if expected_count in (152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Grand Ages: Medieval", 310470), ("Urban Empire", 352550), ("The Universim", 352720)] if expected_count in (155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Dead in Vinland", 573120)] if expected_count in (156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Pathfinder: Kingmaker", 640820)] if expected_count in (157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Mount & Blade: Warband", 48700)] if expected_count in (158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Evil Democracy: 1932", 1219950)] if expected_count in (159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Brutal Legend", 225260), ("Pan'orama", 1730250)] if expected_count in (161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Swords and Sandals Immortals", 1707650)] if expected_count in (162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Hand of Fate", 266510), ("Tropico 6", 492720), ("Thea: The Awakening", 378720), ("Empire: Total War", 10500)] if expected_count in (166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Project Highrise", 423580), ("Sands of Salzaar", 1094520)] if expected_count in (168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Amazing Cultivation Simulator", 955900), ("Potionomics", 1874490), ("Punch Club", 394310)] if expected_count in (171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Legion TD 2", 469600), ("Reus", 222730), ("Expeditions: Viking", 445190)] if expected_count in (174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Age of Wonders: Planetfall", 718850)] if expected_count in (175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Yes, Your Grace", 1115690), ("Dice Legacy", 1229460)] if expected_count in (177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Choice of Life: Middle Ages", 1337890)] if expected_count in (178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Loop Hero", 1282730), ("Chants of Sennaar", 1931770), ("Besiege", 346010)] if expected_count in (181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Shattered Pixel Dungeon", 1769170)] if expected_count in (182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Hand of Fate 2", 456670)] if expected_count in (183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Cozy Grove", 1458100), ("Democracy 4", 1410710)] if expected_count in (185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Reus 2", 1875060)] if expected_count in (186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Stacklands", 1948280)] if expected_count in (187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Duck Detective: The Secret Salami", 2637990), ("Tiny Kingdom", 2438260)] if expected_count in (189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Balatro", 2379780)] if expected_count in (190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Road Not Taken", 293740)] if expected_count in (191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Lake", 1118240)] if expected_count in (192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Cozy Grove: Camp Spirit", 2021960), ("Spirit Crossing", 2321960)] if expected_count in (194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Triple Town", 209950)] if expected_count in (195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Luck be a Landlord", 1404850)] if expected_count in (196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Democracy 3", 245470), ("Democracy 3: Africa", 427470)] if expected_count in (198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("The Battle for Wesnoth", 599390), ("Endless Sky", 404410)] if expected_count in (200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("VVVVVV", 70300)] if expected_count in (201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Oxygen Not Included", 457140), ("Don't Starve", 219740)] if expected_count in (203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Invisible, Inc.", 243970)] if expected_count in (204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Bastion", 107100), ("Transistor", 237930)] if expected_count in (206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Pyre", 462770)] if expected_count in (207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Sid Meier's Civilization IV", 3900)] if expected_count in (208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Knights of Honor II: Sovereign", 736820)] if expected_count in (209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Knights of Honor", 25830)] if expected_count in (210, 212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Sid Meier's Civilization III", 3910), ("Half-Life", 70)] if expected_count in (212, 213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Age of Empires II: Definitive Edition", 813780)] if expected_count in (213, 214, 216, 218, 220, 221, 223) else []),
-                          *([("Age of Empires III: Definitive Edition", 933110)] if expected_count in (214, 216, 218, 220, 221, 223) else []),
-                          *([("Age of Empires IV", 1466860), ("Age of Mythology: Retold", 1934680)] if expected_count in (216, 218, 220, 221, 223) else []),
-                          *([("The Binding of Isaac: Rebirth", 250900), ("Enter the Gungeon", 311690)] if expected_count in (218, 220, 221, 223) else []),
-                          *([("Cataclysm: Dark Days Ahead", 2330750), ("Open Hexagon", 1358090)] if expected_count in (220, 221, 223) else []),
-                          *([("Harmony: The Fall of Reverie", 1966420)] if expected_count in (221, 223) else []),
-                          *([("Happy Game", 1206060), ("Alba: A Wildlife Adventure", 1337010)] if expected_count == 223 else [])):
+                          *([("Hades II", 1145350), ("Deep Rock Galactic", 548430)] if expected_count >= 51 else []),
+                          *([("Mount & Blade II: Bannerlord", 261550), ("Crusader Kings III", 1158310), ("Stellaris", 281990), ("Thea 2: The Shattering", 606230)] if expected_count >= 70 else []),
+                          *([("Europa Universalis IV", 236850), ("Victoria II", 42960), ("Victoria 3", 529340), ("The Life and Suffering of Sir Brante", 1272160)] if expected_count >= 74 else []),
+                          *([("Coral Island", 1158160), ("Rocksmith 2014 Edition Remastered Learn & Play", 221680), ("The Elder Scrolls III: Morrowind", 22320), ("Game Dev Tycoon", 239820)] if expected_count >= 78 else []),
+                          *([("Age of Wonders 4", 1669000), ("Millennia", 1268590), ("Lords and Villeins", 1287530), ("Minion Masters", 489520), ("Medieval Dynasty", 1129580), ("Spellcaster University", 895620)] if expected_count >= 84 else []),
+                          *([("City Tales - Medieval Era", 3265070), ("Griftlands", 601840), ("Chinese Parents", 736190)] if expected_count >= 87 else []),
+                          *([("Space Rangers HD: A War Apart", 214730), ("Renowned Explorers: International Society", 296970), ("Terraformers", 1244800)] if expected_count >= 90 else []),
+                          *([("Ropuka's Idle Island", 3416070), ("Sid Meier's Civilization V", 8930), ("Kingdom Come: Deliverance", 379430), ("Anno 1800", 916440), ("Against the Storm", 1336490)] if expected_count >= 95 else []),
+                          *([("Battle Brothers", 365360), ("Two Point Campus", 1649080), ("My Time at Portia", 666140), ("Pentiment", 1205520), ("while True: learn()", 619150), ("Knights of Pen and Paper 2", 310060)] if expected_count >= 101 else []),
+                          *([("Swag and Sorcery", 929010), ("Gamedec - Definitive Edition", 917720), ("Godhood", 917150)] if expected_count >= 104 else []),
+                          *([("Rebuild 3: Gangs of Deadsville", 257170), ("Terra Nil", 1593030), ("Factory Town", 860890)] if expected_count >= 107 else []),
+                          *([("Game Dev Story", 1847240), ("Mount & Blade", 22100), ("Ara: History Untold Anniversary Edition", 2021880)] if expected_count >= 110 else []),
+                          *([("Your Big, Cute Monster Farm", 3659410), ("Writer's Rush", 2745800)] if expected_count >= 112 else []),
+                          *([("Crest - an indirect god sim", 341710), ("Talk to Strangers", 963280), ("HEADLINER", 680980)] if expected_count >= 115 else []),
+                          *([("Everything is Crab", 3526710)] if expected_count >= 116 else []),
+                          *([("Hammerting", 760650), ("Secret Government", 946990), ("Randal's Monday", 314810)] if expected_count >= 119 else []),
+                          *([("Emily is Away", 417860), ("Everlasting Summer", 331470)] if expected_count >= 121 else []),
+                          *([("Esoteric Ebb", 2057760)] if expected_count >= 122 else []),
+                          *([("Going Medieval", 1029780), ("UnderRail", 250520), ("Golf Club Nostalgia", 1556870)] if expected_count >= 125 else []),
+                          *([("Beacon Pines", 1269640), ("Ampu-Tea", 289090)] if expected_count >= 127 else []),
+                          *([("Sovereign Syndicate", 1674920), ("Scorn", 698670)] if expected_count >= 129 else []),
+                          *([("Reigns", 474750), ("Goat Simulator", 265930)] if expected_count >= 131 else []),
+                          *([("Reigns: Her Majesty", 717640), ("Reigns: Game of Thrones", 897820)] if expected_count >= 133 else []),
+                          *([("Kentucky Route Zero", 231200)] if expected_count >= 134 else []),
+                          *([("Heaven's Vault", 774201)] if expected_count >= 135 else []),
+                          *([("Frog Detective 1: The Haunted Island", 963000), ("Frog Detective 2: The Case of the Invisible Wizard", 1047220)] if expected_count >= 137 else []),
+                          *([("Frog Detective 3: Corruption at Cowboy County", 1171320)] if expected_count >= 138 else []),
+                          *([("80 Days", 381780), ("A Highland Song", 1240060)] if expected_count >= 140 else []),
+                          *([("Overboard!", 1546920), ("Expelled!", 2963890)] if expected_count >= 142 else []),
+                          *([("Crusader Kings II", 203770), ("Endless Space 2", 392110)] if expected_count >= 144 else []),
+                          *([("Endless Legend", 289130), ("Dungeon of the Endless", 249050)] if expected_count >= 146 else []),
+                          *([("Lakeburg Legacies", 1584940), ("BAD END THEATER", 1764390)] if expected_count >= 148 else []),
+                          *([("Paladins", 444090), ("Old World", 597180)] if expected_count >= 150 else []),
+                          *([("Vagrus - The Riven Realms", 909660)] if expected_count >= 151 else []),
+                          *([("Imperator: Rome", 859580)] if expected_count >= 152 else []),
+                          *([("Grand Ages: Medieval", 310470), ("Urban Empire", 352550), ("The Universim", 352720)] if expected_count >= 155 else []),
+                          *([("Dead in Vinland", 573120)] if expected_count >= 156 else []),
+                          *([("Pathfinder: Kingmaker", 640820)] if expected_count >= 157 else []),
+                          *([("Mount & Blade: Warband", 48700)] if expected_count >= 158 else []),
+                          *([("Evil Democracy: 1932", 1219950)] if expected_count >= 159 else []),
+                          *([("Brutal Legend", 225260), ("Pan'orama", 1730250)] if expected_count >= 161 else []),
+                          *([("Swords and Sandals Immortals", 1707650)] if expected_count >= 162 else []),
+                          *([("Hand of Fate", 266510), ("Tropico 6", 492720), ("Thea: The Awakening", 378720), ("Empire: Total War", 10500)] if expected_count >= 166 else []),
+                          *([("Project Highrise", 423580), ("Sands of Salzaar", 1094520)] if expected_count >= 168 else []),
+                          *([("Amazing Cultivation Simulator", 955900), ("Potionomics", 1874490), ("Punch Club", 394310)] if expected_count >= 171 else []),
+                          *([("Legion TD 2", 469600), ("Reus", 222730), ("Expeditions: Viking", 445190)] if expected_count >= 174 else []),
+                          *([("Age of Wonders: Planetfall", 718850)] if expected_count >= 175 else []),
+                          *([("Yes, Your Grace", 1115690), ("Dice Legacy", 1229460)] if expected_count >= 177 else []),
+                          *([("Choice of Life: Middle Ages", 1337890)] if expected_count >= 178 else []),
+                          *([("Loop Hero", 1282730), ("Chants of Sennaar", 1931770), ("Besiege", 346010)] if expected_count >= 181 else []),
+                          *([("Shattered Pixel Dungeon", 1769170)] if expected_count >= 182 else []),
+                          *([("Hand of Fate 2", 456670)] if expected_count >= 183 else []),
+                          *([("Cozy Grove", 1458100), ("Democracy 4", 1410710)] if expected_count >= 185 else []),
+                          *([("Reus 2", 1875060)] if expected_count >= 186 else []),
+                          *([("Stacklands", 1948280)] if expected_count >= 187 else []),
+                          *([("Duck Detective: The Secret Salami", 2637990), ("Tiny Kingdom", 2438260)] if expected_count >= 189 else []),
+                          *([("Balatro", 2379780)] if expected_count >= 190 else []),
+                          *([("Road Not Taken", 293740)] if expected_count >= 191 else []),
+                          *([("Lake", 1118240)] if expected_count >= 192 else []),
+                          *([("Cozy Grove: Camp Spirit", 2021960), ("Spirit Crossing", 2321960)] if expected_count >= 194 else []),
+                          *([("Triple Town", 209950)] if expected_count >= 195 else []),
+                          *([("Luck be a Landlord", 1404850)] if expected_count >= 196 else []),
+                          *([("Democracy 3", 245470), ("Democracy 3: Africa", 427470)] if expected_count >= 198 else []),
+                          *([("The Battle for Wesnoth", 599390), ("Endless Sky", 404410)] if expected_count >= 200 else []),
+                          *([("VVVVVV", 70300)] if expected_count >= 201 else []),
+                          *([("Oxygen Not Included", 457140), ("Don't Starve", 219740)] if expected_count >= 203 else []),
+                          *([("Invisible, Inc.", 243970)] if expected_count >= 204 else []),
+                          *([("Bastion", 107100), ("Transistor", 237930)] if expected_count >= 206 else []),
+                          *([("Pyre", 462770)] if expected_count >= 207 else []),
+                          *([("Sid Meier's Civilization IV", 3900)] if expected_count >= 208 else []),
+                          *([("Knights of Honor II: Sovereign", 736820)] if expected_count >= 209 else []),
+                          *([("Knights of Honor", 25830)] if expected_count >= 210 else []),
+                          *([("Sid Meier's Civilization III", 3910), ("Half-Life", 70)] if expected_count >= 212 else []),
+                          *([("Age of Empires II: Definitive Edition", 813780)] if expected_count >= 213 else []),
+                          *([("Age of Empires III: Definitive Edition", 933110)] if expected_count >= 214 else []),
+                          *([("Age of Empires IV", 1466860), ("Age of Mythology: Retold", 1934680)] if expected_count >= 216 else []),
+                          *([("The Binding of Isaac: Rebirth", 250900), ("Enter the Gungeon", 311690)] if expected_count >= 218 else []),
+                          *([("Cataclysm: Dark Days Ahead", 2330750), ("Open Hexagon", 1358090)] if expected_count >= 220 else []),
+                          *([("Harmony: The Fall of Reverie", 1966420)] if expected_count >= 221 else []),
+                          *([("Happy Game", 1206060), ("Alba: A Wildlife Adventure", 1337010)] if expected_count >= 223 else [])):
             url = f"https://store.steampowered.com/app/{app}"
             page.locator("#search").fill(url)
             row = page.locator("#search-results > li")
@@ -758,6 +760,18 @@ def exercise(browser, base_url, engine, label, width, height):
                   and row.locator(f'a[href="{url}"]').count() == 1
                   and "No reviewed gameplay facts yet" in row.inner_text()
                   and page.evaluate("location.hash") == late_hash)
+        if expected_count >= 225:
+            for name, slug in (("Rogue Snake", "rogue-snake"), ("Christmas Stampedeer", "christmas-stampedeer")):
+                url = f"https://drevengames.itch.io/{slug}"
+                for query in (name, url):
+                    page.locator("#search").fill(query)
+                    row = page.locator("#search-results > li")
+                    check(case, f"Dreven store search for {query}",
+                          row.count() == 1
+                          and row.get_by_role("button", name=f"Add {name}", exact=True).count() == 1
+                          and row.locator(f'.storefront-links a[href="{url}"]').count() == 1
+                          and "No reviewed gameplay facts yet" in row.inner_text()
+                          and page.evaluate("location.hash") == late_hash)
         page.locator("#search").fill("no-such-playmancer-title")
         # Search for a real game outside the default Stardew/Terraria basket.
         if engine == "chromium":
@@ -784,7 +798,7 @@ def exercise(browser, base_url, engine, label, width, height):
         # Alba adds a second title hit on the 223 snapshot. Its unknown
         # genre warning is not a recorded genre match.
         identity_prefix = ["Add Hunter Adventure"]
-        if expected_count == 223:
+        if expected_count >= 223:
             identity_prefix.append("Add Alba: A Wildlife Adventure")
         expected_prefix = identity_prefix + ["Add Infamous 2"]
         observed_labels = [button.get_attribute("aria-label") for button in ordered_hits.all()]
@@ -798,7 +812,7 @@ def exercise(browser, base_url, engine, label, width, height):
               and observed_labels[:len(expected_prefix)] == expected_prefix
               and observed_descriptions.get("Add Hunter Adventure") is None
               and observed_descriptions.get("Add Infamous 2") == "Recorded genre: action-adventure game"
-              and (expected_count != 223 or observed_descriptions.get("Add Alba: A Wildlife Adventure") ==
+              and (expected_count < 223 or observed_descriptions.get("Add Alba: A Wildlife Adventure") ==
                    "No recorded genres; recommendations involving this favorite may lack comparable evidence.")
               and page.evaluate("location.hash") == hash_before_identity_search
               and page.locator("#seeds > li").count() == 2
@@ -814,7 +828,7 @@ def exercise(browser, base_url, engine, label, width, height):
               and "matching catalog profiles" in hint.inner_text()
               and page.get_by_role("button", name="Add Hunter Adventure", exact=True).count() == 0
               and page.get_by_role("button", name="Add Infamous 2", exact=True).count() == 1
-              and (expected_count != 223 or
+              and (expected_count < 223 or
                    ordered_hits.first.get_attribute("aria-label") == "Add Alba: A Wildlife Adventure")
               and page.locator("#seeds > li").count() == 3
               and page.evaluate("location.hash") == selected_hash
@@ -959,7 +973,7 @@ def exercise(browser, base_url, engine, label, width, height):
         check(case, "Tab reaches the first real-catalog search result before browse actions",
               page.locator("#search-results button").first.evaluate(
                   "node => document.activeElement === node"), {"before": before, "after": after})
-        if expected_count in (51, 54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223):
+        if expected_count >= 51:
             # Tab through actual links/buttons, including the later row in the scrollport.
             target = page.get_by_role("button", name="Add Hades II", exact=True)
             steps = 0
@@ -1007,9 +1021,9 @@ def exercise(browser, base_url, engine, label, width, height):
               and page.evaluate("location.hash") == hash_before_search_paging)
         page.locator("#search").fill("Hades")
         check(case, "typing a new query resets pagination and preserves distinct title matches",
-              page.locator("#search-results li > button").count() == (2 if expected_count in (51, 54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) else 1)
+              page.locator("#search-results li > button").count() == (2 if expected_count >= 51 else 1)
               and page.get_by_role("button", name="Add Hades", exact=True).count() == 1
-              and (expected_count not in (51, 54, 58, 62, 66, 70, 74, 78, 84, 87, 90, 95, 101, 104, 107, 110, 112, 115, 116, 119, 121, 122, 125, 127, 129, 131, 133, 134, 135, 137, 138, 140, 142, 144, 146, 148, 150, 151, 152, 155, 156, 157, 158, 159, 161, 162, 166, 168, 171, 174, 175, 177, 178, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 195, 196, 198, 200, 201, 203, 204, 206, 207, 208, 209, 210, 212, 213, 214, 216, 218, 220, 221, 223) or page.get_by_role("button", name="Add Hades II", exact=True).count() == 1))
+              and (expected_count < 51 or page.get_by_role("button", name="Add Hades II", exact=True).count() == 1))
         page.locator("#search").fill("e")
         choices = page.locator("#search-results button:not([disabled])")
         check(case, "search exposes multiple keyboard-navigable suggestions",
