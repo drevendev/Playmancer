@@ -747,7 +747,7 @@ def exercise(browser, base_url, engine, label, width, height):
                           *([("Age of Empires III: Definitive Edition", 933110)] if expected_count in (214, 216, 218, 220, 221, 223) else []),
                           *([("Age of Empires IV", 1466860), ("Age of Mythology: Retold", 1934680)] if expected_count in (216, 218, 220, 221, 223) else []),
                           *([("The Binding of Isaac: Rebirth", 250900), ("Enter the Gungeon", 311690)] if expected_count in (218, 220, 221, 223) else []),
-                          *([("Cataclysm: Dark Days Ahead", 2330750), ("Open Hexagon", 1358090)] if expected_count in (220, 221) else []),
+                          *([("Cataclysm: Dark Days Ahead", 2330750), ("Open Hexagon", 1358090)] if expected_count in (220, 221, 223) else []),
                           *([("Harmony: The Fall of Reverie", 1966420)] if expected_count in (221, 223) else []),
                           *([("Happy Game", 1206060), ("Alba: A Wildlife Adventure", 1337010)] if expected_count == 223 else [])):
             url = f"https://store.steampowered.com/app/{app}"
