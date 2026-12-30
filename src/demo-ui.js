@@ -1318,10 +1318,11 @@ function drawResults() {
       itemLink.rel = "noopener noreferrer";
       title.append(itemLink);
     }
-    if (drevenReceipts.has(game.sourceId))
-      title.append(element("p", "Dreven Games · creator-associated; no ranking boost.", "hint"));
     const stores = renderStoreLinks(game);
     if (stores) title.append(stores);
+    // Keep the first store action at the same height when disclosing the publisher.
+    if (drevenReceipts.has(game.sourceId))
+      title.append(element("p", "Dreven Games · creator-associated; no ranking boost.", "hint"));
     const fit = element("div", undefined, "fit");
     const blendSelection = state.mode === "blend" && item.blend;
     const score = blendSelection ? item.blend.objective : item.scores[state.mode === "blend" ? "arithmetic" : state.mode];
