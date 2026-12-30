@@ -781,15 +781,29 @@ def exercise(browser, base_url, engine, label, width, height):
         hash_before_identity_search = page.evaluate("location.hash")
         page.locator("#search").fill("adventure")
         ordered_hits = page.locator("#search-results li > button")
+        # Alba adds a second title hit on the 223 snapshot. Its unknown
+        # genre warning is not a recorded genre match.
+        identity_prefix = ["Add Hunter Adventure"]
+        if expected_count == 223:
+            identity_prefix.append("Add Alba: A Wildlife Adventure")
+        expected_prefix = identity_prefix + ["Add Infamous 2"]
+        observed_labels = [button.get_attribute("aria-label") for button in ordered_hits.all()]
+        observed_descriptions = {}
+        for button in ordered_hits.all():
+            description_id = button.get_attribute("aria-describedby")
+            observed_descriptions[button.get_attribute("aria-label")] = (
+                page.locator("#" + description_id).inner_text() if description_id else None)
         check(case, "title identity match precedes genre-only matches on broad queries",
-              ordered_hits.count() >= 3
-              and ordered_hits.first.get_attribute("aria-label") == "Add Hunter Adventure"
-              and ordered_hits.nth(1).get_attribute("aria-label") == "Add Infamous 2"
-              and ordered_hits.first.get_attribute("aria-describedby") is None
-              and ordered_hits.nth(1).get_attribute("aria-describedby") is not None
+              ordered_hits.count() >= max(3, len(expected_prefix))
+              and observed_labels[:len(expected_prefix)] == expected_prefix
+              and observed_descriptions.get("Add Hunter Adventure") is None
+              and observed_descriptions.get("Add Infamous 2") == "Recorded genre: action-adventure game"
+              and (expected_count != 223 or observed_descriptions.get("Add Alba: A Wildlife Adventure") ==
+                   "No recorded genres; recommendations involving this favorite may lack comparable evidence.")
               and page.evaluate("location.hash") == hash_before_identity_search
               and page.locator("#seeds > li").count() == 2
-              and page.evaluate("document.activeElement.id") == "search")
+              and page.evaluate("document.activeElement.id") == "search",
+              {"labels": observed_labels, "descriptions": observed_descriptions})
         # A selected identity match may coexist with other addable results.
         # Never report it as missing or add it twice; keep remaining matches.
         page.get_by_role("button", name="Add Hunter Adventure", exact=True).click()
@@ -800,6 +814,8 @@ def exercise(browser, base_url, engine, label, width, height):
               and "matching catalog profiles" in hint.inner_text()
               and page.get_by_role("button", name="Add Hunter Adventure", exact=True).count() == 0
               and page.get_by_role("button", name="Add Infamous 2", exact=True).count() == 1
+              and (expected_count != 223 or
+                   ordered_hits.first.get_attribute("aria-label") == "Add Alba: A Wildlife Adventure")
               and page.locator("#seeds > li").count() == 3
               and page.evaluate("location.hash") == selected_hash
               and page.evaluate("document.activeElement.id") == "search")
