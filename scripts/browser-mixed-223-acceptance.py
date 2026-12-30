@@ -16,18 +16,22 @@ CYRILLIC = ROOT / "examples/reviewed-alias-enrichment-127-cyrillic-2026-12-05.js
 ALIAS = ROOT / "examples/reviewed-alias-enrichment-2026-12-05.json"
 ENRICHMENT = ROOT / "examples/reviewed-store-enrichment-2026-12-04.json"
 ARTIFACTS = ROOT / ".test-artifacts"
-ARTIFACTS.mkdir(exist_ok=True)
-with tempfile.TemporaryDirectory(prefix="playmancer-next-mixed-") as directory:
-    work = Path(directory)
-    snapshot = work / "candidate.json"
-    site = work / "site"
-    subprocess.run(["node","scripts/import-reviewed-mixed.mjs","examples/catalog.multistore-221.real.json",str(BATCH),str(snapshot)],cwd=ROOT,check=True)
-    assert snapshot.read_bytes() == (ROOT / "examples/catalog.multistore-223.real.json").read_bytes()
-    subprocess.run(["node","scripts/build-release.mjs",str(site),"--candidate-223"],cwd=ROOT,check=True)
-    subprocess.run(["python3","scripts/release-preflight.py",str(site),"--candidate-223"],cwd=ROOT,check=True)
-    historical = work / "historical221"
-    subprocess.run(["node","scripts/build-release.mjs",str(historical),"--candidate-221"],cwd=ROOT,check=True)
-    subprocess.run(["python3","scripts/release-preflight.py",str(historical),"--candidate-221"],cwd=ROOT,check=True)
+
+
+def exercise_release(work, *, count, previous, catalog_id, evidence_id, check_additions=None):
+    """Run the full 223-game regression suite on its original build or an additive successor."""
+    ARTIFACTS.mkdir(exist_ok=True)
+    original = work / "candidate223.json"
+    subprocess.run(["node", "scripts/import-reviewed-mixed.mjs", "examples/catalog.multistore-221.real.json",
+                    str(BATCH), str(original)], cwd=ROOT, check=True)
+    assert original.read_bytes() == (ROOT / "examples/catalog.multistore-223.real.json").read_bytes()
+    snapshot = ROOT / f"examples/catalog.multistore-{count}.real.json"
+    assert json.loads(snapshot.read_text())["games"][:223] == json.loads(original.read_text())["games"]
+    site, historical = work / "site", work / "historical"
+    for folder, size in ((site, count), (historical, previous)):
+        flag = f"--candidate-{size}"
+        subprocess.run(["node", "scripts/build-release.mjs", str(folder), flag], cwd=ROOT, check=True)
+        subprocess.run(["python3", "scripts/release-preflight.py", str(folder), flag], cwd=ROOT, check=True)
     rows = [(row, BATCH.name) for row in json.loads(BATCH.read_text())["games"]]
     assert len(rows) == 2 and sum(len(row["stores"]) for row, _ in rows) == 2
     new_rows = rows[:]
@@ -59,8 +63,6 @@ with tempfile.TemporaryDirectory(prefix="playmancer-next-mixed-") as directory:
     if hosted or expected_sha:
         validate_hosted_identity(hosted, expected_sha)
     url = hosted.rstrip("/") + "/" if hosted else f"http://127.0.0.1:{server.server_port}/site/"
-    catalog_id = "multi-store-identity-candidate-223-2026-12-30"
-    evidence_id = "fe73ec2c6fa63d156e82f0ba5b4f1d5c73681d3d"
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
@@ -71,7 +73,7 @@ with tempfile.TemporaryDirectory(prefix="playmancer-next-mixed-") as directory:
                 page.on("pageerror",lambda e: errors.append(str(e)))
                 page.on("request",lambda r: external.append(r.url) if not r.url.startswith(url) else None)
                 historical_page = context.new_page()
-                historical_url = f"http://127.0.0.1:{server.server_port}/historical221/"
+                historical_url = f"http://127.0.0.1:{server.server_port}/historical/"
                 assert historical_page.goto(historical_url).ok
                 historical_page.locator("#intro-sample").click()
                 old_hash = historical_page.evaluate("location.hash")
@@ -115,7 +117,7 @@ with tempfile.TemporaryDirectory(prefix="playmancer-next-mixed-") as directory:
                 assert explore.locator('meta[name="playmancer-observations"]').get_attribute("content") == evidence_id
                 # The real explorer switches to bounded pages above 64 profiles.
                 expected_ids = {game["id"] for game in json.loads(snapshot.read_text())["games"]}
-                assert len(expected_ids) == 223
+                assert len(expected_ids) == count
                 prev = explore.locator("#observation-prev")
                 nxt = explore.locator("#observation-next")
                 pages = []
@@ -131,7 +133,7 @@ with tempfile.TemporaryDirectory(prefix="playmancer-next-mixed-") as directory:
                         nxt.focus()
                         nxt.press("Enter")
                 flattened = [game_id for batch in pages for game_id in batch]
-                assert len(set(flattened)) == 223 and set(flattened) == expected_ids
+                assert len(set(flattened)) == count and set(flattened) == expected_ids
                 for index in range(len(page_sizes) - 2, -1, -1):
                     prev.focus()
                     prev.press("Enter")
@@ -374,11 +376,23 @@ with tempfile.TemporaryDirectory(prefix="playmancer-next-mixed-") as directory:
                 for row, _ in new_rows[:2]:
                     assert row["name"] in page.locator("#seeds .seed-name").all_text_contents()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                if check_additions is not None:
+                    check_additions(page)
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    if hosted:
+                        assert page.locator('meta[name="playmancer-revision"]').get_attribute("content") == expected_sha
                 assert not errors and not external,(errors,external)
-                page.screenshot(path=str(ARTIFACTS / f"mixed-223-{width}.png"),full_page=True)
+                page.screenshot(path=str(ARTIFACTS / f"mixed-{count}-{width}.png"),full_page=True)
                 context.close()
-                print(f"223-profile {'HOSTED' if hosted else 'LOCAL_HTTP'} bound release: 237 exact store URLs, title, scope, evidence and replay PASS at {width}px")
+                print(f"{count}-profile {'HOSTED' if hosted else 'LOCAL_HTTP'} bound release: 237 exact store URLs, title, scope, evidence and replay PASS at {width}px")
             browser.close()
     finally:
         server.shutdown()
         server.server_close()
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory(prefix="playmancer-next-mixed-") as directory:
+        exercise_release(Path(directory), count=223, previous=221,
+                         catalog_id="multi-store-identity-candidate-223-2026-12-30",
+                         evidence_id="fe73ec2c6fa63d156e82f0ba5b4f1d5c73681d3d")

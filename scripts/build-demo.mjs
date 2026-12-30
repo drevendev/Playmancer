@@ -86,6 +86,15 @@ for (const [index, path] of modules.entries()) {
   // observation explorer. Omit the real-only deep-link implementation from
   // their strict <95 kB self-contained bundle, keeping an inert call site.
   if (path === "src/demo-ui.js" && effectiveSnapshot.kind === "synthetic") {
+    // A fictional catalog has no publisher receipts or creator search terms.
+    const publisherStart = source.indexOf("const drevenReceipts = new Map(");
+    const publisherEnd = source.indexOf("const hasDreven =", publisherStart);
+    const publisherTerm = ', ...(drevenReceipts.has(game.sourceId) ? ["Dreven Games"] : [])';
+    if (publisherStart < 0 || publisherEnd <= publisherStart || source.split(publisherTerm).length !== 2)
+      throw new Error("Unexpected publisher discovery boundary");
+    source = source.slice(0, publisherStart) +
+      "const drevenReceipts = new Map(); const drevenCount = 0;\n" +
+      source.slice(publisherEnd).replace(publisherTerm, "");
     // The curated real-only discovery path is absent from fictional builds.
     for (const [begin, end] of [
       ["// BEGIN DOCUMENTED CONNECTIONS", "// END DOCUMENTED CONNECTIONS"],

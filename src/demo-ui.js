@@ -15,7 +15,15 @@ const notes = {
 const reasons = { seed: "already in your basket", "hard-constraint-fail": "fails a required filter",
   "hard-constraint-unknown": "required filter evidence is unknown", "missing-seed-affinity": "insufficient comparable feature evidence" };
 const syntheticCatalog = DEMO_SNAPSHOT.kind === "synthetic";
-const hasDreven = DEMO_SNAPSHOT.sources.some(source => source.id === "dreven-owned");
+// Source receipts identify the publisher for discovery and attribution only.
+const drevenReceipts = new Map([
+  ["dreven-owned", "docs/STOREFRONTS.md"],
+  ["dreven-owned-bellbloom", "docs/REAL_EXPANSION_31.md"],
+  ["dreven-owned-rogue-snake", "docs/REAL_EXPANSION_225.md"],
+  ["dreven-owned-christmas-stampedeer", "docs/REAL_EXPANSION_225.md"],
+]);
+const drevenCount = CATALOG.filter(game => drevenReceipts.has(game.sourceId)).length;
+const hasDreven = drevenCount > 0;
 const storeNames = { steam: "Steam", itch: "itch.io", googleplay: "Google Play" };
 // The checked-in observation inventory is an independent, partial source.
 // Never feed this positive-only information into scores, hard filters or shares.
@@ -205,7 +213,8 @@ function renderCatalogReceipts() {
       ["multi-store-identity-candidate-218-2026-12-29",["218-game expansion receipts","docs/REVIEWED_MIXED_218.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-218-2026-12-29.json"]],
       ["multi-store-identity-candidate-220-2026-12-29",["220-game expansion receipts","docs/REVIEWED_MIXED_220.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-220-2026-12-29.json"]],
       ["multi-store-identity-candidate-221-2026-12-29",["221-game expansion receipts","docs/REVIEWED_MIXED_221.md"],["One additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-221-2026-12-29.json"]],
-      ["multi-store-identity-candidate-223-2026-12-30",["223-game expansion receipts","docs/REVIEWED_MIXED_223.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-223-2026-12-30.json"]]
+      ["multi-store-identity-candidate-223-2026-12-30",["223-game expansion receipts","docs/REVIEWED_MIXED_223.md"],["Two additional reviewed mixed-store receipts","examples/reviewed-mixed-batch-223-2026-12-30.json"]],
+      ["multi-store-identity-candidate-225-2026-12-30",["225-game expansion receipts","docs/REAL_EXPANSION_225.md"]]
     ],
     "suffix": [["Dreven Games storefronts","docs/STOREFRONTS.md"]]
   };
@@ -458,7 +467,7 @@ function renderBasketEvidence(game) {
     if (mixedReceipt.priorReceipt) addSource("Inspect original storefront receipt", catalogReceiptBase() + mixedReceipt.priorReceipt);
   } else if (steamBatchReceipt) addSource("Inspect reviewed Steam batch receipts", catalogReceiptBase() + steamBatchReceipt);
   else if (!validQid) addSource("Inspect publisher/storefront receipts", catalogReceiptBase() +
-    (game.sourceId === "dreven-owned-bellbloom" ? "docs/REAL_EXPANSION_31.md" : "docs/STOREFRONTS.md"));
+    (drevenReceipts.get(game.sourceId) ?? "docs/STOREFRONTS.md"));
   return details;
 }
 // Choose which favorite to compare with a recommendation rather than
@@ -579,6 +588,7 @@ function showCatalogIdentity() {
     return option;
   }));
   $("dreven-browse").hidden = !hasDreven;
+  if (hasDreven) $("dreven-browse").textContent = `Browse Dreven Games (${drevenCount})`;
   if ($("browse-options")) $("browse-options").hidden = !syntheticCatalog;
   $("catalog-browse").textContent = `Browse all ${CATALOG.length} ${syntheticCatalog ? "profiles" : "real games"}`;
   const versions = $("versions");
@@ -881,7 +891,7 @@ function drawSearch() {
       if (!query) return { game, matchedTag: null };
       const nameMatch = [game.name, ...game.aliases].some(value => titleNameMatches(value, query));
       const direct = nameMatch ||
-        [game.id, ...(game.sourceId === "dreven-owned" ? ["Dreven Games"] : [])]
+        [game.id, ...(drevenReceipts.has(game.sourceId) ? ["Dreven Games"] : [])]
           .some(value => value.normalize("NFC").toLowerCase().includes(query)) ||
         storeUrlMatches.includes(game);
       const tags = syntheticCatalog
@@ -1308,7 +1318,7 @@ function drawResults() {
       itemLink.rel = "noopener noreferrer";
       title.append(itemLink);
     }
-    if (game.sourceId === "dreven-owned")
+    if (drevenReceipts.has(game.sourceId))
       title.append(element("p", "Dreven Games · creator-associated; no ranking boost.", "hint"));
     const stores = renderStoreLinks(game);
     if (stores) title.append(stores);
