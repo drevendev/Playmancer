@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-223-2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q104522019",
+        "reference": "https://www.wikidata.org/wiki/Q104522019",
+        "redirectQids": []
+      },
+      "name": "Happy Game",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1206060",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1206060",
+          "url": "https://store.steampowered.com/app/1206060"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "wikidata",
+        "id": "Q104529092",
+        "reference": "https://www.wikidata.org/wiki/Q104529092",
+        "redirectQids": []
+      },
+      "name": "Alba: A Wildlife Adventure",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1337010",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1337010",
+          "url": "https://store.steampowered.com/app/1337010"
+        }
+      ]
+    }
+  ]
+}
