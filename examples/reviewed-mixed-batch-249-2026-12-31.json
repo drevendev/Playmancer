@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-249-2026-12-31",
+  "reviewedAt": "2026-12-31",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "cell-to-singularity-evolution-never-ends",
+        "reference": "https://www.incrementaldb.com/game/cell-to-singularity-evolution-never-ends",
+        "redirectQids": []
+      },
+      "name": "Cell to Singularity - Evolution Never Ends",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/977400",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.computerlunch.evolution",
+          "url": "https://play.google.com/store/apps/details?id=com.computerlunch.evolution"
+        },
+        {
+          "store": "steam",
+          "id": "977400",
+          "url": "https://store.steampowered.com/app/977400"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "finn-dorsets-institute-for-livestock-replication",
+        "reference": "https://www.incrementaldb.com/game/finn-dorsets-institute-for-livestock-replication",
+        "redirectQids": []
+      },
+      "name": "Finn Dorset's Institute For Livestock Replication",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/3135530",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "3135530",
+          "url": "https://store.steampowered.com/app/3135530"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "idleon-the-idle-mmo",
+        "reference": "https://www.incrementaldb.com/game/idleon-the-idle-mmo",
+        "redirectQids": []
+      },
+      "name": "IdleOn - The Incremental MMO",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1476970",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.lavaflame.MMO",
+          "url": "https://play.google.com/store/apps/details?id=com.lavaflame.MMO"
+        },
+        {
+          "store": "steam",
+          "id": "1476970",
+          "url": "https://store.steampowered.com/app/1476970"
+        }
+      ]
+    }
+  ]
+}
