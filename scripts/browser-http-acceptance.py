@@ -163,7 +163,7 @@ def exercise(browser, base_url, engine, label, width, height):
                   verified_same_origin_worker(context.request, base_url))
         page.wait_for_function("document.querySelectorAll('#seeds > li').length >= 2")
         catalog_id = page.locator('meta[name="playmancer-catalog"]').get_attribute("content")
-        expected_count = int(os.environ.get("PLAYMANCER_EXPECTED_CATALOG_COUNT", "241"))
+        expected_count = int(os.environ.get("PLAYMANCER_EXPECTED_CATALOG_COUNT", "246"))
         expected_catalog = {35: "multi-store-genre-pilot-35-2026-11-24",
                             51: "multi-store-genre-pilot-51-2026-11-25",
                             54: "multi-store-identity-candidate-54-2026-11-26",
@@ -251,7 +251,8 @@ def exercise(browser, base_url, engine, label, width, height):
                             223: "multi-store-identity-candidate-223-2026-12-30",
                             225: "multi-store-identity-candidate-225-2026-12-30",
                             235: "multi-store-identity-candidate-235-2026-12-30",
-                            241: "multi-store-identity-candidate-241-2026-12-31"}[expected_count]
+                            241: "multi-store-identity-candidate-241-2026-12-31",
+                            246: "multi-store-identity-candidate-246-2026-12-31"}[expected_count]
         if expected_count == 127 and os.environ.get("PLAYMANCER_EXPECTED_CATALOG_ID"):
             expected_catalog = os.environ["PLAYMANCER_EXPECTED_CATALOG_ID"]
             assert expected_catalog in ("multi-store-identity-candidate-127-2026-12-05", "multi-store-identity-alias-enrichment-127-2026-12-05")
@@ -797,11 +798,13 @@ def exercise(browser, base_url, engine, label, width, height):
         hash_before_identity_search = page.evaluate("location.hash")
         page.locator("#search").fill("adventure")
         ordered_hits = page.locator("#search-results li > button")
-        # Alba adds a second title hit on the 223 snapshot. Its unknown
-        # genre warning is not a recorded genre match.
+        # Alba (223) and AdVenture Capitalist (246) are additional title
+        # hits, not recorded genre matches. Keep historical prefixes exact.
         identity_prefix = ["Add Hunter Adventure"]
         if expected_count >= 223:
             identity_prefix.append("Add Alba: A Wildlife Adventure")
+        if expected_count >= 246:
+            identity_prefix.append("Add AdVenture Capitalist")
         expected_prefix = identity_prefix + ["Add Infamous 2"]
         observed_labels = [button.get_attribute("aria-label") for button in ordered_hits.all()]
         observed_descriptions = {}
@@ -815,6 +818,8 @@ def exercise(browser, base_url, engine, label, width, height):
               and observed_descriptions.get("Add Hunter Adventure") is None
               and observed_descriptions.get("Add Infamous 2") == "Recorded genre: action-adventure game"
               and (expected_count < 223 or observed_descriptions.get("Add Alba: A Wildlife Adventure") ==
+                   "No recorded genres; recommendations involving this favorite may lack comparable evidence.")
+              and (expected_count < 246 or observed_descriptions.get("Add AdVenture Capitalist") ==
                    "No recorded genres; recommendations involving this favorite may lack comparable evidence.")
               and page.evaluate("location.hash") == hash_before_identity_search
               and page.locator("#seeds > li").count() == 2
@@ -830,8 +835,8 @@ def exercise(browser, base_url, engine, label, width, height):
               and "matching catalog profiles" in hint.inner_text()
               and page.get_by_role("button", name="Add Hunter Adventure", exact=True).count() == 0
               and page.get_by_role("button", name="Add Infamous 2", exact=True).count() == 1
-              and (expected_count < 223 or
-                   ordered_hits.first.get_attribute("aria-label") == "Add Alba: A Wildlife Adventure")
+              and [button.get_attribute("aria-label") for button in ordered_hits.all()][:len(expected_prefix) - 1]
+                   == expected_prefix[1:]
               and page.locator("#seeds > li").count() == 3
               and page.evaluate("location.hash") == selected_hash
               and page.evaluate("document.activeElement.id") == "search")
