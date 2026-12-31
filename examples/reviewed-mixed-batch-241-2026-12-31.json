@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-241-2026-12-31",
+  "reviewedAt": "2026-12-31",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "clicker-heroes",
+        "reference": "https://www.incrementaldb.com/game/clicker-heroes",
+        "redirectQids": []
+      },
+      "name": "Clicker Heroes",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/363970",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "air.com.r2gamesusa.clickerheroes",
+          "url": "https://play.google.com/store/apps/details?id=air.com.r2gamesusa.clickerheroes"
+        },
+        {
+          "store": "steam",
+          "id": "363970",
+          "url": "https://store.steampowered.com/app/363970"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "farmer-against-potatoes-idle",
+        "reference": "https://www.incrementaldb.com/game/farmer-against-potatoes-idle",
+        "redirectQids": []
+      },
+      "name": "Farmer Against Potatoes Idle",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1535560",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.oninou.FAPI",
+          "url": "https://play.google.com/store/apps/details?id=com.oninou.FAPI"
+        },
+        {
+          "store": "steam",
+          "id": "1535560",
+          "url": "https://store.steampowered.com/app/1535560"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "idle-slayer",
+        "reference": "https://www.incrementaldb.com/game/idle-slayer",
+        "redirectQids": []
+      },
+      "name": "Idle Slayer",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1353300",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.pabloleban.IdleSlayer",
+          "url": "https://play.google.com/store/apps/details?id=com.pabloleban.IdleSlayer"
+        },
+        {
+          "store": "steam",
+          "id": "1353300",
+          "url": "https://store.steampowered.com/app/1353300"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "idle-spiral",
+        "reference": "https://www.incrementaldb.com/game/idle-spiral",
+        "redirectQids": []
+      },
+      "name": "Idle Spiral",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1827980",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.idlesystem.IdleSpiral",
+          "url": "https://play.google.com/store/apps/details?id=com.idlesystem.IdleSpiral"
+        },
+        {
+          "store": "steam",
+          "id": "1827980",
+          "url": "https://store.steampowered.com/app/1827980"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "incremental-epic-hero-2",
+        "reference": "https://www.incrementaldb.com/game/incremental-epic-hero-2",
+        "redirectQids": []
+      },
+      "name": "Incremental Epic Hero 2",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1690710",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1690710",
+          "url": "https://store.steampowered.com/app/1690710"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "revolution-idle",
+        "reference": "https://www.incrementaldb.com/game/revolution-idle",
+        "redirectQids": []
+      },
+      "name": "Revolution Idle",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/2763740",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.oninou.revolution",
+          "url": "https://play.google.com/store/apps/details?id=com.oninou.revolution"
+        },
+        {
+          "store": "steam",
+          "id": "2763740",
+          "url": "https://store.steampowered.com/app/2763740"
+        }
+      ]
+    }
+  ]
+}
