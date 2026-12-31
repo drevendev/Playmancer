@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-246-2026-12-31",
+  "reviewedAt": "2026-12-31",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "adventure-capitalist",
+        "reference": "https://www.incrementaldb.com/game/adventure-capitalist",
+        "redirectQids": []
+      },
+      "name": "AdVenture Capitalist",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/346900",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.kongregate.mobile.adventurecapitalist.google",
+          "url": "https://play.google.com/store/apps/details?id=com.kongregate.mobile.adventurecapitalist.google"
+        },
+        {
+          "store": "steam",
+          "id": "346900",
+          "url": "https://store.steampowered.com/app/346900"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "idle-wizard",
+        "reference": "https://www.incrementaldb.com/game/idle-wizard",
+        "redirectQids": []
+      },
+      "name": "Idle Wizard",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/992070",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "twowizards.itch.io/idlewizard",
+          "url": "https://twowizards.itch.io/idlewizard"
+        },
+        {
+          "store": "steam",
+          "id": "992070",
+          "url": "https://store.steampowered.com/app/992070"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "mr-mine",
+        "reference": "https://www.incrementaldb.com/game/mr-mine",
+        "redirectQids": []
+      },
+      "name": "Mr.Mine",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1397920",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.playsaurus.mrmine",
+          "url": "https://play.google.com/store/apps/details?id=com.playsaurus.mrmine"
+        },
+        {
+          "store": "steam",
+          "id": "1397920",
+          "url": "https://store.steampowered.com/app/1397920"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "time-clickers",
+        "reference": "https://www.incrementaldb.com/game/time-clickers",
+        "redirectQids": []
+      },
+      "name": "Time Clickers",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/385770",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "385770",
+          "url": "https://store.steampowered.com/app/385770"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "time-warpers",
+        "reference": "https://www.incrementaldb.com/game/time-warpers",
+        "redirectQids": []
+      },
+      "name": "Time Warpers",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/676500",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "676500",
+          "url": "https://store.steampowered.com/app/676500"
+        }
+      ]
+    }
+  ]
+}
