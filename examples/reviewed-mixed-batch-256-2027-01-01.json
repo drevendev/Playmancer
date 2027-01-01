@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-256-2027-01-01",
+  "reviewedAt": "2027-01-01",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "creature-card-idle",
+        "reference": "https://www.incrementaldb.com/game/creature-card-idle",
+        "redirectQids": []
+      },
+      "name": "Creature Card Idle",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1188260",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1188260",
+          "url": "https://store.steampowered.com/app/1188260"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "idle-dice",
+        "reference": "https://www.incrementaldb.com/game/idle-dice",
+        "redirectQids": []
+      },
+      "name": "Idle Dice",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://play.google.com/store/apps/details?id=de.lutsgames.idle_dice",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "de.lutsgames.idle_dice",
+          "url": "https://play.google.com/store/apps/details?id=de.lutsgames.idle_dice"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "idle-fields",
+        "reference": "https://www.incrementaldb.com/game/idle-fields",
+        "redirectQids": []
+      },
+      "name": "Idle Fields",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1807570",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1807570",
+          "url": "https://store.steampowered.com/app/1807570"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "wizard-and-minion-idle",
+        "reference": "https://www.incrementaldb.com/game/wizard-and-minion-idle",
+        "redirectQids": []
+      },
+      "name": "Wizard And Minion Idle",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1011510",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1011510",
+          "url": "https://store.steampowered.com/app/1011510"
+        }
+      ]
+    }
+  ]
+}
