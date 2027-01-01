@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-252-2027-01-01",
+  "reviewedAt": "2027-01-01",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "idle-bouncer",
+        "reference": "https://www.incrementaldb.com/game/idle-bouncer",
+        "redirectQids": []
+      },
+      "name": "Idle Bouncer",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/697610",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "697610",
+          "url": "https://store.steampowered.com/app/697610"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "idle-skilling",
+        "reference": "https://www.incrementaldb.com/game/idle-skilling",
+        "redirectQids": []
+      },
+      "name": "Idle Skilling",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1048370",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "1048370",
+          "url": "https://store.steampowered.com/app/1048370"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "idle-superpowers",
+        "reference": "https://www.incrementaldb.com/game/idle-superpowers",
+        "redirectQids": []
+      },
+      "name": "Idle Superpowers",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/1831980",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.lutsgames.IdleSuperpowers",
+          "url": "https://play.google.com/store/apps/details?id=com.lutsgames.IdleSuperpowers"
+        },
+        {
+          "store": "steam",
+          "id": "1831980",
+          "url": "https://store.steampowered.com/app/1831980"
+        }
+      ]
+    }
+  ]
+}
