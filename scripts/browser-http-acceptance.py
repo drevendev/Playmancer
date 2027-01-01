@@ -163,7 +163,7 @@ def exercise(browser, base_url, engine, label, width, height):
                   verified_same_origin_worker(context.request, base_url))
         page.wait_for_function("document.querySelectorAll('#seeds > li').length >= 2")
         catalog_id = page.locator('meta[name="playmancer-catalog"]').get_attribute("content")
-        expected_count = int(os.environ.get("PLAYMANCER_EXPECTED_CATALOG_COUNT", "246"))
+        expected_count = int(os.environ.get("PLAYMANCER_EXPECTED_CATALOG_COUNT", "249"))
         expected_catalog = {35: "multi-store-genre-pilot-35-2026-11-24",
                             51: "multi-store-genre-pilot-51-2026-11-25",
                             54: "multi-store-identity-candidate-54-2026-11-26",
@@ -252,7 +252,8 @@ def exercise(browser, base_url, engine, label, width, height):
                             225: "multi-store-identity-candidate-225-2026-12-30",
                             235: "multi-store-identity-candidate-235-2026-12-30",
                             241: "multi-store-identity-candidate-241-2026-12-31",
-                            246: "multi-store-identity-candidate-246-2026-12-31"}[expected_count]
+                            246: "multi-store-identity-candidate-246-2026-12-31",
+                            249: "multi-store-identity-candidate-249-2026-12-31"}[expected_count]
         if expected_count == 127 and os.environ.get("PLAYMANCER_EXPECTED_CATALOG_ID"):
             expected_catalog = os.environ["PLAYMANCER_EXPECTED_CATALOG_ID"]
             assert expected_catalog in ("multi-store-identity-candidate-127-2026-12-05", "multi-store-identity-alias-enrichment-127-2026-12-05")
