@@ -36,7 +36,7 @@ const expectedImports = [
   null, null, null,
   "import { findBridgeRoute } from './bridge.js';\n",
   'import { blendCandidates, rankCandidates } from "./ranking.js";\nimport { validateCatalogSnapshot } from "./catalog.js";\nimport { BRIDGE_ROUTE_METHOD_VERSION, reviewedPilot } from "./bridge-preview.js";\n',
-  'import { buildBridgePreview, BRIDGE_ROUTE_METHOD_VERSION } from "./bridge-preview.js";\nimport { BY_ID, CATALOG, CATALOG_VERSION, BRIDGE_STATE_VERSION } from "./demo.js";\n',
+  'import { buildBridgePreview, BRIDGE_ROUTE_METHOD_VERSION, bridgeCatalogWithinLimit } from "./bridge-preview.js";\nimport { BY_ID, CATALOG, CATALOG_VERSION, BRIDGE_STATE_VERSION } from "./demo.js";\n',
   'import { BY_ID, CATALOG, CATALOG_VERSION, METHOD_VERSION, DEMO_SNAPSHOT, PLATFORMS, decodeState, encodeState, initialState, observedGenreMass, recommend, validateState, recordedStorefrontMatches } from "./demo.js";\nimport { bindBridgeControls, renderBridge } from "./bridge-ui.js";\n'
 ];
 const defaultDemo = await import(new URL("../src/demo.js", import.meta.url));
@@ -51,10 +51,10 @@ for (const [index, path] of modules.entries()) {
   // but do not spend the strict small-player budget on an unreachable branch.
   if (path === "src/bridge-ui.js") {
     const largeCatalogGuard = [
-      "  if (CATALOG.length > 250) {",
+      "  if (!bridgeCatalogWithinLimit(CATALOG)) {",
       "    cancelPendingBridge();",
       "    steps.removeAttribute(\"aria-busy\");",
-      "    status.textContent = \"Bridge unavailable: this catalog exceeds the 250-profile route limit. Basket ranking and sharing remain available.\";",
+      "    status.textContent = \"Bridge unavailable: this catalog exceeds the 250-profile route limit for games with recorded features (or 2,000 total profiles). Basket ranking and sharing remain available.\";",
       "    return;",
       "  }",
       ""
@@ -471,6 +471,33 @@ self.onmessage = ({ data }) => {
 };
 `].join("\n\n");
 new Script(workerScript, { filename: "playmancer-bridge-worker.js" });
+// The <=250 inline player cannot encounter the sparse extension. Preserve
+// its exact prior route module and byte budget; the worker stays general.
+if (effectiveSnapshot.games.length <= 250) {
+  for (const [from, to] of [
+  [
+    "function bridgeCatalogWithinLimit(catalog) {\nreturn Array.isArray(catalog) && catalog.length>0 && catalog.length<=2000 &&\n(catalog.length<=250 || catalog.filter(g=>g?.mechanics!=null || g?.themes!=null).length<=250);}\n",
+    ""
+  ],
+  [
+    "if(!bridgeCatalogWithinLimit(catalog)) throw new RangeError('Bridge requires 1–2,000 total records and at most 250 with recorded feature data');",
+    "if(!Array.isArray(catalog) || !catalog.length || catalog.length>250) throw new RangeError('Expected 1–250 catalog records');"
+  ],
+  [
+    "const comparable=eligible.filter(g=>g.mechanics!==null || g.themes!==null);pairEvidence.insufficient=(eligible.length*(eligible.length-1)-comparable.length*(comparable.length-1))/2;for(let i=0;i<comparable.length;i++)for(let j=i+1;j<comparable.length;j++){\nconst e=featureEvidence(comparable[i],comparable[j], false,featuresById.get(comparable[i].id), featuresById.get(comparable[j].id), requiredCoverageUnits);",
+    "for(let i=0;i<eligible.length;i++)for(let j=i+1;j<eligible.length;j++){\nconst e=featureEvidence(eligible[i],eligible[j], false,featuresById.get(eligible[i].id), featuresById.get(eligible[j].id), requiredCoverageUnits);"
+  ],
+  [
+    "edges.push({from:comparable[i].id,to:comparable[j].id,",
+    "edges.push({from:eligible[i].id,to:eligible[j].id,"
+  ]
+]) {
+    if (parts[3].split(from).length !== 2)
+      throw new Error("Unexpected small Bridge specialization boundary");
+    parts[3] = parts[3].replace(from, () => to);
+  }
+}
+
 // The default authored player has one immutable fictional snapshot. Its inline
 // ranking and Bridge callers always use that snapshot, not an arbitrary ID.
 // Keep the full worker and all explicit --catalog builds on the shared policy.

@@ -77,6 +77,11 @@ function classify(game, {platform, coopOnly}, exclusions, positiveOnlyPlatforms)
   if (coopOnly && game.coop === null) unknown = true;
   return unknown ? 'unknown' : 'pass';
 }
+// Keep the dense pair-work ceiling while admitting sparse catalogs.
+export function bridgeCatalogWithinLimit(catalog) {
+  return Array.isArray(catalog) && catalog.length>0 && catalog.length<=2000 &&
+    (catalog.length<=250 || catalog.filter(g=>g?.mechanics!=null || g?.themes!=null).length<=250);
+}
 export function reviewedPilot(snapshotId) {
   return snapshotId === 'multi-store-identity-alias-enrichment-127-2026-12-05' ||
     snapshotId.startsWith('wikidata-genre-pilot-') ||
@@ -88,7 +93,7 @@ export function buildBridgePreview({catalog, snapshotId, startId, endId,
   requireId(startId,'startId');requireId(endId,'endId');
   if(startId===endId) throw new RangeError('Bridge needs two distinct explicit favorites');
   if(typeof snapshotId!=='string' || !snapshotId.trim()) throw new TypeError('snapshotId is required');
-  if(!Array.isArray(catalog) || !catalog.length || catalog.length>250) throw new RangeError('Expected 1–250 catalog records');
+  if(!bridgeCatalogWithinLimit(catalog)) throw new RangeError('Bridge requires 1–2,000 total records and at most 250 with recorded feature data');
   if(!Array.isArray(excluded) || excluded.some(id => typeof id!=='string') || new Set(excluded).size!==excluded.length) throw new TypeError('Invalid exclusions');
   if(typeof platform!=='string' || !platform.trim() || typeof coopOnly!=='boolean') throw new TypeError('Invalid hard constraints');
   if(!Number.isInteger(maxHops)||maxHops<1||maxHops>8) throw new RangeError('maxHops must be 1–8');
@@ -134,9 +139,13 @@ export function buildBridgePreview({catalog, snapshotId, startId, endId,
   // Disjoint counts over unordered eligible pairs: unknown evidence is not zero fit.
   const pairEvidence={insufficient:0,zero_support:0,below_threshold:0,connected:0};
   const thresholdRatio = decimalRatio(minSimilarity);
-  for(let i=0;i<eligible.length;i++)for(let j=i+1;j<eligible.length;j++){
-    const e=featureEvidence(eligible[i],eligible[j], false,
-      featuresById.get(eligible[i].id), featuresById.get(eligible[j].id), requiredCoverageUnits);
+  // Wholly unknown records cannot contribute edges under either coverage policy.
+  // Count their pairs analytically as insufficient, not as zero support.
+  const comparable=eligible.filter(g=>g.mechanics!==null || g.themes!==null);
+  pairEvidence.insufficient=(eligible.length*(eligible.length-1)-comparable.length*(comparable.length-1))/2;
+  for(let i=0;i<comparable.length;i++)for(let j=i+1;j<comparable.length;j++){
+    const e=featureEvidence(comparable[i],comparable[j], false,
+      featuresById.get(comparable[i].id), featuresById.get(comparable[j].id), requiredCoverageUnits);
     if(e.affinity===null) pairEvidence.insufficient++;
     else if(e.affinity<=0) pairEvidence.zero_support++;
     else if(e.exactSimilarity.numerator * thresholdRatio.denominator <
@@ -144,7 +153,7 @@ export function buildBridgePreview({catalog, snapshotId, startId, endId,
       pairEvidence.below_threshold++;
     else {
       pairEvidence.connected++;
-      edges.push({from:eligible[i].id,to:eligible[j].id,
+      edges.push({from:comparable[i].id,to:comparable[j].id,
         similarity:e.affinity,exactSimilarity:e.exactSimilarity});
     }
   }

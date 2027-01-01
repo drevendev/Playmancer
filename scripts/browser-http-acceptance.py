@@ -1300,7 +1300,7 @@ def exercise(browser, base_url, engine, label, width, height):
                   "Selected: " + (page.locator(f"#{control} option:checked").text_content() or "").strip()
                   and page.locator(f"#{control}-readback").get_attribute("aria-hidden") == "true"
                   for control in bridge_controls))
-        if expected_count <= 250:
+        if expected_count <= 250 or expected_count == 252:
             # The 51-profile release uses the asynchronous same-origin Bridge worker.
             page.wait_for_function("document.querySelector('#bridge-steps').getAttribute('aria-busy') !== 'true'")
             check(case, "sample Bridge exposes supported steps and evidence",
@@ -1326,7 +1326,7 @@ def exercise(browser, base_url, engine, label, width, height):
                   details=bridge_feedback.inner_text())
         else:
             # Larger catalogs intentionally abstain rather than truncating the graph.
-            limit = "Bridge unavailable: this catalog exceeds the 250-profile route limit. Basket ranking and sharing remain available."
+            limit = "Bridge unavailable: this catalog exceeds the 250-profile route limit for games with recorded features (or 2,000 total profiles). Basket ranking and sharing remain available."
             bridge_feedback = page.locator("#bridge-status")
             check(case, "oversize Bridge explicitly abstains without fabricated steps",
                   bridge_feedback.get_attribute("role") == "status"

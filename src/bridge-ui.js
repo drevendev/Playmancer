@@ -1,5 +1,5 @@
 // Visible, explicitly experimental Bridge routes: separate from basket ranking modes.
-import { buildBridgePreview, BRIDGE_ROUTE_METHOD_VERSION } from "./bridge-preview.js";
+import { buildBridgePreview, BRIDGE_ROUTE_METHOD_VERSION, bridgeCatalogWithinLimit } from "./bridge-preview.js";
 import { BY_ID, CATALOG, CATALOG_VERSION, BRIDGE_STATE_VERSION } from "./demo.js";
 
 const bridgeEl = (id) => document.getElementById(id);
@@ -156,10 +156,10 @@ export function renderBridge(state) {
   diagnostics.open = false;
   bridgeEl("bridge-diagnostics-text").textContent = "";
   steps.replaceChildren();
-  if (CATALOG.length > 250) {
+  if (!bridgeCatalogWithinLimit(CATALOG)) {
     cancelPendingBridge();
     steps.removeAttribute("aria-busy");
-    status.textContent = "Bridge unavailable: this catalog exceeds the 250-profile route limit. Basket ranking and sharing remain available.";
+    status.textContent = "Bridge unavailable: this catalog exceeds the 250-profile route limit for games with recorded features (or 2,000 total profiles). Basket ranking and sharing remain available.";
     return;
   }
   if (state.seeds.length < 2) {

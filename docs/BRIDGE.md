@@ -116,10 +116,13 @@ automation overhead; it is **not** physical key-to-paint latency or a speed SLA.
 The existing browser acceptance continues to verify cancellation, cached-route
 recovery, route correctness and fresh-link restoration without this artificial delay.
 
-The **supported engineering snapshot bound is 1–250 profiles**, enforced by
-the build-time catalog validator (1 MiB JSON input maximum). On local HTTP(S)
-and browsers with Worker support, catalogs of 50–250 profiles offload Bridge
-route construction to the same-origin static Worker. Smaller catalogs, file:
+The **supported engineering snapshot bound is 1–2,000 total profiles with at
+most 250 carrying recorded mechanics or themes**. The build-time catalog input
+limit is 8 MiB. All eligible records contribute to eligibility and pair counts;
+pairs touching a record with neither group observed are necessarily insufficient
+and counted analytically. The maximum number of scored pairs remains 31,125.
+On local HTTP(S) and browsers with Worker support, supported catalogs of at least
+50 profiles offload Bridge route construction to the same-origin static Worker. Smaller catalogs, file:
 URLs and environments without Worker use the synchronous parity path. The bound
 is a **build/functional coverage limit**, not evidence that every phone,
 browser/assistive-technology combination remains responsive at 250 profiles.

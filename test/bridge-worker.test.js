@@ -28,7 +28,9 @@ test("built off-thread route uses the exact canonical algorithm and error contra
     for (const input of [base,
       { ...base, minSimilarity: 0.54 },
       { ...base, excluded: ["demo:grove"] },
-      { ...base, platform: "linux", coopOnly: true }]) {
+      { ...base, platform: "linux", coopOnly: true },
+      { ...base, catalog: [...CATALOG, ...Array.from({length:1000-CATALOG.length}, (_,i)=>
+        ({id:"scale:g"+i,mechanics:null,themes:null,platforms:null,coop:null}))] }]) {
       messages.length = 0;
       self.onmessage({ data: { input } });
       assert.equal(messages.length, 1);
