@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-260-2027-01-01",
+  "reviewedAt": "2027-01-01",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "idle-breakout",
+        "reference": "https://www.incrementaldb.com/game/idle-breakout",
+        "redirectQids": []
+      },
+      "name": "Idle Breakout",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://kodiqi.itch.io/idle-breakout",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "kodiqi.itch.io/idle-breakout",
+          "url": "https://kodiqi.itch.io/idle-breakout"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "idlemon",
+        "reference": "https://www.incrementaldb.com/game/idlemon",
+        "redirectQids": []
+      },
+      "name": "Idlemon",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/4122700",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "4122700",
+          "url": "https://store.steampowered.com/app/4122700"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "pibcremental",
+        "reference": "https://www.incrementaldb.com/game/pibcremental",
+        "redirectQids": []
+      },
+      "name": "Pibcremental",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/4573090",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "4573090",
+          "url": "https://store.steampowered.com/app/4573090"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "yollen",
+        "reference": "https://www.incrementaldb.com/game/yollen",
+        "redirectQids": []
+      },
+      "name": "Yollen",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/3721490",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "3721490",
+          "url": "https://store.steampowered.com/app/3721490"
+        }
+      ]
+    }
+  ]
+}
