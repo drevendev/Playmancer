@@ -163,7 +163,7 @@ def exercise(browser, base_url, engine, label, width, height):
                   verified_same_origin_worker(context.request, base_url))
         page.wait_for_function("document.querySelectorAll('#seeds > li').length >= 2")
         catalog_id = page.locator('meta[name="playmancer-catalog"]').get_attribute("content")
-        expected_count = int(os.environ.get("PLAYMANCER_EXPECTED_CATALOG_COUNT", "249"))
+        expected_count = int(os.environ.get("PLAYMANCER_EXPECTED_CATALOG_COUNT", "252"))
         expected_catalog = {35: "multi-store-genre-pilot-35-2026-11-24",
                             51: "multi-store-genre-pilot-51-2026-11-25",
                             54: "multi-store-identity-candidate-54-2026-11-26",
@@ -253,7 +253,8 @@ def exercise(browser, base_url, engine, label, width, height):
                             235: "multi-store-identity-candidate-235-2026-12-30",
                             241: "multi-store-identity-candidate-241-2026-12-31",
                             246: "multi-store-identity-candidate-246-2026-12-31",
-                            249: "multi-store-identity-candidate-249-2026-12-31"}[expected_count]
+                            249: "multi-store-identity-candidate-249-2026-12-31",
+                            252: "multi-store-identity-candidate-252-2027-01-01"}[expected_count]
         if expected_count == 127 and os.environ.get("PLAYMANCER_EXPECTED_CATALOG_ID"):
             expected_catalog = os.environ["PLAYMANCER_EXPECTED_CATALOG_ID"]
             assert expected_catalog in ("multi-store-identity-candidate-127-2026-12-05", "multi-store-identity-alias-enrichment-127-2026-12-05")
@@ -1299,29 +1300,46 @@ def exercise(browser, base_url, engine, label, width, height):
                   "Selected: " + (page.locator(f"#{control} option:checked").text_content() or "").strip()
                   and page.locator(f"#{control}-readback").get_attribute("aria-hidden") == "true"
                   for control in bridge_controls))
-        # The 51-profile release uses the asynchronous same-origin Bridge worker.
-        page.wait_for_function("document.querySelector('#bridge-steps').getAttribute('aria-busy') !== 'true'")
-        check(case, "sample Bridge exposes supported steps and evidence",
-              page.locator("#bridge-steps li").count() > 0
-              and "comparable evidence" in page.locator("#bridge-steps").first.inner_text().lower())
+        if expected_count <= 250:
+            # The 51-profile release uses the asynchronous same-origin Bridge worker.
+            page.wait_for_function("document.querySelector('#bridge-steps').getAttribute('aria-busy') !== 'true'")
+            check(case, "sample Bridge exposes supported steps and evidence",
+                  page.locator("#bridge-steps li").count() > 0
+                  and "comparable evidence" in page.locator("#bridge-steps").first.inner_text().lower())
 
-        # The route is distinct from basket ranking. A polite announcement must
-        # name the *current pair* so it makes sense without reading both selects.
-        bridge_names = (
-            page.locator("#bridge-start option:checked").text_content(),
-            page.locator("#bridge-end option:checked").text_content(),
-        )
-        bridge_feedback = page.locator("#bridge-status")
-        named_pair = f"Bridge from {bridge_names[0]} to {bridge_names[1]}:"
-        check(case, "Bridge route live status identifies both selected favorites",
-              bridge_feedback.get_attribute("role") == "status"
-              and bridge_feedback.get_attribute("aria-live") == "polite"
-              and bridge_feedback.inner_text().startswith(named_pair),
-              details={"pair": bridge_names, "status": bridge_feedback.inner_text()})
-        page.locator("#bridge-hops").select_option("1")
-        check(case, "changed Bridge route still names its endpoints even if no route exists",
-              bridge_feedback.inner_text().startswith(named_pair),
-              details=bridge_feedback.inner_text())
+            # The route is distinct from basket ranking. A polite announcement must
+            # name the *current pair* so it makes sense without reading both selects.
+            bridge_names = (
+                page.locator("#bridge-start option:checked").text_content(),
+                page.locator("#bridge-end option:checked").text_content(),
+            )
+            bridge_feedback = page.locator("#bridge-status")
+            named_pair = f"Bridge from {bridge_names[0]} to {bridge_names[1]}:"
+            check(case, "Bridge route live status identifies both selected favorites",
+                  bridge_feedback.get_attribute("role") == "status"
+                  and bridge_feedback.get_attribute("aria-live") == "polite"
+                  and bridge_feedback.inner_text().startswith(named_pair),
+                  details={"pair": bridge_names, "status": bridge_feedback.inner_text()})
+            page.locator("#bridge-hops").select_option("1")
+            check(case, "changed Bridge route still names its endpoints even if no route exists",
+                  bridge_feedback.inner_text().startswith(named_pair),
+                  details=bridge_feedback.inner_text())
+        else:
+            # Larger catalogs intentionally abstain rather than truncating the graph.
+            limit = "Bridge unavailable: this catalog exceeds the 250-profile route limit. Basket ranking and sharing remain available."
+            bridge_feedback = page.locator("#bridge-status")
+            check(case, "oversize Bridge explicitly abstains without fabricated steps",
+                  bridge_feedback.get_attribute("role") == "status"
+                  and bridge_feedback.get_attribute("aria-live") == "polite"
+                  and bridge_feedback.inner_text() == limit
+                  and page.locator("#bridge-steps li").count() == 0
+                  and page.locator("#bridge-steps").get_attribute("aria-busy") is None
+                  and page.locator("#bridge-diagnostics").is_hidden())
+            page.locator("#bridge-hops").select_option("1")
+            check(case, "changing oversize Bridge settings preserves honest abstention and ranked results",
+                  bridge_feedback.inner_text() == limit
+                  and page.locator("#bridge-steps li").count() == 0
+                  and page.locator("#results > li").count() > 0)
         page.locator("#bridge-hops").select_option("3")
         hidden_id = page.locator("#results > li").first.get_attribute("data-game-id")
         hidden_name = page.locator("#results > li").first.locator("h3").inner_text()

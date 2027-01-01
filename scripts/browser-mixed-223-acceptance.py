@@ -97,6 +97,16 @@ def exercise_release(work, *, count, previous, catalog_id, evidence_id, check_ad
                 assert historical_page.locator("#error").is_hidden()
                 assert historical_page.evaluate("location.hash") == old_hash
                 assert historical_page.locator('#seeds input[type="range"]').evaluate_all("(nodes)=>nodes.map(n=>[n.id,n.value])") == old_weights
+                if count > 250 and previous <= 250:
+                    historical_page.locator("#intro-bridge").click()
+                    endpoints = historical_page.locator("#bridge-start option").evaluate_all("(nodes)=>nodes.map(n=>n.value).filter(Boolean)")
+                    assert len(endpoints) >= 2
+                    historical_page.locator("#bridge-start").select_option(endpoints[0])
+                    historical_page.locator("#bridge-end").select_option(endpoints[1])
+                    historical_page.locator("#bridge-threshold").select_option("0.05")
+                    historical_page.wait_for_function("document.querySelector('#bridge-steps').getAttribute('aria-busy') !== 'true'")
+                    assert historical_page.locator("#bridge-steps li").count() > 0
+                    assert "comparable evidence" in historical_page.locator("#bridge-steps").inner_text().lower()
                 historical_page.close()
                 # Start the candidate journey from a fresh document as well, retaining
                 # the error/request observations collected during the rejected replay.
