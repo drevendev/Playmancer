@@ -22,7 +22,7 @@ If you want to follow new releases, star this repository. Want to help? [See how
 > tests the served `master` revision, same-origin Bridge worker, and hosted desktop/mobile
 > player journeys after each successful deployment. **This README is not a live
 > deployment-status pointer**: check the latest workflow run for the currently served SHA.
-> The 252-game default exceeds the existing 250-profile Bridge route limit: route calculation is explicitly unavailable, while basket ranking, browsing and sharing remain available.
+> The 252-game default supports Bridge within the sparse route budget: 36 profiles carry recorded genre evidence, and unknown pairs are counted separately.
 >
 <details>
 <summary>How browsing, recommendations and saved picks work</summary>
@@ -208,7 +208,7 @@ of silently substituting games from a different snapshot.
 
 **Bridge two favorites** is a separately labelled experimental route panel, not a
 fourth basket-ranking mode. Use **Explore Bridge routes** on the first screen,
-select two distinct basket games, and inspect supported steps and trade-offs in catalogs of at most 250 profiles. The current 252-game default explicitly reports the route limit without calculating or truncating a graph. Bridge settings remain shareable; the historical 249-game build can still calculate routes.
+select two distinct basket games, and inspect supported steps and trade-offs. Bridge supports up to 2,000 total profiles when at most 250 carry recorded mechanics or themes. Dense catalogs beyond that feature budget explicitly abstain; the graph is not truncated. Bridge settings remain shareable.
 Platform/co-op requirements and hidden-game exclusions also apply to routes.
 In the real pilot, missing platform support is an **unknown positive receipt**,
 not demonstrated incompatibility; unknown support remains ineligible for
@@ -293,8 +293,8 @@ field rights, canonical game IDs, aliases, external-ID collisions and distinct
 edition/DLC/remake relations. Unknown metadata is `null`; empty lists and `false`
 co-op values are observations, not missing data. Arbitrary extras/artwork are omitted.
 The alternate static builder accepts up to 8 MiB and 2,000 profiles. Bridge
-retains its 250-profile route limit; larger builds explicitly abstain without
-truncating the catalog. These are engineering bounds, not a mobile latency
+retains its 250-feature-bearing-profile route limit within the 2,000-record
+catalog bound; larger or denser builds explicitly abstain without truncation. These are engineering bounds, not a mobile latency
 or 1,000-game real-release guarantee. The first two selected-snapshot records form the sample.
 
 The selected public-build input retains the original 12 Wikidata CC0 items, seven
@@ -322,7 +322,7 @@ Benchmark report versioning is separate from player shares.
 
 ## Browser acceptance and CI
 
-For validated snapshots of **50–250 profiles served over HTTP(S)**, Bridge
+For supported validated snapshots of **50 or more profiles served over HTTP(S)**, Bridge
 calculates routes inside a **same-origin static Web Worker** built from the
 same exact-rational source modules as the small preview. The publishable artifact
 contains `index.html`, same-origin `player.css`, `bridge-worker.js`, a separate `observations.html`, and an empty `.nojekyll`. Changing an endpoint,
