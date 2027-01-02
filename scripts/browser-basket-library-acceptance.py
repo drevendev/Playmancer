@@ -16,6 +16,19 @@ ARTIFACTS = ROOT / '.test-artifacts'
 DB = 'playmancer-basket-library'
 
 
+def capture_library_page(page, path):
+    # Full-page captures can exceed browser raster limits as the catalog grows.
+    # Preserve the viewport and separate library-panel capture in that case.
+    geometry = page.evaluate("""() => ({
+      width: Math.max(innerWidth, document.documentElement.scrollWidth, document.body.scrollWidth),
+      height: Math.max(innerHeight, document.documentElement.scrollHeight, document.body.scrollHeight),
+      scrollX, scrollY
+    })""")
+    full_page = max(geometry['width'], geometry['height']) <= 16000
+    page.screenshot(path=str(path), full_page=full_page, scale='css')
+    return {**geometry, 'mode': 'full-page' if full_page else 'viewport', 'file': path.name}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--engine', choices=['all', 'chromium', 'firefox', 'webkit'], default='all')
@@ -37,7 +50,7 @@ def main():
         Thread(target=server.serve_forever, daemon=True).start()
         url = f'http://127.0.0.1:{server.server_port}/'
     report = {'scope': 'HOSTED' if hosted else 'LOCAL_HTTP', 'expected_revision': revision,
-              'checks': [], 'status': 'RUNNING'}
+              'checks': [], 'screenshots': [], 'status': 'RUNNING'}
 
     def check(label, condition):
         report['checks'].append({'name': label, 'pass': bool(condition)})
@@ -202,7 +215,8 @@ def main():
                         second.close()
                         # Retain readable ordinary-library screenshots before capacity stress.
                         page.locator('#library-transfer').evaluate('(node) => node.open = false')
-                        page.screenshot(path=str(ARTIFACTS / f'library-{engine}-{device}.png'), full_page=True)
+                        report['screenshots'].append(capture_library_page(
+                            page, ARTIFACTS / f'library-{engine}-{device}.png'))
                         page.locator('#basket-library').screenshot(path=str(ARTIFACTS / f'library-{engine}-{device}-panel.png'))
                         check(prefix + 'narrow layout has no overflow', page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
                         targets = page.locator('#basket-library button:visible').evaluate_all('(nodes) => nodes.every(n => n.getBoundingClientRect().height >= 44)')
