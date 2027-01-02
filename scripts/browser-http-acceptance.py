@@ -188,7 +188,7 @@ def exercise(browser, base_url, engine, label, width, height):
                   verified_same_origin_worker(context.request, base_url))
         page.wait_for_function("document.querySelectorAll('#seeds > li').length >= 2")
         catalog_id = page.locator('meta[name="playmancer-catalog"]').get_attribute("content")
-        expected_count = int(os.environ.get("PLAYMANCER_EXPECTED_CATALOG_COUNT", "264"))
+        expected_count = int(os.environ.get("PLAYMANCER_EXPECTED_CATALOG_COUNT", "267"))
         expected_catalog = {35: "multi-store-genre-pilot-35-2026-11-24",
                             51: "multi-store-genre-pilot-51-2026-11-25",
                             54: "multi-store-identity-candidate-54-2026-11-26",
@@ -282,7 +282,8 @@ def exercise(browser, base_url, engine, label, width, height):
                             252: "multi-store-identity-candidate-252-2027-01-01",
                             256: "multi-store-identity-candidate-256-2027-01-01",
                             260: "multi-store-identity-candidate-260-2027-01-01",
-                            264: "multi-store-identity-candidate-264-2027-01-02"}[expected_count]
+                            264: "multi-store-identity-candidate-264-2027-01-02",
+                            267: "multi-store-identity-candidate-267-2027-01-02"}[expected_count]
         if expected_count == 127 and os.environ.get("PLAYMANCER_EXPECTED_CATALOG_ID"):
             expected_catalog = os.environ["PLAYMANCER_EXPECTED_CATALOG_ID"]
             assert expected_catalog in ("multi-store-identity-candidate-127-2026-12-05", "multi-store-identity-alias-enrichment-127-2026-12-05")
@@ -1327,7 +1328,7 @@ def exercise(browser, base_url, engine, label, width, height):
                   "Selected: " + (page.locator(f"#{control} option:checked").text_content() or "").strip()
                   and page.locator(f"#{control}-readback").get_attribute("aria-hidden") == "true"
                   for control in bridge_controls))
-        if expected_count <= 250 or expected_count in (252, 256, 260, 264):
+        if expected_count <= 250 or expected_count in (252, 256, 260, 264, 267):
             # The 51-profile release uses the asynchronous same-origin Bridge worker.
             page.wait_for_function("document.querySelector('#bridge-steps').getAttribute('aria-busy') !== 'true'")
             check(case, "sample Bridge exposes supported steps and evidence",
