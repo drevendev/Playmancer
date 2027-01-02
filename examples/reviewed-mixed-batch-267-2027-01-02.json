@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-267-2027-01-02",
+  "reviewedAt": "2027-01-02",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "dig-n-fight",
+        "reference": "https://www.incrementaldb.com/game/dig-n-fight",
+        "redirectQids": []
+      },
+      "name": "Dig n Fight",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/4486230",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "4486230",
+          "url": "https://store.steampowered.com/app/4486230"
+        },
+        {
+          "store": "googleplay",
+          "id": "com.muurou.games.dig",
+          "url": "https://play.google.com/store/apps/details?id=com.muurou.games.dig"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "goblin-must-clean",
+        "reference": "https://www.incrementaldb.com/game/goblin-must-clean",
+        "redirectQids": []
+      },
+      "name": "Goblin Must Clean",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/5524610",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "5524610",
+          "url": "https://store.steampowered.com/app/5524610"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "moonlit-falls",
+        "reference": "https://www.incrementaldb.com/game/moonlit-falls",
+        "redirectQids": []
+      },
+      "name": "Moonlit Falls",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://cgreyice.itch.io/moonlit-falls",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "cgreyice.itch.io/moonlit-falls",
+          "url": "https://cgreyice.itch.io/moonlit-falls"
+        }
+      ]
+    }
+  ]
+}
