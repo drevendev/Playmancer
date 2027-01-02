@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-264-2027-01-02",
+  "reviewedAt": "2027-01-02",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "grape-stomper",
+        "reference": "https://www.incrementaldb.com/game/grape-stomper",
+        "redirectQids": []
+      },
+      "name": "Grape Stomper",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/4634150",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "4634150",
+          "url": "https://store.steampowered.com/app/4634150"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "make-me-happy",
+        "reference": "https://www.incrementaldb.com/game/make-me-happy",
+        "redirectQids": []
+      },
+      "name": "Make Me Happy",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://f-leroux.itch.io/make-me-happy",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "f-leroux.itch.io/make-me-happy",
+          "url": "https://f-leroux.itch.io/make-me-happy"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "potato-please",
+        "reference": "https://www.incrementaldb.com/game/potato-please",
+        "redirectQids": []
+      },
+      "name": "Potato Please",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/5266240",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "5266240",
+          "url": "https://store.steampowered.com/app/5266240"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "sunchaser",
+        "reference": "https://www.incrementaldb.com/game/sunchaser",
+        "redirectQids": []
+      },
+      "name": "Sunchaser",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://wiredpixels.itch.io/sunchaser",
+      "stores": [
+        {
+          "store": "itch",
+          "id": "wiredpixels.itch.io/sunchaser",
+          "url": "https://wiredpixels.itch.io/sunchaser"
+        }
+      ]
+    }
+  ]
+}
