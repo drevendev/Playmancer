@@ -71,6 +71,31 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 CHECKS = []
+SCREENSHOTS = []
+
+
+def capture_document(page, path):
+    """Keep full-page evidence when it fits; explicitly record viewport fallback."""
+    geometry = page.evaluate("""() => {
+        const body = document.body, root = document.documentElement;
+        return {
+            width: Math.max(body.scrollWidth, body.offsetWidth, root.scrollWidth,
+                            root.offsetWidth, root.clientWidth),
+            height: Math.max(body.scrollHeight, body.offsetHeight, root.scrollHeight,
+                             root.offsetHeight, root.clientHeight),
+            viewportWidth: innerWidth, viewportHeight: innerHeight,
+            scrollX, scrollY
+        };
+    }""")
+    # WebKit/Firefox may reject screenshots above 32767 pixels per dimension.
+    # CSS scale keeps this bound independent of device pixel ratio.
+    full = max(geometry["width"], geometry["height"]) <= 32000
+    receipt = {"file": Path(path).name, "mode": "full-page" if full else "viewport-size-limit",
+               **geometry}
+    print(json.dumps({"screenshot": receipt}))
+    page.screenshot(path=str(path), full_page=full, animations="disabled", scale="css")
+    SCREENSHOTS.append(receipt)
+
 
 
 def check(case, title, condition, details=None):
@@ -163,7 +188,7 @@ def exercise(browser, base_url, engine, label, width, height):
                   verified_same_origin_worker(context.request, base_url))
         page.wait_for_function("document.querySelectorAll('#seeds > li').length >= 2")
         catalog_id = page.locator('meta[name="playmancer-catalog"]').get_attribute("content")
-        expected_count = int(os.environ.get("PLAYMANCER_EXPECTED_CATALOG_COUNT", "260"))
+        expected_count = int(os.environ.get("PLAYMANCER_EXPECTED_CATALOG_COUNT", "264"))
         expected_catalog = {35: "multi-store-genre-pilot-35-2026-11-24",
                             51: "multi-store-genre-pilot-51-2026-11-25",
                             54: "multi-store-identity-candidate-54-2026-11-26",
@@ -256,7 +281,8 @@ def exercise(browser, base_url, engine, label, width, height):
                             249: "multi-store-identity-candidate-249-2026-12-31",
                             252: "multi-store-identity-candidate-252-2027-01-01",
                             256: "multi-store-identity-candidate-256-2027-01-01",
-                            260: "multi-store-identity-candidate-260-2027-01-01"}[expected_count]
+                            260: "multi-store-identity-candidate-260-2027-01-01",
+                            264: "multi-store-identity-candidate-264-2027-01-02"}[expected_count]
         if expected_count == 127 and os.environ.get("PLAYMANCER_EXPECTED_CATALOG_ID"):
             expected_catalog = os.environ["PLAYMANCER_EXPECTED_CATALOG_ID"]
             assert expected_catalog in ("multi-store-identity-candidate-127-2026-12-05", "multi-store-identity-alias-enrichment-127-2026-12-05")
@@ -414,8 +440,7 @@ def exercise(browser, base_url, engine, label, width, height):
               and page.locator("#status").inner_text().startswith("5 of ")
               and "Recorded genre overlap" in page.locator("#results > li").first.inner_text()
               and page.locator("#results > li .storefront-links a").first.is_visible())
-        page.screenshot(path=str(ARTIFACTS / f"http-{engine}-{label}-top-five.png"),
-                        full_page=True, animations="disabled")
+        capture_document(page, ARTIFACTS / f"http-{engine}-{label}-top-five.png")
         guide = page.locator("#result-count-guide")
         counts = page.locator("#uncertainty > summary")
         check(case, "compact result status keeps counts and defers longer definitions",
@@ -1302,7 +1327,7 @@ def exercise(browser, base_url, engine, label, width, height):
                   "Selected: " + (page.locator(f"#{control} option:checked").text_content() or "").strip()
                   and page.locator(f"#{control}-readback").get_attribute("aria-hidden") == "true"
                   for control in bridge_controls))
-        if expected_count <= 250 or expected_count in (252, 256, 260):
+        if expected_count <= 250 or expected_count in (252, 256, 260, 264):
             # The 51-profile release uses the asynchronous same-origin Bridge worker.
             page.wait_for_function("document.querySelector('#bridge-steps').getAttribute('aria-busy') !== 'true'")
             check(case, "sample Bridge exposes supported steps and evidence",
@@ -1404,7 +1429,7 @@ def exercise(browser, base_url, engine, label, width, height):
             "restore_visible": restored.locator("#restore").is_visible(),
             "hidden_card_count": restored.locator(f'[data-game-id="{hidden_id}"]').count(),
         }
-        restored.screenshot(path=str(ARTIFACTS / f"http-{engine}-{label}.png"), full_page=True, animations="disabled")
+        capture_document(restored, ARTIFACTS / f"http-{engine}-{label}.png")
         check(case, "fresh HTTP navigation restores complete player state",
               observed["http_usable"] and observed["error_hidden"]
               and observed["mode"] == "blend"
@@ -2117,6 +2142,7 @@ finally:
         "hosted": bool(HOSTED_URL),
         "engines": os.environ.get("PLAYMANCER_BROWSERS", "chromium,firefox,webkit").split(","),
         "checks": CHECKS,
+        "screenshots": SCREENSHOTS,
         "error": failed,
     }
     (ARTIFACTS / "http-cross-browser.json").write_text(json.dumps(report, indent=2) + "\n")
