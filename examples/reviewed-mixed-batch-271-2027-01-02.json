@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "multi-store-identity-candidate-271-2027-01-02",
+  "reviewedAt": "2027-01-02",
+  "rightsBasis": "factual-identifiers-and-links-only",
+  "games": [
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "a-dark-room",
+        "reference": "https://www.incrementaldb.com/game/a-dark-room",
+        "redirectQids": []
+      },
+      "name": "A Dark Room",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/2460660",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "2460660",
+          "url": "https://store.steampowered.com/app/2460660"
+        },
+        {
+          "store": "googleplay",
+          "id": "com.yourcompany.adarkroom",
+          "url": "https://play.google.com/store/apps/details?id=com.yourcompany.adarkroom"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "nodebuster",
+        "reference": "https://www.incrementaldb.com/game/nodebuster",
+        "redirectQids": []
+      },
+      "name": "Nodebuster",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/3107330",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "3107330",
+          "url": "https://store.steampowered.com/app/3107330"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "spaceplan",
+        "reference": "https://www.incrementaldb.com/game/spaceplan",
+        "redirectQids": []
+      },
+      "name": "SPACEPLAN",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://store.steampowered.com/app/616110",
+      "stores": [
+        {
+          "store": "steam",
+          "id": "616110",
+          "url": "https://store.steampowered.com/app/616110"
+        },
+        {
+          "store": "googleplay",
+          "id": "com.devolver.spaceplan",
+          "url": "https://play.google.com/store/apps/details?id=com.devolver.spaceplan"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "provider": "incrementaldb",
+        "id": "universal-paperclips",
+        "reference": "https://www.incrementaldb.com/game/universal-paperclips",
+        "redirectQids": []
+      },
+      "name": "Universal Paperclips",
+      "reviewedBaseGame": true,
+      "releaseEvidence": "https://play.google.com/store/apps/details?id=com.everybodyhouse.paperclipsuniquetest",
+      "stores": [
+        {
+          "store": "googleplay",
+          "id": "com.everybodyhouse.paperclipsuniquetest",
+          "url": "https://play.google.com/store/apps/details?id=com.everybodyhouse.paperclipsuniquetest"
+        }
+      ]
+    }
+  ]
+}
