@@ -71,6 +71,31 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 CHECKS = []
+SCREENSHOTS = []
+
+
+def capture_document(page, path):
+    """Keep full-page evidence when it fits; explicitly record viewport fallback."""
+    geometry = page.evaluate("""() => {
+        const body = document.body, root = document.documentElement;
+        return {
+            width: Math.max(body.scrollWidth, body.offsetWidth, root.scrollWidth,
+                            root.offsetWidth, root.clientWidth),
+            height: Math.max(body.scrollHeight, body.offsetHeight, root.scrollHeight,
+                             root.offsetHeight, root.clientHeight),
+            viewportWidth: innerWidth, viewportHeight: innerHeight,
+            scrollX, scrollY
+        };
+    }""")
+    # WebKit/Firefox may reject screenshots above 32767 pixels per dimension.
+    # CSS scale keeps this bound independent of device pixel ratio.
+    full = max(geometry["width"], geometry["height"]) <= 32000
+    receipt = {"file": Path(path).name, "mode": "full-page" if full else "viewport-size-limit",
+               **geometry}
+    print(json.dumps({"screenshot": receipt}))
+    page.screenshot(path=str(path), full_page=full, animations="disabled", scale="css")
+    SCREENSHOTS.append(receipt)
+
 
 
 def check(case, title, condition, details=None):
@@ -415,8 +440,7 @@ def exercise(browser, base_url, engine, label, width, height):
               and page.locator("#status").inner_text().startswith("5 of ")
               and "Recorded genre overlap" in page.locator("#results > li").first.inner_text()
               and page.locator("#results > li .storefront-links a").first.is_visible())
-        page.screenshot(path=str(ARTIFACTS / f"http-{engine}-{label}-top-five.png"),
-                        full_page=True, animations="disabled")
+        capture_document(page, ARTIFACTS / f"http-{engine}-{label}-top-five.png")
         guide = page.locator("#result-count-guide")
         counts = page.locator("#uncertainty > summary")
         check(case, "compact result status keeps counts and defers longer definitions",
@@ -1405,7 +1429,7 @@ def exercise(browser, base_url, engine, label, width, height):
             "restore_visible": restored.locator("#restore").is_visible(),
             "hidden_card_count": restored.locator(f'[data-game-id="{hidden_id}"]').count(),
         }
-        restored.screenshot(path=str(ARTIFACTS / f"http-{engine}-{label}.png"), full_page=True, animations="disabled")
+        capture_document(restored, ARTIFACTS / f"http-{engine}-{label}.png")
         check(case, "fresh HTTP navigation restores complete player state",
               observed["http_usable"] and observed["error_hidden"]
               and observed["mode"] == "blend"
@@ -2118,6 +2142,7 @@ finally:
         "hosted": bool(HOSTED_URL),
         "engines": os.environ.get("PLAYMANCER_BROWSERS", "chromium,firefox,webkit").split(","),
         "checks": CHECKS,
+        "screenshots": SCREENSHOTS,
         "error": failed,
     }
     (ARTIFACTS / "http-cross-browser.json").write_text(json.dumps(report, indent=2) + "\n")
